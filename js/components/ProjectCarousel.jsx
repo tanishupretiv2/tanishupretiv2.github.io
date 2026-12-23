@@ -1,0 +1,200 @@
+// Project carousel with pointer, swipe, wheel and keyboard navigation.
+
+const carouselPages = Array.from({ length: 6 }, (_, page) =>
+  PROJECT_DISPLAY_ORDER.slice(page * 4, page * 4 + 4),
+);
+
+const ProjectCarousel = React.memo(function ProjectCarousel({ open, archive }) {
+  const [pg, setPg] = useState(0),
+    [dx, setDx] = useState(0),
+    drag = useRef(null),
+    moved = useRef(false),
+    wheel = useRef(0),
+    dragFrame = useRef(null),
+    dragOffset = useRef(0),
+    n = 6;
+  useEffect(() => () => cancelAnimationFrame(dragFrame.current), []);
+  const go = (k) => setPg((k + n) % n);
+  const down = (e) => {
+    drag.current = { x: e.clientX, w: e.currentTarget.offsetWidth };
+    moved.current = false;
+  };
+  const move = (e) => {
+    const d = drag.current;
+    if (!d) return;
+    const x = e.clientX - d.x;
+    if (!moved.current && Math.abs(x) < 8) return;
+    if (!moved.current) {
+      moved.current = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    dragOffset.current = x / d.w;
+    if (dragFrame.current === null) {
+      dragFrame.current = requestAnimationFrame(() => {
+        dragFrame.current = null;
+        setDx(dragOffset.current);
+      });
+    }
+  };
+  const up = () => {
+    if (!drag.current) return;
+    drag.current = null;
+    if (dragFrame.current !== null) {
+      cancelAnimationFrame(dragFrame.current);
+      dragFrame.current = null;
+    }
+    const offset = dragOffset.current;
+    if (Math.abs(offset) > 0.15) go(pg + (offset < 0 ? 1 : -1));
+    dragOffset.current = 0;
+    setDx(0);
+  };
+  const spin = (e) => {
+    if (
+      Math.abs(e.deltaX) < 30 ||
+      Math.abs(e.deltaX) < Math.abs(e.deltaY) ||
+      Date.now() - wheel.current < 600
+    )
+      return;
+    wheel.current = Date.now();
+    go(pg + Math.sign(e.deltaX));
+  };
+  const Arrow = ({ d, label }) => (
+    <button
+      aria-label={label}
+      onClick={() => go(pg + d)}
+      className="group w-14 h-14 rounded-full grid place-items-center p-[2px] bg-gradient-to-br from-sky-200 to-zinc-500 shadow-[0_0_24px_rgba(255,255,255,.14)] hover:scale-110 active:scale-95 transition"
+    >
+      <span className="w-full h-full rounded-full grid place-items-center bg-[#0c0c0f] group-hover:bg-transparent transition">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="white"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d={d < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} />
+        </svg>
+      </span>
+    </button>
+  );
+  return (
+    <div
+      className="w-full max-w-5xl mx-auto"
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') go(pg + 1);
+        if (e.key === 'ArrowLeft') go(pg - 1);
+      }}
+    >
+      <h2 className="text-4xl font-bold text-center mb-4">Projects</h2>
+      <div
+        className="grid cursor-grab active:cursor-grabbing select-none"
+        style={{ perspective: 1400, touchAction: 'pan-y', overflowX: 'clip' }}
+        onPointerDown={down}
+        onPointerMove={move}
+        onPointerUp={up}
+        onPointerCancel={up}
+        onPointerLeave={up}
+        onWheel={spin}
+        onClickCapture={(e) => {
+          if (moved.current) {
+            e.stopPropagation();
+            moved.current = false;
+          }
+        }}
+      >
+        {Array.from({ length: n }, (_, k) => {
+          const o = k - pg + dx,
+            a = Math.abs(o);
+          return (
+            <div
+              key={k}
+              aria-hidden={k !== pg}
+              className="grid grid-cols-2 gap-3 sm:gap-5 p-1"
+              style={{
+                gridArea: '1/1',
+                opacity: Math.max(0, 1 - a),
+                visibility: a < 1.2 ? 'visible' : 'hidden',
+                pointerEvents: k === pg ? 'auto' : 'none',
+                transform: prefersReducedMotion
+                  ? 'none'
+                  : `translateX(${o * 75}%) translateZ(${-a * 320}px) rotateY(${o * -55}deg)`,
+                transition:
+                  drag.current || prefersReducedMotion
+                    ? 'none'
+                    : 'transform .8s cubic-bezier(.2,.85,.2,1),opacity .6s,visibility .8s',
+              }}
+            >
+              {carouselPages[k].map((i, j) => {
+                const p = PROJECTS[i],
+                  f = FEATURED_PROJECT_INDICES.indexOf(i);
+                return (
+                  <div
+                    key={i}
+                    className="flex"
+                    style={{
+                      transform:
+                        k === pg || prefersReducedMotion
+                          ? 'none'
+                          : `translateY(${30 + j * 22}px) scale(.9)`,
+                      transition: `transform .7s cubic-bezier(.2,1.3,.3,1) ${j * 70}ms`,
+                    }}
+                  >
+                    <button
+                      tabIndex={k === pg ? 0 : -1}
+                      onClick={() => open(i)}
+                      onMouseEnter={() => (sceneState.lock = f < 0 ? null : f)}
+                      onMouseLeave={() => (sceneState.lock = null)}
+                      className="hud group w-full text-left hover:-translate-y-1 hover:!border-sky-200 transition flex flex-col"
+                    >
+                      <div className="overflow-hidden">
+                        <div className="transition-transform duration-500 group-hover:scale-105 [&>svg]:!rounded-none">
+                          <ProjectIllustration i={i} />
+                        </div>
+                      </div>
+                      <div className="px-3 sm:px-4 py-2">
+                        <h3 className="text-sm sm:text-lg font-bold leading-snug">{p.name}</h3>
+                        <p className="text-xs sm:text-sm text-slate-300 leading-snug mt-0.5">
+                          {PROJECT_DESCRIPTIONS[i]}
+                        </p>
+                      </div>
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          );
+        })}
+      </div>
+      <div className="flex items-center justify-center gap-5 mt-4">
+        <Arrow d={-1} label="Previous projects" />
+        <div className="flex gap-1">
+          {Array.from({ length: n }, (_, k) => (
+            <button
+              key={k}
+              aria-label={'Show page ' + (k + 1)}
+              aria-current={k === pg}
+              onClick={() => go(k)}
+              className="py-3 px-0.5"
+            >
+              <span
+                className={
+                  'block h-1.5 rounded-full transition-all duration-500 ' +
+                  (k === pg ? 'w-10 bg-sky-200 shadow-[0_0_14px_#a9c8f5]' : 'w-4 bg-white/25')
+                }
+              />
+            </button>
+          ))}
+        </div>
+        <Arrow d={1} label="Next projects" />
+      </div>
+      <p className="text-center mt-1">
+        <button className="u m" onClick={archive}>
+          See all 24 in the archive
+        </button>
+      </p>
+    </div>
+  );
+});

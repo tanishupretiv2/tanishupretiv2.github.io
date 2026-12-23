@@ -1,357 +1,48 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tanish Upreti — Hardware and ML Portfolio</title>
-<meta name="claude:search" content="Interactive 3D portfolio of Tanish Upreti. Scrolling flies a camera across a floating cyan circuit city with four project stations, a BC Hydro substation and an about deck, plus project lab views and a 24-project archive.">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<style>
-:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-behavior:smooth;background:#050506}
-body{background:#050506;color:#e8eef2;font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.65}
-h1,h2,h3{font-family:Sora,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.2}
-.m{font:13px/1.6 'JetBrains Mono',ui-monospace,monospace;color:#b7c3cc}
-.hud{background:rgba(13,13,16,.92);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);box-shadow:0 0 40px rgba(0,0,0,.6);border-radius:14px}
-.u{padding:6px 4px;border-bottom:2px solid transparent}.u:hover,.u.on{border-color:#a9c8f5;text-shadow:0 0 12px #a9c8f5}
-.btn{border:1px solid #a9c8f5;border-radius:3px;padding:6px 14px}.btn:hover{background:rgba(255,255,255,.1)}
-a:focus-visible,button:focus-visible{outline:2px solid #a9c8f5;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.hud{position:relative;overflow:hidden}
-@supports (animation-timeline:view()){section article.hud{animation:fly linear both;animation-timeline:view();animation-range:entry 10% cover 42%}@keyframes fly{from{opacity:0;transform:perspective(900px) rotateX(28deg) translateY(90px) scale(.86)}}}
-@media (prefers-reduced-motion:reduce){section article.hud{animation:none}}
-.intro{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#050506;pointer-events:none;animation:out .5s 1.5s ease forwards}
-.intro b{font:600 clamp(20px,3vw,28px) Sora,sans-serif;letter-spacing:.02em;animation:in .8s ease both}
-.intro i{width:180px;height:1px;background:#fff;transform-origin:left;animation:load 1.3s .2s cubic-bezier(.6,0,.2,1) both}
-@keyframes in{from{opacity:0;transform:translateY(8px)}}@keyframes load{from{transform:scaleX(0)}}@keyframes out{to{opacity:0;visibility:hidden}}
-.shine{position:relative;overflow:hidden}.shine::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.09) 50%,transparent 65%);transform:translateX(-100%);transition:transform .7s}.shine:hover::before{transform:translateX(100%)}
-@media (prefers-reduced-motion:reduce){.intro{display:none}.shine::before{display:none}}
-.name{line-height:1.15;font-size:clamp(46px,10vw,112px);font-weight:700;white-space:nowrap}
-.name span{display:inline-block;background:linear-gradient(100deg,#fff 35%,#8e8e99 50%,#fff 65%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .8s cubic-bezier(.2,1.2,.4,1) both,shine 7s linear infinite}
-@keyframes rise{from{opacity:0;transform:translateY(.5em)}}@keyframes shine{to{background-position:-300% 0}}
-@media (prefers-reduced-motion:reduce){.name span{animation:none}}
-#home>*{opacity:calc(1 - var(--s,0)*1.7);translate:0 calc(var(--s,0)*-90px)}
-@media (prefers-reduced-motion:no-preference){
-#projects:not(.seen) h2,#projects:not(.seen) .hud{opacity:0}
-#projects.seen h2,#projects.seen .hud{animation:lift .7s cubic-bezier(.2,.8,.2,1) both}
-#projects.seen .hud{animation-delay:.12s}#projects.seen .flex:nth-child(2)>.hud{animation-delay:.22s}#projects.seen .flex:nth-child(3)>.hud{animation-delay:.32s}#projects.seen .flex:nth-child(4)>.hud{animation-delay:.42s}}
-@keyframes lift{from{opacity:0;translate:0 60px}}
-@media (prefers-reduced-motion:reduce){#home>*{translate:none}}
-</style>
-</head>
-<body>
-<div class="intro" aria-hidden="true"><b>Tanish Upreti</b><i></i></div>
-<div id="root"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
-<script type="text/babel" data-presets="react">
-const {useState,useEffect,useRef}=React;
-const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const EMAIL='tanishupreti@gmail.com';
-const ALL=`RootOut|Oct–Dec 2026|Python,PowerShell,ETW,PresentMon,OpenAI API|Timing=553.7 → 743.0 ms;Recovery=498.5 ms
-Reinforcement Learning for Inference Autoscaling|Nov–Dec 2026|PyTorch,DQN,Dueling DQN,Ray Serve|Frame rate=11.88–37.89 FPS;Startup=15.17 s;On-time frames=99.2%
-Arc (Android Motion Controller)|Nov 2026–Ongoing|Android,QR pairing,Forza testing|
-GameGuideLM|2026|Python,Qwen3,RAG,Speculative Decoding|Pass rate=18.4% → 68.4%;Coverage=20.6% → 75.9%
-Exact Feature-Level Fairness Attribution with GAMs|2026|GAMs,EBMs,SHAP,LIME|
-Faultline (unfinished prototype)|Aug 2026|Python,psutil|
-Collaborative Task Management Platform|Jan–Apr 2026|React,Node/Express,PostgreSQL,Docker,WebSockets|
-Reinforcement Learning Agents|2026|Q-Learning,SARSA,DQN,FrozenLake|
-CNN Text Classification|2026|PyTorch,GloVe,CNNs|Reported change=91.30% → 92.60%
-GPT-2 Sentiment Classification|2026|GPT-2|SST-2=71.25%
-FPGA Design and Architecture Labs|Sep–Dec 2025|VTR/VPR,Verilog,SystemVerilog|
-Automated Apple Quality Grading System|Sep 2024–Apr 2025|TensorFlow,CNNs|Accuracy=92%
-Interpretable Medical Image Classification|2025|CNNs,Grad-CAM,5-fold CV|
-Stock Price Prediction|2025|XGBoost|Records=10k+
-Semantic Document Retrieval System|2025|FAISS,Embeddings|
-IoT Temperature Monitoring System|Mar 2025|AWS EC2,MQTT|
-Microwave Transmission Line Design|2025|Cadence,Fabricated board|
-OCR-Based Sudoku Solver|2025|Tesseract,OpenCV|
-Workday Course Data Extractor|Sep 2024|JavaScript,Tampermonkey|
-130 nm CMOS Full Adder Design|2024|Cadence,LVS,Transient/corner|
-LEGO Piece Classification|2024|Logistic regression|
-Bidirectional Brushless DC Motor|2024|3D printing,H-bridge|
-Bluetooth-Controlled Ultrasonic Alarm|2024|C++,Energia,UART|
-Autonomous PiCar|2023|Keras,CNNs,Raspberry Pi|`.split('\n').map(r=>{const [name,date,tools,m]=r.split('|');return{name,date,tools,metrics:m?m.split(';').map(x=>x.split('=')):[]}});
-
-/* Add screenshot URLs or data URIs to shots to replace the placeholder frames. */
-const ST=[
-{p:ALL[0],title:'RootOut',line:'Finds what is fighting your app for CPU on Windows.',slot:'PresentMon frame-time trace',bars:[['timing, from',553.7],['timing, to',743],['recovery',498.5]],unit:'ms',
- slots:['ETW trace view','Diagnosis report'],shots:[],code:"import pandas as pd\n\ndf = pd.read_csv(\"frames.csv\")\nbase = df.query(\"phase == 'baseline'\").MsBetweenPresents\nload = df.query(\"phase == 'contention'\").MsBetweenPresents\n\ndef p99(x):\n    return x.quantile(0.99)\n\nprint(f\"p99 {p99(base):.1f} -> {p99(load):.1f} ms\")",
-  trades:['Longer traces catch rare stalls but take longer to sift.','Tracing adds its own load, which can disturb what you measure.']},
-{p:ALL[1],title:'RL Inference Autoscaling',line:'Reinforcement-learning policies that decide when to scale inference.',slot:'Reward curve',bars:[['low FPS',11.88],['high FPS',37.89]],unit:'',
- slots:['Ray Serve dashboard','Policy comparison plot'],shots:[],code:"class Dueling(nn.Module):\n    def __init__(self, obs, acts):\n        super().__init__()\n        self.body = nn.Sequential(nn.Linear(obs, 128), nn.ReLU())\n        self.value = nn.Linear(128, 1)\n        self.adv = nn.Linear(128, acts)\n\n    def forward(self, x):\n        h = self.body(x)\n        a = self.adv(h)\n        return self.value(h) + a - a.mean(-1, keepdim=True)",
-  trades:['More replicas absorb load but cost resources and startup time.','The reward decides how lateness is weighed against capacity.']},
-{p:ALL[3],title:'GameGuideLM',line:'A game-guide QA model that looks things up before answering.',slot:'Answer comparison',bars:[['pass before',18.4],['pass after',68.4],['coverage before',20.6],['coverage after',75.9]],unit:'%',
- slots:['Question and answer sample','Retrieved passages'],shots:[],code:"def answer(question, index, model, k=5):\n    passages = index.search(question, k)\n    context = \"\\n\\n\".join(p.text for p in passages)\n    prompt = (\n        \"Answer only from the guide.\\n\"\n        f\"{context}\\n\\nQ: {question}\\nA:\"\n    )\n    return model.generate(prompt, max_new_tokens=200)",
-  trades:['More retrieved text can cover more facts but slows each answer.','Speculative decoding only pays off when drafts are often accepted.']},
-{p:ALL[10],title:'FPGA Design & Architecture Labs',line:'Routing and area-delay evaluation with VTR/VPR.',slot:'VPR placement screenshot',bars:null,unit:'',
- slots:['Routing view','Simulation waveform'],shots:[],code:"module line_buffer #(parameter W = 8, DEPTH = 640) (\n  input  logic clk, en,\n  input  logic [W-1:0] din,\n  output logic [W-1:0] dout\n);\n  logic [W-1:0] mem [DEPTH];\n  logic [$clog2(DEPTH)-1:0] p = '0;\n  always_ff @(posedge clk) if (en) begin\n    dout <= mem[p];\n    mem[p] <= din;\n    p <= (p == DEPTH-1) ? '0 : p + 1'b1;\n  end\nendmodule",
-  trades:['Wider routing channels relieve congestion and cost area.','Pushing delay down usually costs area.']}];
-
-const XP=[
-['2023 · Distribution Asset & Planning','Electrical Engineering Intern, May–Aug',[['109,000+','ICBC EV records'],['300,000+','CYME points'],['75+','projects, CAD $100k–$5M, in SPOT']],'I identified feeder switches with DBSCAN and K-Means.'],
-['2024 · Protection & Control','Computer/Electrical Engineering Intern, May–Aug',[['~30%','less workflow time'],['~40%','better database access']],'I moved database access from ADODB to SQL, working in VB.NET, SQL Server and Access.']];
-const MORE=['UBC PAF Committee EE Rep, 2023–2024','Eng Soc Academic Director, 2022–2023','Army Cadets Warrant Officer, 2016–2021','U of T ISTEP EI workshop, Oct 2026','UBC/OpenCV, 2026','Startup Sprint, 2025'];
-const EDU=['UBC BASc Electrical Engineering, 2021–2025, Dean’s List 2024–2025','U of T MEng ECE, 2025–2027 (expected)'];
-
-/* single source of truth: t runs 0..7 across stops, progress = t/7 */
-const store={t:0,lock:null};
-const SPOTS=[[-15,0,6],[-6,0,-9],[8,0,-10],[16,0,2],[5,0,14]];
-
-/* one illustration per project, in the order of ALL */
-function Art({i}){
-  const c='#a9c8f5',v='#8e8e99',p='#f4f4f5',R=n=>Array.from({length:n},(_,k)=>k);
-  const T=(x,y,t,f='#e8eef2',z=13)=><text x={x} y={y} fill={f} fontSize={z} textAnchor="middle" fontFamily="JetBrains Mono,monospace">{t}</text>;
-  const L=(d,s=c,w=2,f='none')=><path d={d} stroke={s} strokeWidth={w} fill={f} strokeLinejoin="round" strokeLinecap="round"/>;
-  const Q=(x,y,w,h,f,o=1,k)=><rect key={k} x={x} y={y} width={w} height={h} rx="3" fill={f} opacity={o}/>;
-  const O=(x,y,r,f,s,k)=><circle key={k} cx={x} cy={y} r={r} fill={f} stroke={s} strokeWidth="2"/>;
-  const bars=(a,b,h1,h2,u)=><>{Q(70,130-h1,60,h1,v,.7)}{Q(190,130-h2,60,h2,c)}{T(100,122-h1,a+u)}{T(220,122-h2,b+u)}{T(100,145,'before')}{T(220,145,'after')}</>;
-  const art=[
-    <>{L('M15 100h25l8-8 8 12 10-4h30l15-52 10 12 12-10 10 14h22l15 45h25l10-6 10 8h50')}{T(60,130,'553.7 ms')}{T(145,28,'743.0 ms',p)}{T(260,130,'498.5 ms',c)}</>,
-    <>{R(9).map(k=>Q(20+k*20,120-[20,28,42,60,78,66,50,34,26][k],14,[20,28,42,60,78,66,50,34,26][k],k>2&&k<7?c:v,.85,k))}{O(260,70,36,'none','#334')}<circle cx="260" cy="70" r="36" fill="none" stroke={c} strokeWidth="7" strokeDasharray="224 227" transform="rotate(-90 260 70)"/>{T(260,75,'99.2%')}{T(160,142,'11.88–37.89 FPS · 15.17 s start')}</>,
-    <><g transform="rotate(-18 110 75)">{Q(60,45,100,60,'#1c1c22')}{L('M60 45h100v60h-100z')}{O(78,75,8,p)}{O(142,75,8,v)}</g>{L('M45 30q65-30 130 0',v)}{R(25).map(k=>(k*7)%3?Q(220+(k%5)*14,40+Math.floor(k/5)*14,12,12,c,.9,k):null)}{T(160,142,'tilt to steer · QR pair')}</>,
-    bars('18.4','68.4',21,80,'%'),
-    <>{['M20 100q40-70 80-30','M120 60q35 70 80 10','M220 110q30-10 40-50t40-20'].map((d,k)=><g key={k}>{L(d,[c,v,p][k],3)}</g>)}{T(60,135,'f(age)')}{T(160,135,'f(income)')}{T(265,135,'f(hours)')}</>,
-    <>{L('M15 90h60l10-45 12 80 10-35h50l8-60 14 100 10-40h115')}{L('M157 25l8 14h-16z',p,2,p)}{T(160,145,'psutil process watch')}</>,
-    <>{[0,1,2].map(k=><g key={k}>{Q(20+k*98,15,86,118,'#1c1c22')}{R(3-k%2).map(n=>Q(28+k*98,28+n*32,70,24,[c,v,p][k],.75,n))}</g>)}{T(160,147,'live board')}</>,
-    <>{R(16).map(k=>Q(98+(k%4)*32,8+Math.floor(k/4)*32,29,29,[5,7,11,12].includes(k)?'#0b0b0e':'#34343e',1,k))}{L('M112 22h32v64h32v32h16',c,4)}{O(112,22,7,p)}{O(208,118,7,c)}{T(160,147,'FrozenLake')}</>,
-    bars('91.30','92.60',74,82,'%'),
-    <>{L('M80 120a80 80 0 0 1 160 0','#334',16)}{L('M80 120a80 80 0 0 1 129-63',c,16)}{T(160,115,'71.25%','#fff',24)}{T(160,142,'SST-2 sentiment')}</>,
-    <>{R(24).map(k=>Q(56+(k%6)*36,10+Math.floor(k/6)*32,26,24,[2,9,10,15,21].includes(k)?c:'#2a2a32',1,k))}{L('M82 22h46v32h62v32h26',p,3)}{T(160,147,'place and route')}</>,
-    <>{L('M160 45c-60-30-75 75-20 90 10 3 14-5 20-5s10 8 20 5c55-15 40-120-20-90z',p,3,'#26262e')}{L('M160 45q0-22 18-30')}{L('M85 20h-20v20M235 20h20v20M85 135h-20v-20M235 135h20v-20')}{T(285,80,'92%')}</>,
-    <>{Q(90,10,140,120,'#202027')}{R(30).map(k=>O(102+(k*47)%118,20+(k*29)%100,4,'#8a5a90','none',k))}{O(180,60,34,'rgba(255,255,255,.2)','none')}{O(180,60,18,'rgba(214,230,255,.7)','none')}{T(160,147,'Grad-CAM')}</>,
-    <>{R(13).map(k=>{const y=100-k*5-(k%3)*14;return <g key={k}>{L(`M${30+k*22} ${y-14}v52`,k%3?c:p,1)}{Q(24+k*22,y,12,24,k%3?c:p,1)}</g>})}{T(160,147,'XGBoost · 10k+ records')}</>,
-    <>{R(26).map(k=>O(30+(k*61)%260,15+(k*37)%110,4,v,'none',k))}{[[120,50],[190,45],[185,100]].map(([x,y],k)=><g key={k}>{L(`M160 70L${x} ${y}`)}{O(x,y,6,c)}</g>)}{O(160,70,9,p)}{T(160,147,'nearest embeddings')}</>,
-    <>{L('M60 25v70a18 18 0 1 0 20 0V25a10 10 0 0 0-20 0z',c,3)}{L('M70 105V55',p,8)}{L('M115 80h60',v,3)}{L('M200 100a22 22 0 0 1 5-43 32 32 0 0 1 60 5 20 20 0 0 1-5 38z',c,3)}{T(160,142,'MQTT to AWS EC2')}</>,
-    <>{Q(30,15,260,110,'#16161b')}{L('M45 75h60V35h22v40h55v40h22V75h60','#d6be8c',10)}{[45,265].map(x=>O(x,75,9,'#d6be8c','#fff',x))}{T(160,145,'fabricated line')}</>,
-    <>{L('M100 10h120v120H100zM140 10v120M180 10v120M100 50h120M100 90h120')}{[['5',120,35],['3',160,75],['7',200,115],['9',200,35]].map(([n,x,y])=><g key={n}>{T(x,y,n,'#fff',20)}</g>)}{L('M75 70h170',p,3)}{T(160,147,'OCR solve')}</>,
-    <>{Q(20,20,120,100,'#1c1c22')}{R(5).map(k=>Q(30,32+k*17,100,9,v,.6,k))}{L('M152 70h30m-10-9 10 9-10 9',p,3)}{R(12).map(k=>Q(196+(k%3)*36,30+Math.floor(k/3)*22,32,18,c,k<3?1:.4,k))}{T(160,143,'course table export')}</>,
-    <>{L('M60 40h40q30 0 30 25t-30 25H60zM190 70h25q20 0 45 25-25 25-45 25h-25q14-25 0-50z',c,3)}{L('M20 55h40M20 75h40M130 65h20v20h38M20 110h155',v)}{T(245,30,'130 nm')}{T(70,145,'full adder')}</>,
-    <>{[[60,90,p],[140,55,c],[220,95,v]].map(([x,y,f])=><g key={x}>{Q(x,y,60,34,f)}{Q(x+8,y-9,16,10,f)}{Q(x+36,y-9,16,10,f)}</g>)}{L('M40 25L290 80','#fff')}{T(160,147,'piece classifier')}</>,
-    <>{O(160,70,56,'none',v)}{O(160,70,22,'#2a2a32',c)}{R(6).map(k=><g key={k} transform={`rotate(${k*60} 160 70)`}>{Q(150,18,20,24,k%2?c:p)}</g>)}{T(160,147,'brushless, both directions')}</>,
-    <>{Q(45,50,70,45,'#1c1c22')}{O(65,72,12,'none',c)}{O(95,72,12,'none',c)}{[0,1,2].map(k=><g key={k}>{L(`M${135+k*30} ${50-k*8}q22 ${22+k*8} 0 ${44+k*16}`)}</g>)}{Q(245,30,18,90,p,.8)}{T(160,145,'UART + Bluetooth alarm')}</>,
-    <>{L('M110 140L145 10M230 140L180 10','#fff',3)}{L('M168 135V20',c,2)}{Q(140,80,56,40,p)}{O(140,90,8,'#111',c)}{O(196,90,8,'#111',c)}{O(168,95,7,c)}{T(60,40,'Keras')}{T(268,40,'Pi')}</>
-  ];
-  return <svg viewBox="0 0 320 155" className="w-full rounded-lg" style={{background:'linear-gradient(160deg,#141418,#08080a)'}} role="img" aria-label={'Illustration for '+ALL[i].name}>{art[i]}</svg>;
-}
-function Overlay({label,onClose,children}){
-  const ref=useRef(),busy=useRef(false);
-  const shut=()=>{if(busy.current)return;busy.current=true;if(REDUCED)return onClose();ref.current.animate([{clipPath:'circle(150% at 50% 50%)'},{clipPath:'circle(0% at 50% 50%)'}],{duration:320,easing:'ease-in',fill:'forwards'}).onfinish=onClose};
-  useEffect(()=>{const prev=document.activeElement,k=e=>e.key==='Escape'&&shut();addEventListener('keydown',k);document.body.style.overflow='hidden';ref.current.focus();
-    if(!REDUCED)ref.current.animate([{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(150% at 50% 50%)'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});
-    return()=>{removeEventListener('keydown',k);document.body.style.overflow='';prev&&prev.focus({preventScroll:true})}},[]);
-  return <div ref={ref} tabIndex="-1" role="dialog" aria-modal="true" aria-label={label} className="fixed inset-0 z-50 overflow-y-auto bg-[#050506]/70 px-4 pb-8" style={{paddingTop:'calc(1rem + env(safe-area-inset-top,0px))'}}>
-    <div className="max-w-6xl mx-auto"><div className="flex justify-end mb-3"><button onClick={shut} className="btn hud m">Close (Esc)</button></div>{children}</div>
-  </div>;
-}
-
-
-const FLAG=[0,1,3,10], ORDER=[...FLAG,...ALL.map((_,i)=>i).filter(i=>!FLAG.includes(i))];
-const metricText=p=>p.metrics.length?p.metrics.map(x=>x.join(': ')).join(' · '):p.tools.split(',').join(' · ');
-
-function Lab({i,onClose}){
-  const p=ALL[i],f=FLAG.indexOf(i),s=ST[f];
-  const [tab,setTab]=useState(s?'Code':'Details');
-  useEffect(()=>{store.lock=s?f:null;return()=>{store.lock=null}},[]);
-  const tabs=['Details',...(s?['Code','Trade-offs']:[])];
-  return <Overlay label={p.name} onClose={onClose}><div className="grid lg:grid-cols-2 gap-4">
-    <div className="hud p-4 self-start"><Art i={i}/><p className="m mt-2">Illustration, not a project screenshot</p>{s&&s.shots.map(x=><img key={x} src={x} alt={p.name} className="w-full mt-3"/>)}</div>
-    <div className="hud p-5 min-w-0"><p className="m">{p.date}</p><h2 className="text-3xl font-bold">{p.name}</h2>{s&&<p className="mt-2">{s.line}</p>}
-      <div role="tablist" className="flex gap-5 my-4">{tabs.map(x=><button key={x} role="tab" aria-selected={x===tab} onClick={()=>setTab(x)} className={"u m "+(x===tab?'on':'')}>{x}</button>)}</div>
-      {tab==='Details'&&<><p className="m">{p.tools.split(',').join(' · ')}</p>{p.metrics.map(([l,v])=><div key={l} className="flex justify-between gap-3 py-2 border-b border-white/10"><span>{l}</span><span className="m !text-sky-200">{v}</span></div>)}</>}
-      {tab==='Code'&&<><p className="m text-amber-200">Sample code, not from the project repository</p><pre className="m mt-2 p-3 bg-black/50 overflow-x-auto">{s.code}</pre></>}
-      {tab==='Trade-offs'&&<><p className="m text-amber-200">General to this approach, draft</p>{s.trades.map(x=><p key={x} className="mt-3">{x}</p>)}</>}
-    </div>
-  </div></Overlay>;
-}
-
-/* drag or swipe pages that turn in 3D */
-const BLURB=['Finds what is competing for CPU on Windows','RL policies that decide when to scale inference','Steer games by tilting an Android phone','Game-guide QA that retrieves before answering','Exact per-feature fairness attribution','An unfinished process-monitoring prototype','A shared, real-time task board for teams','Q-Learning, SARSA and DQN on FrozenLake','Classifying text with GloVe and PyTorch','Sentiment classification with GPT-2','Routing and area-delay evaluation in VTR/VPR','CNN-based quality grading for apples','CNN predictions explained with Grad-CAM','An XGBoost model on 10k+ records','Search by meaning with FAISS embeddings','Temperature data sent over MQTT to AWS','A transmission line board, designed and fabricated','Reads a puzzle with OCR, then solves it','Pulls course data out of Workday','A 130 nm adder checked with LVS and corners','Sorting LEGO pieces with logistic regression','A 3D-printed motor driven by an H-bridge','An ultrasonic alarm controlled over Bluetooth','A Raspberry Pi car steered by a CNN'];
-/* drag, swipe or arrow buttons; pages turn in 3D */
-function Projects({open,archive}){
-  const [pg,setPg]=useState(0),[dx,setDx]=useState(0),drag=useRef(null),moved=useRef(false),wheel=useRef(0),n=6;
-  const go=k=>setPg((k+n)%n);
-  const down=e=>{drag.current={x:e.clientX,w:e.currentTarget.offsetWidth};moved.current=false};
-  const move=e=>{const d=drag.current;if(!d)return;const x=e.clientX-d.x;if(!moved.current&&Math.abs(x)<8)return;if(!moved.current){moved.current=true;e.currentTarget.setPointerCapture(e.pointerId)}setDx(x/d.w)};
-  const up=()=>{if(!drag.current)return;drag.current=null;if(Math.abs(dx)>.15)go(pg+(dx<0?1:-1));setDx(0)};
-  const spin=e=>{if(Math.abs(e.deltaX)<30||Math.abs(e.deltaX)<Math.abs(e.deltaY)||Date.now()-wheel.current<600)return;wheel.current=Date.now();go(pg+Math.sign(e.deltaX))};
-  const Arrow=({d,label})=><button aria-label={label} onClick={()=>go(pg+d)} className="group w-14 h-14 rounded-full grid place-items-center p-[2px] bg-gradient-to-br from-sky-200 to-zinc-500 shadow-[0_0_24px_rgba(255,255,255,.14)] hover:scale-110 active:scale-95 transition">
-    <span className="w-full h-full rounded-full grid place-items-center bg-[#0c0c0f] group-hover:bg-transparent transition"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d={d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}/></svg></span></button>;
-  return <div className="w-full max-w-5xl mx-auto" onKeyDown={e=>{if(e.key==='ArrowRight')go(pg+1);if(e.key==='ArrowLeft')go(pg-1)}}>
-    <h2 className="text-4xl font-bold text-center mb-4">Projects</h2>
-    <div className="grid cursor-grab active:cursor-grabbing select-none" style={{perspective:1400,touchAction:'pan-y',overflowX:'clip'}} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onPointerLeave={up} onWheel={spin}
-      onClickCapture={e=>{if(moved.current){e.stopPropagation();moved.current=false}}}>
-      {Array.from({length:n},(_,k)=>{const o=k-pg+dx,a=Math.abs(o);return <div key={k} aria-hidden={k!==pg} className="grid grid-cols-2 gap-3 sm:gap-5 p-1" style={{gridArea:'1/1',opacity:Math.max(0,1-a),visibility:a<1.2?'visible':'hidden',pointerEvents:k===pg?'auto':'none',
-        transform:REDUCED?'none':`translateX(${o*75}%) translateZ(${-a*320}px) rotateY(${o*-55}deg)`,transition:drag.current||REDUCED?'none':'transform .8s cubic-bezier(.2,.85,.2,1),opacity .6s,visibility .8s'}}>
-        {ORDER.slice(k*4,k*4+4).map((i,j)=>{const p=ALL[i],f=FLAG.indexOf(i);return <div key={i} className="flex" style={{transform:k===pg||REDUCED?'none':`translateY(${30+j*22}px) scale(.9)`,transition:`transform .7s cubic-bezier(.2,1.3,.3,1) ${j*70}ms`}}>
-          <button tabIndex={k===pg?0:-1} onClick={()=>open(i)} onMouseEnter={()=>store.lock=f<0?null:f} onMouseLeave={()=>store.lock=null} className="hud group w-full text-left hover:-translate-y-1 hover:!border-sky-200 transition flex flex-col">
-            <div className="overflow-hidden"><div className="transition-transform duration-500 group-hover:scale-105 [&>svg]:!rounded-none"><Art i={i}/></div></div>
-            <div className="px-3 sm:px-4 py-2"><h3 className="text-sm sm:text-lg font-bold leading-snug">{p.name}</h3><p className="text-xs sm:text-sm text-slate-300 leading-snug mt-0.5">{BLURB[i]}</p></div></button></div>})}
-      </div>})}
-    </div>
-    <div className="flex items-center justify-center gap-5 mt-4"><Arrow d={-1} label="Previous projects"/>
-      <div className="flex gap-1">{Array.from({length:n},(_,k)=><button key={k} aria-label={'Show page '+(k+1)} aria-current={k===pg} onClick={()=>go(k)} className="py-3 px-0.5"><span className={"block h-1.5 rounded-full transition-all duration-500 "+(k===pg?'w-10 bg-sky-200 shadow-[0_0_14px_#a9c8f5]':'w-4 bg-white/25')}/></button>)}</div>
-      <Arrow d={1} label="Next projects"/></div>
-    <p className="text-center mt-1"><button className="u m" onClick={archive}>See all 24 in the archive</button></p>
-  </div>;
-}
-
-/* work experience: what I did, in plain sentences */
-const JOBS=[
-  {when:'May–Aug 2023',team:'Distribution Asset & Planning',role:'Electrical Engineering Intern',tint:'from-sky-200 to-blue-500',
-   did:[['Problem','Engineers needed to make sense of 109,000+ ICBC EV records alongside 300,000+ CYME distribution network points, while tracking 75+ capital projects.'],
-     ['What I did','Ran the EV and CYME data analysis, built feeder-switch identification with DBSCAN and K-Means, and tracked the 75+ projects (CAD $100k–$5M) in SPOT.'],
-     ['Impact','Planning engineers could analyze distribution assets and EV load impacts faster across the network.']],tools:['DBSCAN','K-Means','CYME','SPOT']},
-  {when:'May–Aug 2024',team:'Protection & Control',role:'Computer/Electrical Engineering Intern',tint:'from-zinc-400 to-zinc-400',
-   did:[['Problem','Legacy ADODB database access in the internal VB.NET, SQL Server and Access tooling was slowing the team’s daily work.'],
-     ['What I did','Owned the migration from ADODB to SQL across the workflow.'],
-     ['Impact','The Protection & Control team’s workflow time fell by about 30%, and database access improved by about 40%.']],tools:['VB.NET','SQL Server','Access']}];
-function Experience(){
-  return <div className="w-full max-w-5xl mx-auto">
-    <h2 className="text-4xl sm:text-5xl font-bold text-center">Work experience</h2>
-    <div className="h-8"/>
-    <div className="grid md:grid-cols-2 gap-x-5 md:grid-rows-[repeat(5,auto)]">{[...JOBS].reverse().map(j=><article key={j.when} className="hud mb-5 md:mb-0 md:row-span-5 grid md:grid-rows-subgrid border-t-4 !border-t-sky-300">
-      <header className="px-6 pt-5 pb-4 border-b border-white/10"><p className="m !text-sky-200">BC Hydro · {j.when}</p><h3 className="text-2xl font-bold mt-1">{j.team}</h3><p className="text-slate-300 text-base">{j.role}</p></header>
-      {j.did.map(([h,x])=><div key={h} className="mx-6 pt-4 pl-4 relative"><span className="absolute left-0 top-5 bottom-1 w-0.5 rounded bg-sky-300"/><h4 className="font-bold leading-6">{h}</h4><p className="text-slate-300 text-base leading-relaxed">{x}</p></div>)}
-      <div className="flex flex-wrap content-start gap-2 px-6 pt-5 pb-6">{j.tools.map(x=><span key={x} className="m rounded-full border border-white/20 px-3 py-0.5">{x}</span>)}</div>
-    </article>)}</div>
-  </div>;
-}
-
-const CONTACT=[['Email',EMAIL,'mailto:'+EMAIL,'M3 6h18v12H3zM3 7l9 7 9-7'],['GitHub','tanishupretiv2','https://github.com/tanishupretiv2','M9 7l-5 5 5 5M15 7l5 5-5 5'],['LinkedIn','in/tanishupreti','https://linkedin.com/in/tanishupreti','M6 10v8M6 6v.5M11 18v-8M11 13c0-4 7-4 7 0v5'],['Resume','View the summary',null,'M7 3h7l4 4v14H7zM14 3v5h4M10 13h5M10 17h5']];
-const CERTS=[['Emotional intelligence','U of T ISTEP workshop','Oct 2026','M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z'],['OpenCV','UBC','2026','M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'],['Startup Sprint','Program','2025','M13 2L4 14h6l-1 8 9-12h-6z']];
-const Ico=({d,s=22})=><svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={d}/></svg>;
-function About({cv}){
-  const card=useRef();
-  const tilt=e=>{if(REDUCED)return;const el=card.current,r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.style.transform=`perspective(900px) rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*14}deg)`;el.style.setProperty('--x',x*100+'%');el.style.setProperty('--y',y*100+'%')};
-  const Mark=({k})=><span className="text-white font-bold">{k}</span>;
-  const tile="shine group flex items-center gap-3 rounded-2xl border border-white/15 bg-[#0c0c0f] p-4 text-left hover:-translate-y-1 hover:border-white/60 transition";
-  return <div className="w-full max-w-5xl mx-auto">
-    <div className="grid md:grid-cols-[20rem_1fr] gap-10 items-center">
-      <div ref={card} onPointerMove={tilt} onPointerLeave={()=>card.current.style.transform=''} className="rounded-3xl p-px transition-transform duration-200" style={{background:'linear-gradient(150deg,rgba(169,200,245,.85),rgba(169,200,245,.12) 35%,rgba(255,255,255,.06) 65%,rgba(169,200,245,.55))'}}>
-        <div className="rounded-3xl p-7" style={{background:'radial-gradient(circle at var(--x,25%) var(--y,0%),rgba(169,200,245,.18),transparent 55%),radial-gradient(circle at 100% 100%,rgba(120,160,235,.12),transparent 55%),#0a0a0c'}}>
-          <div className="flex items-start justify-between">
-            <div className="w-16 h-16 rounded-2xl border border-white/30 grid place-items-center text-2xl font-bold" style={{fontFamily:'Sora',background:'linear-gradient(160deg,#2a2a31,#0f0f12)'}}>TU</div>
-            <p className="flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs"><span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse motion-reduce:animate-none"/>Available May 2027</p></div>
-          <h3 className="text-2xl font-bold mt-5">Tanish Upreti</h3><p className="m">Toronto, ON · Full-time</p>
-          <div className="mt-5 space-y-3">{[['University of Toronto','MEng, ECE','2025–2027 (expected)'],['University of British Columbia','BASc, Electrical','2021–2025 · Dean’s List 2024–2025']].map(([u,d,y])=><div key={u} className="rounded-xl bg-white/[.05] border border-white/10 p-3">
-            <p className="text-xs text-zinc-400">{u}</p><p className="font-bold">{d}</p><p className="text-xs text-zinc-400 mt-0.5">{y}</p></div>)}</div>
-        </div></div>
-      <div><h2 className="text-5xl font-bold">About me</h2>
-        <p className="mt-5 text-xl">I’m Tanish, an <Mark k="electrical engineer"/> from UBC now doing my <Mark k="MEng in ECE"/> at U of T.</p>
-        <p className="mt-4">At BC Hydro I worked on EV and feeder data one summer and on workflow and database speed the next. My projects run from FPGA labs and a CMOS full adder to reinforcement learning, language models and Windows performance diagnostics.</p>
-        <p className="mt-4">Before and during school I was an Army Cadets Warrant Officer, Eng Soc Academic Director and EE representative on the UBC PAF Committee.</p>
-      </div></div>
-    <h3 className="text-xl font-bold text-center mt-12 mb-4">Certifications</h3>
-    <ul className="grid sm:grid-cols-3 gap-3 max-w-3xl mx-auto">{CERTS.map(([n,by,when,d])=><li key={n} className="shine rounded-xl border border-white/15 bg-[#0c0c0f] p-3 text-center hover:-translate-y-1 hover:border-white/50 transition">
-      <span className="mx-auto w-10 h-10 rounded-full grid place-items-center border border-white/35 text-sky-200"><Ico d={d} s={18}/></span>
-      <p className="font-bold text-sm mt-2">{n}</p><p className="text-xs text-zinc-400">{by} · {when}</p></li>)}</ul>
-    <nav aria-label="Contact" className="mt-14 mx-auto w-fit flex flex-wrap justify-center gap-1 rounded-3xl border border-white/15 bg-[#0c0c0f]/90 p-1.5">{CONTACT.map(([l,sub,h,d])=>{const c="flex items-center gap-2 rounded-full px-5 py-2.5 font-bold text-sm hover:bg-white hover:text-black transition",inner=<><Ico d={d} s={18}/>{l==='Email'?'Email me':l}{l!=='Email'&&' ↗'}</>;
-      return h?<a key={l} href={h} target="_blank" rel="noreferrer" title={sub} className={c}>{inner}</a>:<button key={l} onClick={cv} className={c}>{inner}</button>})}</nav>
-  </div>;
-}
-
-/* exploded flip-chip package: substrate, interposer, compute die + HBM, heat spreader */
-function Scene(){
-  const ref=useRef();
-  useEffect(()=>{
-    const c=ref.current,g=c.getContext('2d');let W,H,raf,mx=0,my=0,sm=0;
-    const B=(x,y,z,w,h,d,col,deco)=>({x,y,z,w,h,d,col,deco});
-    const R=n=>Array.from({length:n},(_,i)=>i);
-    /* top-face artwork, as polylines in the face's own -1..1 space */
-    const rect=(a,b,x,y)=>[[a,b],[x,b],[x,y],[a,y],[a,b]];
-    const route=R(36).map(i=>{const s=i%4,o=-.62+(i>>2)*.155,p=[[.96,o*1.45],[.8,o*1.45],[.66,o],[.5,o]];return p.map(([x,y])=>s===0?[x,y]:s===1?[-x,y]:s===2?[y,x]:[y,-x])});
-    const plan=[rect(-.94,-.94,.94,.94),rect(-.8,-.8,.8,.8),...R(9).map(i=>{const v=-.64+i*.16;return[[-.64,v],[.64,v]]}),...R(9).map(i=>{const v=-.64+i*.16;return[[v,-.64],[v,.64]]})];
-    const mesh=R(11).map(i=>{const v=-.9+i*.18;return[[-.9,v],[-.5,v*.7],[.5,v*.7],[.9,v]]});
-    const caps=R(7).flatMap(i=>[-1,1].flatMap(s=>[B((i-3)*.55,.2,s*2.55,.22,.12,.14,[150,150,158]),B(s*2.55,.2,(i-3)*.55,.14,.12,.22,[150,150,158])]));
-    const hbm=[-1.95,1.95].flatMap(x=>[-.78,.78].flatMap(z=>R(5).map(k=>B(x,.07+k*.12,z,.82,.08,1.28,k?[34,34,40]:[66,70,86],k===4?[rect(-.82,-.88,.82,.88),...R(5).map(j=>[[-.6,-.6+j*.3],[.6,-.6+j*.3]])]:null))));
-    const layers=[
-      ['Package substrate',[B(0,0,0,6,.24,6,[17,17,20],route),...caps]],
-      ['Silicon interposer',[B(0,0,0,5.3,.12,4.1,[28,28,34],mesh)]],
-      ['Compute die and HBM',[B(0,.12,0,2.5,.2,2.9,[58,62,78],plan),...hbm,...R(30).map(i=>({...B((i%5-2)*.38,.26,(Math.floor(i/5)-2.5)*.38,.3,.08,.3,[64,70,90]),wave:i%5+Math.floor(i/5)}))]],
-      ['Heat spreader',[B(0,0,0,4.9,.26,3.8,[112,114,122],[rect(-.92,-.9,.92,.9),rect(-.5,-.5,.5,.5)])]]];
-    const F=[[[4,5,6,7],[0,1,0]],[[0,1,5,4],[0,0,-1]],[[2,3,7,6],[0,0,1]],[[1,2,6,5],[1,0,0]],[[3,0,4,7],[-1,0,0]]];
-    const size=()=>{const r=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0)};
-    const move=e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5};
-    const path=pts=>{g.beginPath();pts.forEach((p,k)=>k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]))};
-    const draw=ms=>{
-      const t=REDUCED?0:ms/1000;sm+=(Math.min(1,scrollY/innerHeight)-sm)*(REDUCED?1:.08);
-      g.fillStyle='#050506';g.fillRect(0,0,W,H);
-      const low=H*.18*Math.max(0,Math.min(1,1-(document.getElementById('about')?.getBoundingClientRect().top??H)/H)),cy=low+H*(.33+.17*sm),S=Math.min(W*.085,H*.054)*(1+.3*sm);
-      const halo=g.createRadialGradient(W/2,cy,0,W/2,cy,S*9);halo.addColorStop(0,'rgba(170,190,230,.13)');halo.addColorStop(1,'transparent');g.fillStyle=halo;g.fillRect(0,0,W,H);
-      const yaw=.7+Math.sin(t*.25)*.35+mx*.6+sm*.9,pitch=.62+my*.2,gap=1.6+.1*Math.sin(t*.6)-sm*1.15;
-      const cs=Math.cos(yaw),sn=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
-      const P=(x,y,z)=>{const X=x*cs-z*sn,Z=x*sn+z*cs,Y=y*cp-Z*sp,D=y*sp+Z*cp,f=22/(22-D);return[W/2+X*S*f,cy-Y*S*f,D]};
-      const ab=Math.max(0,Math.min(1,1-document.getElementById('about').getBoundingClientRect().top/H)),dim=(1-.68*sm)*(1-.6*ab);g.globalAlpha=dim;
-      const ly=n=>(n-1.5)*gap+(n===3?.7*(1-sm):0);
-      layers.forEach(([name,boxes],n)=>{
-        const hot=store.lock===n,base=g.globalAlpha;if(n===3)g.globalAlpha=base*.55;
-        if(n){g.setLineDash([2,6]);g.strokeStyle='rgba(255,255,255,.22)';g.lineWidth=1;[[-2,-1.6],[2,-1.6],[2,1.6],[-2,1.6]].forEach(([x,z])=>{path([P(x,ly(n-1),z),P(x,ly(n),z)]);g.stroke()});g.setLineDash([])}
-        boxes.map((b,i)=>({b,d:i===0?-1e9:P(b.x,ly(n)+b.y,b.z)[2]})).sort((a,z)=>a.d-z.d).forEach(({b})=>{
-          const v=[];for(const h of[-b.h/2,b.h/2])for(const[a,d]of[[-1,-1],[1,-1],[1,1],[-1,1]])v.push(P(b.x+a*b.w/2,ly(n)+b.y+h,b.z+d*b.d/2));
-          F.forEach(([ix,[nx,ny,nz]])=>{const X=nx*cs-nz*sn,Z=nx*sn+nz*cs;if(ny*sp+Z*cp<=0)return;
-            const li=.6+.75*Math.max(0,ny*.7-X*.55+Z*.3);path([...ix,ix[0]].map(q=>v[q]));const f=b.wave===undefined?0:Math.max(0,Math.sin(t*2.4-b.wave*.7))**6;g.fillStyle=`rgb(${b.col.map((q,k)=>Math.min(255,q*li+f*[120,160,190][k]))})`;g.fill();g.strokeStyle=hot?'#fff':'rgba(255,255,255,.2)';g.lineWidth=hot?1.4:.7;g.stroke()});
-          if(b.deco){const Q=([u,w])=>P(b.x+u*b.w/2,ly(n)+b.y+b.h/2,b.z+w*b.d/2);g.strokeStyle=n===0?'rgba(214,190,140,.45)':n===3?'rgba(255,255,255,.35)':'rgba(190,210,255,.35)';g.lineWidth=.8;b.deco.forEach(l=>{path(l.map(Q));g.stroke()});
-            if(n===0||n===2)b.deco.forEach((l,i)=>{if(i%3)return;const u=(t*.35+i*.19)%1,a=Q(l[0]),z=Q(l[l.length-1]);g.fillStyle='#e6efff';g.fillRect(a[0]+(z[0]-a[0])*u-1.2,a[1]+(z[1]-a[1])*u-1.2,2.4,2.4)})}
-        });
-        g.globalAlpha=base;
-        if(n===3){const at=(x,z)=>P(x,ly(n)+.14,z),o=at(0,0),u=at(0,-1),w=at(1,0);g.save();g.globalAlpha=base;g.transform(u[0]-o[0],u[1]-o[1],w[0]-o[0],w[1]-o[1],o[0],o[1]);g.scale(.01,.01);
-          g.font='700 72px Sora,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='rgba(255,255,255,.45)';g.fillText('TU',2,3);g.fillStyle='#17171b';g.fillText('TU',0,0);g.restore()}
-        /* leader line and label, so every layer reads as a real part */
-        if(W>760&&sm<.5){const e=P(2.4,ly(n),0),x=W/2+S*6,y=cy-(n-1.5)*S*gap*.85-(n===3?S*.6:0);g.globalAlpha=(1-sm*2)*.9;g.strokeStyle='rgba(255,255,255,.3)';g.lineWidth=1;path([e,[x-24,y],[x,y]]);g.stroke();g.fillStyle='#d4d4d8';g.font='13px JetBrains Mono,monospace';g.fillText(name,x+8,y+4);g.globalAlpha=1-.68*sm}
-      });
-      g.globalAlpha=1;raf=requestAnimationFrame(draw);
-    };
-    size();addEventListener('resize',size);addEventListener('pointermove',move);raf=requestAnimationFrame(draw);
-    return()=>{cancelAnimationFrame(raf);removeEventListener('resize',size);removeEventListener('pointermove',move)};
-  },[]);
-  return <canvas ref={ref} aria-hidden="true" className="fixed inset-0 w-full h-full"/>;
-}
-
-function App(){
-  useEffect(()=>{const home=document.getElementById('home'),proj=document.getElementById('projects');
-    const fade=()=>home.style.setProperty('--s',Math.min(1,scrollY/innerHeight));addEventListener('scroll',fade,{passive:true});fade();
-    const o=new IntersectionObserver(([e])=>proj.classList.toggle('seen',e.isIntersecting),{threshold:.2});o.observe(proj);
-    return()=>{removeEventListener('scroll',fade);o.disconnect()}},[]);
-  const [nav,setNav]=useState('home'),[lab,setLab]=useState(null),[arch,setArch]=useState(false),[cv,setCv]=useState(false);
-  useEffect(()=>{const on=()=>{const s=[...document.querySelectorAll('[data-stop]')];let i=0;while(i<3&&scrollY>=s[i+1].offsetTop-1)i++;
-      store.t=i<3?i+Math.max(0,(scrollY-s[i].offsetTop)/(s[i+1].offsetTop-s[i].offsetTop)):3;
-      const r=Math.round(store.t);setNav(['home','projects','experience','about'][r])};
-    addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on();if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
-    return()=>{removeEventListener('scroll',on);removeEventListener('resize',on)}},[]);
-  const stop="relative min-h-screen flex items-center justify-center px-4 sm:px-10 py-16";
-  return <>
-    <Scene/>
-    <nav aria-label="Main" className="fixed top-0 inset-x-0 z-40 flex justify-center gap-3 sm:gap-7 px-3 sm:px-10 py-2 m bg-gradient-to-b from-[#050506] to-transparent" style={{paddingTop:'calc(.5rem + env(safe-area-inset-top,0px))'}}>
-      {['home','projects','experience','about'].map(id=><a key={id} href={'#'+id} className={"u capitalize "+(nav===id?'on':'')}>{id}</a>)}
-      <button onClick={()=>setCv(true)} className="u">Resume ↗</button>
-    </nav>
-    <main className="relative z-10">
-      <section data-stop id="home" className="relative min-h-screen flex flex-col items-center justify-end text-center px-4 pb-10">
-        <h1 aria-label="Tanish Upreti" className="name">{[...'Tanish Upreti'].map((c,i)=><span key={i} aria-hidden="true" style={{animationDelay:1.6+i*.05+'s,'+i*-.25+'s'}}>{c===' '?'\u00a0':c}</span>)}</h1>
-        <p className="mt-2 max-w-xl text-base sm:text-lg text-zinc-300">Trained in electrical engineering, now building in computer hardware and machine learning.</p>
-        <div className="flex flex-wrap justify-center gap-2 mt-3">{['U of T MEng ECE','UBC BASc EE','May 2027'].map(x=><span key={x} className="m rounded-full border border-sky-200/50 bg-[#0c0c0f]/80 px-4 py-1">{x}</span>)}</div>
-        <a href="#projects" className="inline-block mt-6 m !text-sky-200 animate-bounce motion-reduce:animate-none">Scroll to explore ↓</a>
-      </section>
-      <section data-stop id="projects" className={stop}><Projects open={setLab} archive={()=>setArch(true)}/></section>
-      <section data-stop id="experience" className={stop}><Experience/></section>
-      <section data-stop id="about" className={stop}><About cv={()=>setCv(true)}/></section>
-    </main>
-    {lab!==null&&<Lab i={lab} onClose={()=>setLab(null)}/>}
-    {arch&&<Overlay label="Archive" onClose={()=>setArch(false)}><h2 className="text-3xl font-bold mb-3">Archive (24)</h2>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">{ALL.map((p,i)=><article key={i} className="hud p-4"><Art i={i}/><h3 className="font-bold mt-2">{p.name}</h3><p className="m">{p.date}<br/>{metricText(p)}</p></article>)}</div></Overlay>}
-    {cv&&<Overlay label="Resume" onClose={()=>setCv(false)}><div className="hud max-w-2xl mx-auto p-6">
-      <h2 className="text-3xl font-bold">Tanish Upreti</h2><p className="m">Toronto, ON · {EMAIL}<br/>github.com/tanishupretiv2 · linkedin.com/in/tanishupreti</p>
-      <h3 className="mt-5 font-bold text-sky-200">Education</h3>{EDU.map(x=><p key={x}>{x}</p>)}
-      <h3 className="mt-5 font-bold text-sky-200">Experience</h3>{[...JOBS].reverse().map(j=><div key={j.when} className="mb-3"><p className="font-bold">BC Hydro, {j.team} ({j.when})</p><p>{j.role}</p>{j.did.slice(1).map(([h,x])=><p key={h}>{x}</p>)}</div>)}
-      <h3 className="mt-5 font-bold text-sky-200">Projects</h3>{ST.map(s=><p key={s.title}>{s.title} ({s.p.date}): {s.line}</p>)}
-      <h3 className="mt-5 font-bold text-sky-200">Leadership and certificates</h3>{MORE.map(x=><p key={x}>{x}</p>)}
-    </div></Overlay>}
-  </>;
-}
-ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tanish Upreti</title>
+    <meta
+      name="description"
+      content="Tanish Upreti’s engineering portfolio: projects, work experience, education and technical interests."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div class="intro" aria-hidden="true"><b>Tanish Upreti</b><i></i></div>
+    <div id="root"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+    <script src="./js/state.js"></script>
+    <script src="./js/data/projects.js"></script>
+    <script src="./js/data/profile.js"></script>
+    <script
+      type="text/babel"
+      data-presets="react"
+      src="./js/components/ProjectIllustration.jsx"
+    ></script>
+    <script type="text/babel" data-presets="react" src="./js/components/Modal.jsx"></script>
+    <script
+      type="text/babel"
+      data-presets="react"
+      src="./js/components/ProjectDetails.jsx"
+    ></script>
+    <script
+      type="text/babel"
+      data-presets="react"
+      src="./js/components/ProjectCarousel.jsx"
+    ></script>
+    <script type="text/babel" data-presets="react" src="./js/components/Experience.jsx"></script>
+    <script type="text/babel" data-presets="react" src="./js/components/About.jsx"></script>
+    <script type="text/babel" data-presets="react" src="./js/components/ChipScene.jsx"></script>
+    <script type="text/babel" data-presets="react" src="./js/app.jsx"></script>
+  </body>
 </html>
