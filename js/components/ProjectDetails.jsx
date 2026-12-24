@@ -1,71 +1,173 @@
-// Project details, sample code and trade-offs.
-
-function ProjectDetails({ i, onClose }) {
-  const p = PROJECTS[i],
-    f = FEATURED_PROJECT_INDICES.indexOf(i),
-    s = FEATURED_PROJECTS[f];
-  const [tab, setTab] = useState(s ? 'Code' : 'Details');
-  useEffect(() => {
-    sceneState.lock = s ? f : null;
-    return () => {
-      sceneState.lock = null;
-    };
-  }, []);
-  const tabs = ['Details', ...(s ? ['Code', 'Trade-offs'] : [])];
+function RangeComparison({ data }) {
+  const { max, unit, series, rows, note } = data;
   return (
-    <Modal label={p.name} onClose={onClose}>
-      <div className="grid lg:grid-cols-2 gap-4">
-        <div className="hud p-4 self-start">
-          <ProjectIllustration i={i} />
-          <p className="m mt-2">Illustration, not a project screenshot</p>
-          {s && s.shots.map((x) => <img key={x} src={x} alt={p.name} className="w-full mt-3" />)}
-        </div>
-        <div className="hud p-5 min-w-0">
-          <p className="m">{p.date}</p>
-          <h2 className="text-3xl font-bold">{p.name}</h2>
-          {s && <p className="mt-2">{s.line}</p>}
-          <div role="tablist" className="flex gap-5 my-4">
-            {tabs.map((x) => (
-              <button
-                key={x}
-                role="tab"
-                aria-selected={x === tab}
-                onClick={() => setTab(x)}
-                className={'u m ' + (x === tab ? 'on' : '')}
-              >
-                {x}
-              </button>
-            ))}
-          </div>
-          {tab === 'Details' && (
-            <>
-              <p className="m">{p.tools.split(',').join(' · ')}</p>
-              {p.metrics.map(([l, v]) => (
-                <div key={l} className="flex justify-between gap-3 py-2 border-b border-white/10">
-                  <span>{l}</span>
-                  <span className="m !text-sky-200">{v}</span>
-                </div>
-              ))}
-            </>
-          )}
-          {tab === 'Code' && (
-            <>
-              <p className="m text-amber-200">Sample code, not from the project repository</p>
-              <pre className="m mt-2 p-3 bg-black/50 overflow-x-auto">{s.code}</pre>
-            </>
-          )}
-          {tab === 'Trade-offs' && (
-            <>
-              <p className="m text-amber-200">General to this approach, draft</p>
-              {s.trades.map((x) => (
-                <p key={x} className="mt-3">
-                  {x}
-                </p>
-              ))}
-            </>
-          )}
-        </div>
+    <figure className="comparison">
+      <div className="range-axis m" aria-hidden="true">
+        {[0, .25, .5, .75, 1].map((v) => <span key={v}>{max * v}</span>)}
       </div>
+      {rows.map(([name, ...values]) => (
+        <div className="range-group" key={name}>
+          <strong>{name}</strong>
+          {values.map((value, j) => (
+            <div className="range-line m" key={series[j]}>
+              <span>{series[j]}</span>
+              <div className="range-track" aria-hidden="true">
+                {value && <i style={{
+                  left: value[0] / max * 100 + '%',
+                  width: ((value[1] || value[0]) - value[0]) / max * 100 + '%',
+                }} />}
+              </div>
+              <span>{value ? (value.length === 1 ? '≈ ' : '') + value.join('–') + ' ' + unit : 'Unreported'}</span>
+            </div>
+          ))}
+        </div>
+      ))}
+      <figcaption className="m">{note}</figcaption>
+    </figure>
+  );
+}
+
+function StageComparison({ data }) {
+  return (
+    <figure className="stages">
+      <figcaption className="m">{data.label} ({data.unit})</figcaption>
+      <ol>
+        {data.values.map(([stage, value]) => (
+          <li key={stage}>
+            <span>{stage}</span>
+            <strong>{value} {data.unit}</strong>
+            <div aria-hidden="true"><i style={{ width: value / data.max * 100 + '%' }} /></div>
+          </li>
+        ))}
+      </ol>
+    </figure>
+  );
+}
+
+function SourceLink({ link }) {
+  return (
+    <a className="study-link" href={link.href}>
+      {link.github && (
+        <svg viewBox="0 0 16 16" width="30" height="30" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+        </svg>
+      )}
+      <span>
+        <strong>{link.name}</strong>
+        {link.description && <span>{link.description}</span>}
+        {link.access && <span className="m">{link.access}</span>}
+      </span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  );
+}
+
+function CaseStudy({ project, data }) {
+  const [photo, setPhoto] = useState(null);
+  function figure(index) {
+    const image = data.images?.[index];
+    if (!image) return null;
+    return (
+      <figure className="study-photo">
+        <button onClick={() => setPhoto(index)} aria-label={'Enlarge ' + image.alt}>
+          <img {...{ src: image.src, width: image.width, height: image.height, alt: image.alt }}
+            loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+          <span aria-hidden="true">⤢</span>
+        </button>
+        <figcaption className="m">{image.caption}</figcaption>
+      </figure>
+    );
+  }
+  return (
+    <>
+      <header>
+        <div className="study-meta m">{project.date} · {data.context}</div>
+        <div className="study-lead">
+          <div>
+            <h2>{project.name}</h2>
+            <p className="study-deck">{data.description}</p>
+            <p>{data.intro}</p>
+            {data.collaborator && <p className="m">With {data.collaborator}</p>}
+          </div>
+          {figure(0)}
+        </div>
+        {data.technologies?.length > 0 && <ul className="study-tags m">
+          {data.technologies.map((name) => <li key={name}>{name}</li>)}
+        </ul>}
+        {data.skills?.length > 0 && <details className="m study-skills">
+          <summary>Engineering skills</summary>
+          <p>{data.skills.join(' · ')}</p>
+        </details>}
+      </header>
+      {data.sections.map((block) => (
+        <section className="study-section" key={block.heading}>
+          <div className={block.image != null && !block.fullWidth ? 'study-split' : ''}>
+            <div>
+              {block.kicker && <div className="study-meta m">{block.kicker}</div>}
+              <h3>{block.heading}</h3>
+              {block.paragraphs?.map((text) => <p key={text}>{text}</p>)}
+            </div>
+            {figure(block.image)}
+          </div>
+          {block.steps && <ol className="study-steps m">
+            {block.steps.map((step) => <li key={step}>{step}</li>)}
+          </ol>}
+          {block.comparison && <RangeComparison data={block.comparison} />}
+          {block.sequence && <StageComparison data={block.sequence} />}
+          {block.after && <p>{block.after}</p>}
+          {block.supplement && <details className="study-extra">
+            <summary className="m">{block.supplement.label}</summary>
+            <p>{block.supplement.text}</p>
+            {block.supplement.excerpt && <blockquote className="m">{block.supplement.excerpt}</blockquote>}
+            {figure(block.supplement.image)}
+          </details>}
+        </section>
+      ))}
+      {data.links?.map((link) => <SourceLink key={link.href} link={link} />)}
+      {photo !== null && <ImageViewer images={data.images} initial={photo} dismiss={() => setPhoto(null)} />}
+    </>
+  );
+}
+
+function ProjectDetails({ i, onClose, navigate }) {
+  const project = PROJECTS[i], order = PROJECT_DISPLAY_ORDER;
+  const current = order.indexOf(i);
+  useEffect(() => {
+    const f = FEATURED_PROJECT_INDICES.indexOf(i);
+    sceneState.lock = f >= 0 ? f : null;
+    return () => { sceneState.lock = null; };
+  }, [i]);
+
+  return (
+    <Modal label={project.name} onClose={onClose} study>
+      <article className="hud study" key={i}>
+        {project.caseStudy ? <CaseStudy project={project} data={project.caseStudy} /> : (
+          <div className="study-split">
+            <div>
+              <div className="m">{project.date}</div>
+              <h2>{project.name}</h2>
+              {project.study.map(([heading, paragraph], index) => (
+                <React.Fragment key={index}>
+                  {heading && <h3>{heading}</h3>}
+                  <p>{paragraph}</p>
+                </React.Fragment>
+              ))}
+            </div>
+            <ProjectIllustration i={i} />
+          </div>
+        )}
+        <nav aria-label="Project navigation" className="study-nav">
+          {[-1, 1].map((step) => {
+            const id = order[(current + step + order.length) % order.length];
+            return (
+              <button key={step} onClick={() => navigate(id)}>
+                <span className="m">{step === -1 ? '← Previous project' : 'Next project →'}</span>
+                {PROJECTS[id].name}
+              </button>
+            );
+          })}
+        </nav>
+      </article>
     </Modal>
   );
 }

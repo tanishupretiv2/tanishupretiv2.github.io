@@ -37,12 +37,7 @@ const projectArtwork = (() => {
     </>
   );
   return [
-    <>
-      {L('M15 100h25l8-8 8 12 10-4h30l15-52 10 12 12-10 10 14h22l15 45h25l10-6 10 8h50')}
-      {T(60, 130, '553.7 ms')}
-      {T(145, 28, '743.0 ms', p)}
-      {T(260, 130, '498.5 ms', c)}
-    </>,
+    null, // RootOut uses its project thumbnail.
     <>
       {R(9).map((k) =>
         Q(
@@ -279,6 +274,20 @@ const projectArtwork = (() => {
 })();
 
 const ProjectIllustration = React.memo(function ProjectIllustration({ i }) {
+  const project = PROJECTS[i];
+  if (project.thumbnail) {
+    return (
+      <img
+        src={project.thumbnail}
+        alt={project.name}
+        width={1280}
+        height={620}
+        decoding="async"
+        draggable={false}
+        className="block w-full h-auto rounded-lg"
+      />
+    );
+  }
   return (
     <svg
       viewBox="0 0 320 155"

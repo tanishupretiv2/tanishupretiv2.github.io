@@ -1,6 +1,6 @@
 // Shared overlay, with the existing open and close transitions.
 
-function Modal({ label, onClose, children }) {
+function Modal({ label, onClose, children, study = false }) {
   const ref = useRef(),
     busy = useRef(false);
   const shut = () => {
@@ -12,9 +12,22 @@ function Modal({ label, onClose, children }) {
       { duration: 320, easing: 'ease-in', fill: 'forwards' },
     ).onfinish = onClose;
   };
-  useEffect(() => {
+  React.useLayoutEffect(() => {
     const prev = document.activeElement,
-      k = (e) => e.key === 'Escape' && shut();
+      k = (e) => {
+        if (e.defaultPrevented || ref.current.querySelector('dialog[open]')) return;
+        if (e.key === 'Escape') shut();
+        if (!study || e.key !== 'Tab') return;
+        const items = [...ref.current.querySelectorAll('button, summary, a[href]')]
+          .filter((el) => el.getClientRects().length);
+        if (e.shiftKey && [items[0], ref.current].includes(document.activeElement)) {
+          e.preventDefault();
+          items[items.length - 1].focus();
+        } else if (!e.shiftKey && document.activeElement === items[items.length - 1]) {
+          e.preventDefault();
+          items[0].focus();
+        }
+      };
     addEventListener('keydown', k);
     document.body.style.overflow = 'hidden';
     ref.current.focus();
@@ -29,6 +42,11 @@ function Modal({ label, onClose, children }) {
       prev && prev.focus({ preventScroll: true });
     };
   }, []);
+  React.useLayoutEffect(() => {
+    if (!study) return;
+    ref.current.scrollTop = 0;
+    ref.current.querySelector('.study-close button').focus({ preventScroll: true });
+  }, [label, study]);
   return (
     <div
       ref={ref}
@@ -37,10 +55,11 @@ function Modal({ label, onClose, children }) {
       aria-modal="true"
       aria-label={label}
       className="fixed inset-0 z-50 overflow-y-auto bg-[#050506]/70 px-4 pb-8"
-      style={{ paddingTop: 'calc(1rem + env(safe-area-inset-top,0px))' }}
+      style={study ? { scrollPaddingTop: 76 } : { paddingTop: 'calc(1rem + env(safe-area-inset-top,0px))' }}
     >
       <div className="max-w-6xl mx-auto">
-        <div className="flex justify-end mb-3">
+        <div className={study ? "study-close" : "flex justify-end mb-3"}>
+          {study && <span className="m truncate" aria-live="polite">{label}</span>}
           <button onClick={shut} className="btn hud m">
             Close (Esc)
           </button>

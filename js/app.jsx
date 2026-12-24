@@ -94,11 +94,10 @@ function App() {
             ))}
           </h1>
           <p className="mt-2 max-w-xl text-base sm:text-lg text-zinc-300">
-            Trained in electrical engineering, now building in computer hardware and machine
-            learning.
+            Exploring the intersection of electrical engineering, computing and AI.
           </p>
           <div className="flex flex-wrap justify-center gap-2 mt-3">
-            {['U of T MEng ECE', 'UBC BASc EE', 'May 2027'].map((x) => (
+            {['U of T MEng ECE', 'UBC BASc EE', 'Available May 2027'].map((x) => (
               <span
                 key={x}
                 className="m rounded-full border border-sky-200/50 bg-[#0c0c0f]/80 px-4 py-1"
@@ -124,19 +123,19 @@ function App() {
           <About cv={() => setCv(true)} />
         </section>
       </main>
-      {lab !== null && <ProjectDetails i={lab} onClose={() => setLab(null)} />}
+      {lab !== null && <ProjectDetails i={lab} navigate={setLab} onClose={() => setLab(null)} />}
       {arch && (
         <Modal label="Archive" onClose={() => setArch(false)}>
           <h2 className="text-3xl font-bold mb-3">Archive (24)</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {PROJECTS.map((p, i) => (
+            {PROJECT_DISPLAY_ORDER.map((i) => (
               <article key={i} className="hud p-4">
                 <ProjectIllustration i={i} />
-                <h3 className="font-bold mt-2">{p.name}</h3>
+                <h3 className="font-bold mt-2">{PROJECTS[i].name}</h3>
                 <p className="m">
-                  {p.date}
+                  {PROJECTS[i].date}
                   <br />
-                  {metricText(p)}
+                  {metricText(PROJECTS[i])}
                 </p>
               </article>
             ))}
