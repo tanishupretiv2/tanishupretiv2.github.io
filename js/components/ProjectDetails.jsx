@@ -64,12 +64,23 @@ function SourceLink({ link }) {
 
 function CaseStudy({ project, data }) {
   const [photo, setPhoto] = useState(null);
-  function figure(index) {
+  const showLeadImage = data.sections[0]?.image !== 0;
+  function figure(index, videoIndex) {
+    const video = data.videos?.[videoIndex];
+    if (video) return (
+      <figure className="study-photo">
+        <VideoPlayer video={video} />
+        <figcaption className="m">{video.caption}</figcaption>
+      </figure>
+    );
     const image = data.images?.[index];
     if (!image) return null;
     return (
       <figure className="study-photo">
-        <button onClick={() => setPhoto(index)} aria-label={'Enlarge ' + image.alt}>
+        <button onClick={(event) => {
+          event.currentTarget.focus({ preventScroll: true });
+          setPhoto(index);
+        }} aria-label={'Enlarge ' + image.alt}>
           <img {...{ src: image.src, width: image.width, height: image.height, alt: image.alt }}
             loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
           <span aria-hidden="true">⤢</span>
@@ -80,41 +91,46 @@ function CaseStudy({ project, data }) {
   }
   return (
     <>
-      <header>
+      <header className={data.overview ? 'study-wide' : undefined}>
         <div className="study-meta m">{project.date} · {data.context}</div>
-        <div className="study-lead">
+        {data.overview && <h2>{project.name}</h2>}
+        <div className={data.fullWidthLead ? 'study-full' : showLeadImage ? 'study-lead' : undefined}>
           <div>
-            <h2>{project.name}</h2>
+            {!data.overview && <h2>{project.name}</h2>}
             <p className="study-deck">{data.description}</p>
             <p>{data.intro}</p>
+            {data.overview && <p>{data.overview}</p>}
+            {data.team && <p className="m">{data.team}</p>}
             {data.collaborator && <p className="m">With {data.collaborator}</p>}
           </div>
-          {figure(0)}
+          {showLeadImage && figure(0)}
         </div>
         {data.technologies?.length > 0 && <ul className="study-tags m">
-          {data.technologies.map((name) => <li key={name}>{name}</li>)}
+          {[...data.technologies, ...(data.skills || []).slice(0, 4)].map((name) => <li key={name}>{name}</li>)}
         </ul>}
-        {data.skills?.length > 0 && <details className="m study-skills">
-          <summary>Engineering skills</summary>
-          <p>{data.skills.join(' · ')}</p>
+        {data.skills?.length > 4 && <details className="m study-skills">
+          <summary>More engineering skills</summary>
+          <p>{data.skills.slice(4).join(' · ')}</p>
         </details>}
       </header>
       {data.sections.map((block) => (
         <section className="study-section" key={block.heading}>
-          <div className={block.image != null && !block.fullWidth ? 'study-split' : ''}>
+          <div className={block.fullWidth ? 'study-full' : (block.image != null || block.video != null) ? 'study-split' : ''}>
             <div>
               {block.kicker && <div className="study-meta m">{block.kicker}</div>}
               <h3>{block.heading}</h3>
               {block.paragraphs?.map((text) => <p key={text}>{text}</p>)}
             </div>
-            {figure(block.image)}
+            {figure(block.image, block.video)}
           </div>
           {block.steps && <ol className="study-steps m">
             {block.steps.map((step) => <li key={step}>{step}</li>)}
           </ol>}
           {block.comparison && <RangeComparison data={block.comparison} />}
           {block.sequence && <StageComparison data={block.sequence} />}
+          {block.experiment && <Experiment {...block.experiment} />}
           {block.after && <p>{block.after}</p>}
+          {block.report != null && <div className="mt-6">{figure(block.report)}</div>}
           {block.supplement && <details className="study-extra">
             <summary className="m">{block.supplement.label}</summary>
             <p>{block.supplement.text}</p>
@@ -146,12 +162,22 @@ function ProjectDetails({ i, onClose, navigate }) {
             <div>
               <div className="m">{project.date}</div>
               <h2>{project.name}</h2>
+              <ul className="study-tags m" aria-label="Technologies">
+                {project.tools.split(',').map((tool) => <li key={tool}>{tool}</li>)}
+              </ul>
               {project.study.map(([heading, paragraph], index) => (
                 <React.Fragment key={index}>
                   {heading && <h3>{heading}</h3>}
                   <p>{paragraph}</p>
                 </React.Fragment>
               ))}
+              {project.metrics.length > 0 && <dl className="m mt-5">
+                {project.metrics.map(([label, value]) => (
+                  <div key={label} className="flex flex-wrap justify-between gap-2">
+                    <dt>{label}</dt><dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>}
             </div>
             <ProjectIllustration i={i} />
           </div>

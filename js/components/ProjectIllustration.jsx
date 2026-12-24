@@ -279,6 +279,12 @@ const ProjectIllustration = React.memo(function ProjectIllustration({ i }) {
     return (
       <img
         src={project.thumbnail}
+        style={project.containThumbnail || project.thumbnailFocus ? {
+          aspectRatio: '2 / 1',
+          objectFit: project.containThumbnail ? 'contain' : 'cover',
+          objectPosition: project.thumbnailFocus,
+          backgroundColor: project.thumbnailBackground || 'black',
+        } : undefined}
         alt={project.name}
         width={1280}
         height={620}

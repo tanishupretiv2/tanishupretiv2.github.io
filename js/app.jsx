@@ -1,9 +1,63 @@
+function projectFromUrl() {
+  const slug = new URLSearchParams(location.search).get('project');
+  const id = PROJECTS.findIndex((project) => project.slug === slug);
+  return id < 0 ? null : id;
+}
+
 function App() {
   const [nav, setNav] = useState('home'),
-    [lab, setLab] = useState(null),
+    [lab, setLab] = useState(projectFromUrl),
     [arch, setArch] = useState(false),
     [cv, setCv] = useState(false);
-  const openArchive = React.useCallback(() => setArch(true), []);
+  const opener = useRef(null);
+  const openArchive = React.useCallback((event) => {
+    opener.current = event.currentTarget;
+    setArch(true);
+  }, []);
+  const openProject = React.useCallback((id, trigger) => {
+    if (trigger) opener.current = trigger;
+    const url = new URL(location.href);
+    const current = projectFromUrl();
+    const depth = current === null ? 0 : history.state?.projectDepth;
+    url.searchParams.set('project', PROJECTS[id].slug);
+    url.hash = '';
+    history.pushState({
+      projectDepth: depth == null ? null : depth + 1,
+      pageY: current === null ? scrollY : history.state?.pageY ?? scrollY,
+    }, '', url);
+    setArch(false);
+    setLab(id);
+  }, []);
+  useEffect(() => {
+    if (lab !== null || arch || !opener.current) return;
+    // History traversal can reset focus after the dialog has unmounted.
+    const frame = requestAnimationFrame(() => {
+      opener.current.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [lab, arch]);
+  function closeProject() {
+    if (history.state?.projectDepth) {
+      history.go(-history.state.projectDepth);
+      return;
+    }
+    const url = new URL(location.href);
+    url.searchParams.delete('project');
+    history.replaceState(null, '', url);
+    setLab(null);
+  }
+  useEffect(() => {
+    function restore(event) {
+      setArch(false);
+      setCv(false);
+      setLab(projectFromUrl());
+      if (event.state?.pageY != null) {
+        window.scrollTo({ top: event.state.pageY, behavior: 'instant' });
+      }
+    }
+    addEventListener('popstate', restore);
+    return () => removeEventListener('popstate', restore);
+  }, []);
   useEffect(() => {
     const home = document.getElementById('home');
     const projects = document.getElementById('projects');
@@ -114,7 +168,7 @@ function App() {
           </a>
         </section>
         <section data-stop id="projects" className={stop}>
-          <ProjectCarousel open={setLab} archive={openArchive} />
+          <ProjectCarousel open={openProject} archive={openArchive} />
         </section>
         <section data-stop id="experience" className={stop}>
           <Experience />
@@ -123,13 +177,19 @@ function App() {
           <About cv={() => setCv(true)} />
         </section>
       </main>
-      {lab !== null && <ProjectDetails i={lab} navigate={setLab} onClose={() => setLab(null)} />}
+      {lab !== null && <ProjectDetails i={lab} navigate={openProject} onClose={closeProject} />}
       {arch && (
         <Modal label="Archive" onClose={() => setArch(false)}>
           <h2 className="text-3xl font-bold mb-3">Archive (24)</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {PROJECT_DISPLAY_ORDER.map((i) => (
-              <article key={i} className="hud p-4">
+              <a key={i} className="hud p-4 hover:!border-sky-200"
+                href={'?project=' + PROJECTS[i].slug}
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  openProject(i);
+                }}>
                 <ProjectIllustration i={i} />
                 <h3 className="font-bold mt-2">{PROJECTS[i].name}</h3>
                 <p className="m">
@@ -137,7 +197,7 @@ function App() {
                   <br />
                   {metricText(PROJECTS[i])}
                 </p>
-              </article>
+              </a>
             ))}
           </div>
         </Modal>

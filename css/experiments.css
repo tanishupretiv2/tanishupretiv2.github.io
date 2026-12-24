@@ -1,0 +1,79 @@
+.study .study-wide h2 { font-size: clamp(28px, 4vw, 52px); }
+.study-wide .study-lead { margin-top: 18px; grid-template-columns: 1fr 1.12fr; }
+.study-wide .study-deck { margin-top: 0; }
+.calibration { max-width: 680px; margin-top: 14px; }
+.calibration li { display: grid; grid-template-columns: 90px 1fr 82px; align-items: center; padding: 4px 0; }
+.calibration li:hover { color: white; }
+.calibration i { height: 6px; background: var(--ice); }
+.calibration li:hover i { background: var(--mint); }
+.calibration span:last-child { text-align: right; }
+
+.experiment {
+  --line0: #b4d5ff;
+  --line1: #ffbe89;
+  --line2: #7be1c3;
+  margin: 32px 0;
+  padding-block: 20px;
+  border-block: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+.experiment-plot { margin: 18px 0; }
+.plot-area {
+  height: clamp(230px, 29vw, 330px);
+  margin: 28px 24px 34px 36px;
+  position: relative;
+  border-left: 1px solid #57606a;
+}
+.grid-line { position: absolute; width: 100%; border-top: 1px solid var(--rule); pointer-events: none; }
+.grid-line span { position: absolute; right: calc(100% + 8px); transform: translateY(-50%); white-space: nowrap; }
+.tick { position: absolute; top: calc(100% + 7px); transform: translateX(-50%); white-space: nowrap; }
+.trace-key, .policy-key, .policy-readout { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 24px; }
+.trace-key button { flex: 1; text-align: left; }
+.trace-key button[aria-pressed="false"] { color: #a4a9b1 !important; }
+.trace-key button[aria-pressed="false"] span { text-decoration: line-through; }
+.trace-key b { display: block; margin-left: 34px; font-size: 16px; }
+.trace-key span::before, .policy-key button::before {
+  content: ''; display: inline-block; width: 26px; border-top: 2px solid; margin-right: 8px; vertical-align: middle;
+}
+.trace-key button:nth-child(2) span::before { border-top-style: dashed; }
+.trace-key button:nth-child(3) span::before { border-top-style: dotted; }
+.plot-area svg, .plot-area input { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.plot-area input { opacity: 0; touch-action: pan-y; cursor: crosshair; margin: 0; appearance: none; }
+.plot-area input::-webkit-slider-thumb { appearance: none; width: 1px; height: 100%; }
+.plot-area input::-moz-range-thumb { width: 1px; height: 100%; border: 0; }
+.trace .plot-area:focus-within, .policy-readout select:focus-visible { outline: 2px solid var(--ice); outline-offset: 4px; }
+.trace-time { position: absolute; inset-block: 0; border-left: 1px solid #e8eef2; pointer-events: none; }
+.trace-time b { position: absolute; top: -25px; transform: translateX(-50%); white-space: nowrap; color: white; }
+
+.policy-key { margin-top: 10px; }
+.policy-key button { padding: 6px 0; }
+.policy-key button:hover { text-decoration: underline; }
+.policy-key button::before { border: none; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+.policy-point {
+  position: absolute; width: 26px; height: 26px; transform: translate(-50%,50%);
+  display: grid; place-items: center; border-radius: 50%;
+}
+.policy-point::after { content: ''; width: 12px; height: 12px; border-radius: 50%; background: currentColor; border: 1px solid #0d0d10; }
+.policy-point.highlight { z-index: 1; }
+.policy-point.highlight::after { width: 14px; height: 14px; }
+.policy-point[aria-pressed="true"] { z-index: 2; }
+.policy-point[aria-pressed="true"]::after { outline: 1px solid currentColor; outline-offset: 3px; }
+.policy-readout { justify-content: space-between; margin: 20px 0; }
+.policy-readout output { display: flex; flex-wrap: wrap; gap: 2px 18px; }
+.policy-readout output span { white-space: nowrap; }
+.policy-readout select { max-width: 100%; background: #14161b; color: white; padding: 10px; border: 1px solid #555962; border-radius: 5px; }
+@media (max-width: 900px) {
+  .study-wide .study-lead { grid-template-columns: 1fr; }
+  .trace-key { display: grid; grid-template-columns: 1fr; }
+  .trace-key button { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; }
+  .trace-key b { margin-left: 4px; font-size: 12px; white-space: nowrap; }
+  .policy-readout { gap: 12px; }
+  .policy-readout select { width: 100%; }
+}
+@media (max-width: 480px) {
+  .trace-key span::before { width: 15px; margin-right: 5px; }
+  .trace-key button { text-align: left; }
+  .plot-area { margin-inline: 32px 20px; }
+  .policy-key { gap: 0 16px; }
+  .policy-readout output { min-height: 3.2em; }
+}

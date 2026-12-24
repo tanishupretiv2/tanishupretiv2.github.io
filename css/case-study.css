@@ -31,6 +31,7 @@
 .study-lead, .study-split { display: grid; align-items: center; gap: var(--gap); }
 .study-lead { grid-template-columns: 4fr 6fr; }
 .study-split { grid-template-columns: 1fr 1fr; }
+.study-full > .study-photo { margin-top: 24px; }
 .study-split h3:not(:first-child) { margin-top: 26px; }
 .study-section { margin-top: var(--gap); padding-top: var(--gap); border-top: 1px solid var(--rule); }
 .study-section:nth-of-type(odd) .study-photo { order: -1; }
@@ -42,14 +43,72 @@
 .study-skills, .study-extra { margin-top: 12px; }
 .study-extra blockquote { white-space: pre-wrap; padding-left: 18px; border-left: 2px solid var(--ice); margin-top: 22px; }
 .study-extra figure { margin-top: 24px; }
-.study-photo button { display: block; width: 100%; position: relative; cursor: zoom-in; }
+.study-photo > button { display: block; width: 100%; position: relative; cursor: zoom-in; }
 .study-photo img { display: block; width: 100%; height: auto; border: 1px solid #494d54; border-radius: 8px; }
-.study-photo button span {
+.study-photo > button span {
   position: absolute; bottom: 8px; right: 8px; background: #101215; color: white;
   border-radius: 5px; width: 32px; font-size: 20px; border: 1px solid #636972;
 }
 .study-photo button:hover img { border-color: var(--ice); }
 .study figcaption { margin-top: 10px; }
+.film {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050506;
+  color: #e8eef2;
+  border-radius: 8px;
+}
+.film video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.film button { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+.film button:focus-visible, .film input:focus-visible { outline: 2px solid var(--ice); outline-offset: -3px; }
+.film svg { width: 20px; height: 20px; fill: currentColor; }
+.film-surface { position: absolute; inset: 0; width: 100%; }
+.film-surface svg {
+  width: 58px;
+  height: 58px;
+  padding: 13px;
+  border: 1px solid #a9c8f588;
+  border-radius: 50%;
+  background: #0d0d10e6;
+}
+.film-tools {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  background: #090b10eb;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.film-tools span { white-space: nowrap; font-size: 12px; margin-left: 12px; }
+.film-tools input {
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  cursor: pointer;
+  touch-action: pan-y;
+  background: linear-gradient(to right, var(--ice) var(--played), #515763 var(--played)) center / 100% 3px no-repeat;
+}
+.film-tools input::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: var(--ice);
+  border-radius: 50%;
+}
+.film-tools input::-moz-range-thumb { background: var(--ice); border: none; }
+.film button:hover { color: var(--ice); }
+.film.idle .film-tools:not(:has(:focus-visible)) { opacity: 0; pointer-events: none; }
+.film [role="alert"] { position: absolute; top: 10px; left: 10px; background: #090b10; }
+.film:fullscreen, .film-expanded { border-radius: 0; }
+.film-expanded { position: fixed; inset: 0; height: 100dvh; z-index: 5; }
+.study:has(.film-expanded) { backdrop-filter: none; overflow: visible; z-index: 3; }
+[role="dialog"]:has(.film-expanded) { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .film-tools { transition: opacity .22s ease; }
+}
 .study-steps { display: grid; grid-template-columns: repeat(6,1fr); margin: 32px 0; }
 .study-steps li { padding: 16px 24px 0 0; position: relative; border-top: 1px solid #516178; }
 .study-steps li:before {
@@ -110,10 +169,9 @@
 .photo-tools button:hover { color: white; border-color: var(--ice); }
 .photo-view p { margin: 0 auto; text-align: center; max-width: 86ch; }
 .photo-stage { overflow: auto; overscroll-behavior: contain; touch-action: none; user-select: none; cursor: zoom-in; display: flex; }
-.photo-stage img { margin: auto; flex: none; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.photo-stage img { margin: auto; flex: none; max-width: none; object-fit: contain; }
 .photo-stage.enlarged { cursor: grab; }
 .photo-stage.enlarged:active { cursor: grabbing; }
-.photo-stage.enlarged img { max-width: none; max-height: none; }
 @media (prefers-reduced-motion: no-preference) {
   .study-link > span:last-child, .stages i { transition: .2s ease; }
   .study-link:hover > span:last-child { transform: translate(3px,-3px); }

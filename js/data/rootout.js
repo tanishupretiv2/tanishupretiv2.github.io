@@ -17,6 +17,11 @@ const ROOTOUT_STUDY = {
       caption: 'Selecting a signal for a test application in the desktop fixture. No investigation was run.',
     },
     {
+      src: 'assets/projects/rootout/report.png', width: 3126, height: 1128,
+      alt: 'Completed VS Code report. All 20 window probes succeeded with a median response of 0.08 ms. Without a baseline, the report could not establish a cause.',
+      caption: 'A saved VS Code investigation displayed in the current RootOut report pane. Fast window replies left typing and rendering delays unresolved.',
+    },
+    {
       src: 'assets/projects/rootout/research-results.png', width: 2210, height: 816,
       alt: 'Earlier development benchmark comparing measured delays and five methods on twelve frozen cases',
       caption: 'November 17 · Development dataset only. The predictions reuse the same 12 cases. They do not measure accuracy on new applications.',
@@ -32,6 +37,7 @@ const ROOTOUT_STUDY = {
     },
     {
       heading: 'Choosing what to measure',
+      report: 2,
       paragraphs: [
         'A window can answer messages promptly while a compiler behind it takes twice as long to finish. We separated the signal that tells us an application slowed down from the system activity that might explain why.',
         'For an unresponsive window we timed replies. For rendering we supported optional PresentMon frame intervals. For a task such as compilation we could instrument the operation itself. ETW scheduling traces require Windows permissions and were unavailable during the compilation study.',
@@ -77,7 +83,7 @@ const ROOTOUT_STUDY = {
         'We could compare CPU time and input size for a single compile. The investigator saw task durations alongside CPU counters for a whole capture window. It lacked a matched comparison of work and CPU time per operation, and it never saw our pause and resume records.',
         'On November 20 we tested the revised evidence path in a separate set of ten investigations. Task evidence reached the local model in all ten. Only five reports passed validation, and none of the four positive cases produced a supported diagnosis. Fixing the missing measurements still left a reasoning problem.',
       ],
-      supplement: { label: 'Earlier development benchmark · November 17', image: 2,
+      supplement: { label: 'Earlier development benchmark · November 17', image: 3,
         text: 'On 12 frozen development cases, the CPU-only heuristic identified five causes correctly. Deterministic rules identified all 12. Those cases helped us develop the approach before we tested it on real compilation work.' },
     },
     {

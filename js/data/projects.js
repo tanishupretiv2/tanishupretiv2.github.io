@@ -2,6 +2,7 @@
 
 const PROJECTS = [
   {
+    slug: 'rootout',
     name: 'RootOut',
     caseStudy: ROOTOUT_STUDY,
     thumbnail: 'assets/projects/rootout/thumbnail.png',
@@ -10,28 +11,29 @@ const PROJECTS = [
     metrics: [],
   },
   {
+    slug: 'inference-autoscaling',
     name: 'Reinforcement Learning for Inference Autoscaling',
-    study: [
-      [null, 'Starting a replica took 15.17 seconds. For a service handling live frames, that delay makes the timing of a scaling decision just as important as the number of replicas.'],
-      ['Scaling inference', 'The project used PyTorch to explore DQN and Dueling DQN policies for Ray Serve. The reward has to balance the cost of keeping spare capacity against the risk of missing frame deadlines while a replica starts.'],
-      ['Frame deadlines', 'Frame rates ranged from 11.88 to 37.89 FPS. Across the evaluation, 99.2% of frames arrived on time.'],
-    ],
+    caseStudy: AUTOSCALING_STUDY,
+    thumbnail: 'assets/projects/rl-autoscaling/thumbnail.png',
     date: 'Nov–Dec 2026',
     tools: 'PyTorch,DQN,Dueling DQN,Ray Serve',
     metrics: [
-      ['Frame rate', '11.88–37.89 FPS'],
-      ['Startup', '15.17 s'],
-      ['On-time frames', '99.2%'],
+      ['3-step DQN on time', '99.12%'],
     ],
   },
   {
+    slug: 'arc',
     name: 'Arc (Android Motion Controller)',
-    study: [[null, "Arc turns an Android phone into a steering controller. After pairing with a QR code, the player steers by tilting the phone. Testing uses Forza to see how that motion translates to driving in a game."]],
+    thumbnail: 'assets/projects/arc/drive.webp',
+    containThumbnail: true,
+    thumbnailBackground: '#15191b',
+    caseStudy: ARC_STUDY,
     date: 'Nov 2026–Ongoing',
-    tools: 'Android,QR pairing,Forza testing',
+    tools: 'Android,QR pairing,Driving game testing',
     metrics: [],
   },
   {
+    slug: 'gameguidelm',
     name: 'GameGuideLM',
     study: [
       [null, 'GameGuideLM looks up relevant passages from game guides before answering a player’s question. The Python pipeline supplies those passages to Qwen3 so the model can draw on the guide when it writes an answer.'],
@@ -46,6 +48,7 @@ const PROJECTS = [
     ],
   },
   {
+    slug: 'fairness-attribution',
     name: 'Exact Feature-Level Fairness Attribution with GAMs',
     study: [[null, "How much does each feature contribute to a fairness gap? This project uses the additive structure of generalized additive models, including explainable boosting machines, to calculate individual feature contributions directly. SHAP and LIME provide points of comparison."]],
     date: '2026',
@@ -53,6 +56,7 @@ const PROJECTS = [
     metrics: [],
   },
   {
+    slug: 'faultline',
     name: 'Faultline (unfinished prototype)',
     study: [[null, "Faultline was an early experiment in monitoring running processes with Python and psutil. The work stopped at the prototype stage."]],
     date: 'Aug 2026',
@@ -60,13 +64,17 @@ const PROJECTS = [
     metrics: [],
   },
   {
+    slug: 'task-management',
     name: 'Collaborative Task Management Platform',
-    study: [[null, "The shared task board uses WebSockets to keep collaborators up to date as tasks change. A React interface connects to a Node.js and Express backend, with PostgreSQL for storage and Docker for containerization."]],
+    caseStudy: TASK_PLATFORM_STUDY,
+    thumbnail: TASK_PLATFORM_STUDY.images[0].src,
+    thumbnailFocus: 'left',
     date: 'Jan–Apr 2026',
     tools: 'React,Node/Express,PostgreSQL,Docker,WebSockets',
     metrics: [],
   },
   {
+    slug: 'reinforcement-learning-agents',
     name: 'Reinforcement Learning Agents',
     study: [[null, "FrozenLake provides a common environment for three reinforcement learning agents. Q-learning and SARSA differ in how they use the next action to update a value estimate. DQN uses a neural network to estimate those values."]],
     date: '2026',
@@ -74,6 +82,7 @@ const PROJECTS = [
     metrics: [],
   },
   {
+    slug: 'cnn-text-classification',
     name: 'CNN Text Classification',
     study: [[null, "The PyTorch classifier represents words with GloVe embeddings. Convolutional filters then look for patterns across neighboring words. The classification score rose from 91.30% to 92.60%."]],
     date: '2026',
@@ -81,6 +90,7 @@ const PROJECTS = [
     metrics: [['Reported change', '91.30% → 92.60%']],
   },
   {
+    slug: 'gpt2-sentiment',
     name: 'GPT-2 Sentiment Classification',
     study: [[null, "This project used GPT-2 to classify the sentiment of movie review excerpts. The model scored 71.25% on the SST-2 benchmark."]],
     date: '2026',
@@ -88,6 +98,7 @@ const PROJECTS = [
     metrics: [['SST-2', '71.25%']],
   },
   {
+    slug: 'fpga-labs',
     name: 'FPGA Design and Architecture Labs',
     study: [
       [null, 'The labs connected hardware design in Verilog and SystemVerilog with the physical problem of routing signals across an FPGA.'],
@@ -98,13 +109,19 @@ const PROJECTS = [
     metrics: [],
   },
   {
+    slug: 'apple-grading',
     name: 'Automated Apple Quality Grading System',
-    study: [[null, "The grading system uses a convolutional neural network to assign a quality grade to an apple from its image. The TensorFlow model achieved 92% classification accuracy."]],
+    caseStudy: APPLE_GRADING_STUDY,
+    thumbnail: 'assets/projects/apple-grading/thumbnail.jpeg',
     date: 'Sep 2024–Apr 2025',
     tools: 'TensorFlow,CNNs',
-    metrics: [['Accuracy', '92%']],
+    metrics: [
+      ['Controlled prototype accuracy', '96%'],
+      ['Average inference time', 'Under 5 s'],
+    ],
   },
   {
+    slug: 'medical-image-classification',
     name: 'Interpretable Medical Image Classification',
     study: [[null, "The project paired a convolutional image classifier with Grad-CAM to show which regions of a medical image influenced a prediction. Five-fold cross-validation rotated the held-out images across five evaluations."]],
     date: '2025',
@@ -112,6 +129,7 @@ const PROJECTS = [
     metrics: [],
   },
   {
+    slug: 'stock-price-prediction',
     name: 'Stock Price Prediction',
     study: [[null, "The stock price prediction model used XGBoost on more than 10,000 records. Each successive tree builds on the earlier predictions to reduce the remaining error."]],
     date: '2025',
@@ -119,6 +137,7 @@ const PROJECTS = [
     metrics: [['Records', '10k+']],
   },
   {
+    slug: 'semantic-retrieval',
     name: 'Semantic Document Retrieval System',
     study: [[null, "The search system represents documents and queries as vectors. FAISS finds nearby document vectors, so a query can retrieve a passage even when the two use different wording."]],
     date: '2025',
@@ -126,6 +145,7 @@ const PROJECTS = [
     metrics: [],
   },
   {
+    slug: 'iot-temperature',
     name: 'IoT Temperature Monitoring System',
     study: [[null, "The monitoring system sends temperature readings over MQTT to an AWS EC2 instance. The device publishes measurements to a topic that the receiving service subscribes to."]],
     date: 'Mar 2025',
@@ -133,6 +153,7 @@ const PROJECTS = [
     metrics: [],
   },
   {
+    slug: 'microwave-transmission-line',
     name: 'Microwave Transmission Line Design',
     study: [[null, "This project took a microwave transmission line from a Cadence design to a fabricated board. The physical layout defines the path the signal follows across the board."]],
     date: '2025',
@@ -140,6 +161,7 @@ const PROJECTS = [
     metrics: [],
   },
   {
+    slug: 'sudoku-solver',
     name: 'OCR-Based Sudoku Solver',
     study: [[null, "The solver starts with an image of a Sudoku puzzle. OpenCV handles image processing and Tesseract reads the digits, turning the printed clues into inputs for the solver."]],
     date: '2025',
@@ -147,6 +169,7 @@ const PROJECTS = [
     metrics: [],
   },
   {
+    slug: 'workday-extractor',
     name: 'Workday Course Data Extractor',
     study: [[null, "A JavaScript userscript runs in Tampermonkey to extract course data directly from Workday pages in the browser."]],
     date: 'Sep 2024',
@@ -154,13 +177,17 @@ const PROJECTS = [
     metrics: [],
   },
   {
+    slug: 'cmos-full-adder',
     name: '130 nm CMOS Full Adder Design',
-    study: [[null, "The 130 nm full adder was designed in Cadence. Layout-versus-schematic checks verified the circuit connections, while transient simulations examined how the sum and carry outputs changed over time across process corners."]],
+    caseStudy: CMOS_ADDER_STUDY,
+    thumbnail: CMOS_ADDER_STUDY.images[0].src,
+    containThumbnail: true,
     date: '2024',
-    tools: 'Cadence,LVS,Transient/corner',
-    metrics: [],
+    tools: 'Cadence Virtuoso,130 nm CMOS,Digital logic',
+    metrics: [['Process', '130 nm CMOS'], ['Architecture', '3-bit'], ['Supply', '1 V']],
   },
   {
+    slug: 'lego-classification',
     name: 'LEGO Piece Classification',
     study: [[null, "This project used logistic regression to classify LEGO pieces. The model assigns scores to the possible piece types and selects the most likely class."]],
     date: '2024',
@@ -168,6 +195,7 @@ const PROJECTS = [
     metrics: [],
   },
   {
+    slug: 'brushless-dc-motor',
     name: 'Bidirectional Brushless DC Motor',
     study: [[null, "The motor combines a 3D-printed assembly with an H-bridge drive circuit. Switching the direction of current through the winding allows the motor to run in both directions."]],
     date: '2024',
@@ -175,6 +203,7 @@ const PROJECTS = [
     metrics: [],
   },
   {
+    slug: 'ultrasonic-alarm',
     name: 'Bluetooth-Controlled Ultrasonic Alarm',
     study: [[null, "The alarm pairs ultrasonic sensing with Bluetooth control. Firmware written in C++ using Energia handles commands over the UART serial connection."]],
     date: '2024',
@@ -182,6 +211,7 @@ const PROJECTS = [
     metrics: [],
   },
   {
+    slug: 'autonomous-picar',
     name: 'Autonomous PiCar',
     study: [[null, "The PiCar uses a convolutional neural network to turn camera images into steering decisions. The project pairs a Keras model with a Raspberry Pi on the vehicle."]],
     date: '2023',
@@ -199,7 +229,7 @@ const FEATURED_PROJECTS = [
   {
     p: PROJECTS[1],
     title: 'RL Inference Autoscaling',
-    line: 'Reinforcement-learning policies that decide when to scale inference.',
+    line: AUTOSCALING_STUDY.description,
   },
   {
     p: PROJECTS[3],
@@ -227,17 +257,17 @@ const PROJECT_DISPLAY_ORDER = [
 
 const PROJECT_DESCRIPTIONS = [
   ROOTOUT_STUDY.description,
-  'RL policies that decide when to scale inference',
-  'Steer games by tilting an Android phone',
+  AUTOSCALING_STUDY.description,
+  ARC_STUDY.description,
   'Game-guide QA that retrieves before answering',
   'Exact per-feature fairness attribution',
   'An unfinished process-monitoring prototype',
-  'A shared, real-time task board for teams',
+  TASK_PLATFORM_STUDY.description,
   'Q-Learning, SARSA and DQN on FrozenLake',
   'Classifying text with GloVe and PyTorch',
   'Sentiment classification with GPT-2',
   'Routing and area-delay evaluation in VTR/VPR',
-  'CNN-based quality grading for apples',
+  APPLE_GRADING_STUDY.description,
   'CNN predictions explained with Grad-CAM',
   'An XGBoost model on 10k+ records',
   'Search by meaning with FAISS embeddings',
@@ -245,7 +275,7 @@ const PROJECT_DESCRIPTIONS = [
   'A transmission line board, designed and fabricated',
   'Reads a puzzle with OCR, then solves it',
   'Pulls course data out of Workday',
-  'A 130 nm adder checked with LVS and corners',
+  CMOS_ADDER_STUDY.description,
   'Sorting LEGO pieces with logistic regression',
   'A 3D-printed motor driven by an H-bridge',
   'An ultrasonic alarm controlled over Bluetooth',

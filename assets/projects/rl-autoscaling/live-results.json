@@ -1,0 +1,11 @@
+{
+ "source": "Jasmun_and_Tanish_copy.pdf, Table 3 and Appendix Table 6",
+ "metrics": {"onTime": "Percentage of arriving frames completed within the one-second deadline, frame-weighted across test workloads", "workerSeconds": "Average allocated worker-seconds per 300-second workload, including startup"},
+ "computer1": {"peakFps": 48.8, "hardware": "Apple M1 Pro", "rows": [
+ ["Ray Serve autoscaler",92.82,1648.4],["Vanilla DQN",96.55,1796.4],["3-step DQN",99.12,1797.5],["Dueling DQN with cooldown",97.40,1786.4],["Two-DQN",99.12,1797.2],["Quadratic DQN",97.88,1624.9],["Dueling DQN",70.34,1144.6],["Dueling 3-step DQN",97.54,1499.4],["PPO",97.12,1498.0],["DDPG",92.69,1754.6]]},
+ "computer2Recalibrated": {"peakFps": 30.76, "hardware": "Intel Core i9-14900HX", "rows": [
+ ["Ray Serve autoscaler",94.76,1558.0],["Vanilla DQN",99.27,1797.2],["3-step DQN",99.41,1797.5],["Dueling DQN with cooldown",99.33,1797.5],["Two-DQN",99.41,1797.5],["Quadratic DQN",99.08,1550.4],["Dueling DQN",99.39,1198.3],["Dueling 3-step DQN",99.41,1498.0],["PPO",99.43,1498.0],["DDPG",99.41,1669.5]]},
+ "transferComparison": {"controller": "Fixed six workers", "rows": [
+ ["Computer 1",48.8,97.22],["Computer 2 original",48.8,48.28],["Computer 2 recalibrated",30.76,99.91]
+ ],"note":"The revised configuration changes the offered demand and calibration, so this is not a controlled algorithm speedup."}
+}

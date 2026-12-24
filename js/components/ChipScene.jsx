@@ -1,7 +1,7 @@
 // Canvas rendering of the exploded chip package.
 
 function ChipScene() {
-  const ref = useRef();
+  const ref = useRef(), links = useRef();
   useEffect(() => {
     const c = ref.current,
       g = c.getContext('2d');
@@ -162,6 +162,7 @@ function ChipScene() {
       halo = null;
     };
     const move = (e) => {
+      if (c.inert) return;
       mx = e.clientX / innerWidth - 0.5;
       my = e.clientY / innerHeight - 0.5;
     };
@@ -219,7 +220,10 @@ function ChipScene() {
       const dim = (1 - 0.68 * sm) * (1 - 0.6 * ab);
       g.globalAlpha = dim;
       const ly = (n) => (n - 1.5) * gap + (n === 3 ? 0.7 * (1 - sm) : 0);
-      layers.forEach(([name, boxes], n) => {
+      const showLinks = W > 760 && sm < 0.5;
+      if (links.current.hidden === showLinks) links.current.hidden = !showLinks;
+      if (showLinks) links.current.style.opacity = (1 - sm * 2) * 0.9;
+      layers.forEach(([, boxes], n) => {
         const hot = sceneState.lock === n,
           base = g.globalAlpha;
         if (n === 3) g.globalAlpha = base * 0.55;
@@ -315,19 +319,17 @@ function ChipScene() {
           g.fillText('TU', 0, 0);
           g.restore();
         }
-        /* leader line and label, so every layer reads as a real part */
-        if (W > 760 && sm < 0.5) {
+        // Keep the native section links aligned with the animated leader lines.
+        if (showLinks) {
           const e = P(2.4, ly(n), 0),
-            x = W / 2 + S * 6,
+            x = Math.min(W - 112, W / 2 + S * 6),
             y = cy - (n - 1.5) * S * gap * 0.85 - (n === 3 ? S * 0.6 : 0);
           g.globalAlpha = (1 - sm * 2) * 0.9;
           g.strokeStyle = 'rgba(255,255,255,.3)';
           g.lineWidth = 1;
           path([e, [x - 24, y], [x, y]]);
           g.stroke();
-          g.fillStyle = '#d4d4d8';
-          g.font = '13px JetBrains Mono,monospace';
-          g.fillText(name, x + 8, y + 4);
+          links.current.children[3 - n].style.transform = `translate(${x}px, ${y}px) translateY(-50%)`;
           g.globalAlpha = 1 - 0.68 * sm;
         }
       });
@@ -344,5 +346,17 @@ function ChipScene() {
       removeEventListener('pointermove', move);
     };
   }, []);
-  return <canvas ref={ref} aria-hidden="true" className="fixed inset-0 w-full h-full" />;
+  return (
+    <>
+      <canvas ref={ref} aria-hidden="true" className="fixed inset-0 w-full h-full" />
+      <nav ref={links} hidden aria-label="Chip layers" className="fixed inset-0 z-20 pointer-events-none">
+        {['Home', 'Projects', 'Experience', 'About'].map((name) => (
+          <a key={name} href={'#' + name.toLowerCase()}
+            className="m absolute left-0 top-0 pointer-events-auto p-2 !text-zinc-300 hover:!text-sky-200 hover:underline">
+            {name}
+          </a>
+        ))}
+      </nav>
+    </>
+  );
 }

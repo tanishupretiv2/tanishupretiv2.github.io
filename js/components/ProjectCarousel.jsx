@@ -144,7 +144,7 @@ const ProjectCarousel = React.memo(function ProjectCarousel({ open, archive }) {
                   >
                     <button
                       tabIndex={k === pg ? 0 : -1}
-                      onClick={() => open(i)}
+                      onClick={(event) => open(i, event.currentTarget)}
                       onMouseEnter={() => (sceneState.lock = f < 0 ? null : f)}
                       onMouseLeave={() => (sceneState.lock = null)}
                       className="hud group w-full text-left hover:-translate-y-1 hover:!border-sky-200 transition flex flex-col"

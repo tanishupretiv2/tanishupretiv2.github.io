@@ -17,7 +17,7 @@ function Modal({ label, onClose, children, study = false }) {
       k = (e) => {
         if (e.defaultPrevented || ref.current.querySelector('dialog[open]')) return;
         if (e.key === 'Escape') shut();
-        if (!study || e.key !== 'Tab') return;
+        if (e.key !== 'Tab') return;
         const items = [...ref.current.querySelectorAll('button, summary, a[href]')]
           .filter((el) => el.getClientRects().length);
         if (e.shiftKey && [items[0], ref.current].includes(document.activeElement)) {
@@ -28,6 +28,11 @@ function Modal({ label, onClose, children, study = false }) {
           items[0].focus();
         }
       };
+    const background = [...ref.current.parentElement.children].filter(
+      (el) => el !== ref.current && !el.inert && el.getAttribute('role') !== 'dialog',
+    );
+    const overflow = document.body.style.overflow;
+    background.forEach((el) => { el.inert = true; });
     addEventListener('keydown', k);
     document.body.style.overflow = 'hidden';
     ref.current.focus();
@@ -38,8 +43,9 @@ function Modal({ label, onClose, children, study = false }) {
       );
     return () => {
       removeEventListener('keydown', k);
-      document.body.style.overflow = '';
-      prev && prev.focus({ preventScroll: true });
+      background.forEach((el) => { el.inert = false; });
+      document.body.style.overflow = overflow;
+      if (prev?.isConnected) prev.focus({ preventScroll: true });
     };
   }, []);
   React.useLayoutEffect(() => {
