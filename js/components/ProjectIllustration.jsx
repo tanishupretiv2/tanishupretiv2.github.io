@@ -275,8 +275,16 @@ const projectArtwork = (() => {
 
 const ProjectIllustration = React.memo(function ProjectIllustration({ i }) {
   const project = PROJECTS[i];
-  if (project.thumbnail) {
+  if (project.thumbnailZoom) {
     return (
+      <div className="aspect-[2/1] overflow-hidden rounded-lg">
+        <img src={project.thumbnail} alt={project.name} draggable={false} decoding="async"
+          className="w-full h-full object-cover" style={{ transform: 'scale(' + project.thumbnailZoom + ')' }} />
+      </div>
+    );
+  }
+  if (project.thumbnail) {
+    const thumbnail = (
       <img
         src={project.thumbnail}
         style={project.containThumbnail || project.thumbnailFocus ? {
@@ -292,6 +300,15 @@ const ProjectIllustration = React.memo(function ProjectIllustration({ i }) {
         draggable={false}
         className="block w-full h-auto rounded-lg"
       />
+    );
+    if (!project.thumbnailBadge) return thumbnail;
+    return (
+      <span className="relative block">
+        {thumbnail}
+        <span className="m absolute bottom-2 right-2 rounded-full border border-white/15 bg-[#0c0c0f]/90 px-2 py-1 text-xs text-sky-200">
+          {project.thumbnailBadge}
+        </span>
+      </span>
     );
   }
   return (

@@ -1,0 +1,10 @@
+Original product screenshots: UBC Workday Calendar Generator Chrome Web Store listing
+https://chromewebstore.google.com/detail/ubc-workday-calendar-gene/olpfepgalihmdoaejojhonladmafecgl
+Thumbnail is a direct crop of original store screenshot 1; workday-export and calendar-import are cropped only to remove the original green borders. No UI was generated.
+Chrome Web Store developer analytics supplied by Tanish Upreti:
+- Installs CSV: 4,188 summed daily installs through December 24, 2026 (includes new and returning users, not unique lifetime users).
+- Page views CSV: 6,022 summed page views through December 24, 2026.
+- Weekly users CSV: maximum 1,081 on October 2, 2026, most recent 992 on December 24, 2026; no summing of rolling weekly series. The chart is plotted directly from export values.
+- Store impressions screenshot: 25.9K.
+Metric definitions: https://developer.chrome.com/docs/webstore/metrics/
+Weekly users are Chrome Web Store installation statistics, not proof of active use of extension features.

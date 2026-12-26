@@ -1,0 +1,4 @@
+Original source: ECE1786 Assignment 3, user-provided A3 sources, Q5_3_words.txt and November 3, 2026 recorded model output.
+thumbnail.png and gradio-subjective.png: actual browser screenshots of a recreated Gradio interface running locally, matching the recovered title, input, output labels and examples. It replays the exact recorded baseline/CNN predictions on four examples, not fresh inference. Original checkpoints unavailable. Native Gradio 6.34.0 interface, dark display mode. The recreated interface is identified as such in the case study captions.
+baseline-training.png: unchanged user-provided image(20261102-235448).png, original 50-epoch baseline training and validation curves, not CNN curves.
+Original CNN results: frozen held-out test accuracy 91.30%; fine-tuned 92.60%; fine-tuned validation accuracy 92.31% at epoch 5.

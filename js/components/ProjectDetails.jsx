@@ -17,7 +17,7 @@ function RangeComparison({ data }) {
                   width: ((value[1] || value[0]) - value[0]) / max * 100 + '%',
                 }} />}
               </div>
-              <span>{value ? (value.length === 1 ? '≈ ' : '') + value.join('–') + ' ' + unit : 'Unreported'}</span>
+              <span>{value ? (data.approximate?.[name] === series[j] ? '≈ ' : '') + value.join('–') + ' ' + unit : 'Unreported'}</span>
             </div>
           ))}
         </div>
@@ -29,14 +29,14 @@ function RangeComparison({ data }) {
 
 function StageComparison({ data }) {
   return (
-    <figure className="stages">
-      <figcaption className="m">{data.label} ({data.unit})</figcaption>
+    <figure className="stages" data-columns={data.columns}>
+      <figcaption className="m">{data.label}{data.unit && ' (' + data.unit + ')'}</figcaption>
       <ol>
         {data.values.map(([stage, value]) => (
           <li key={stage}>
             <span>{stage}</span>
             <strong>{value} {data.unit}</strong>
-            <div aria-hidden="true"><i style={{ width: value / data.max * 100 + '%' }} /></div>
+            {data.max && <div aria-hidden="true"><i style={{ width: value / data.max * 100 + '%' }} /></div>}
           </li>
         ))}
       </ol>
@@ -64,11 +64,11 @@ function SourceLink({ link }) {
 
 function CaseStudy({ project, data }) {
   const [photo, setPhoto] = useState(null);
-  const showLeadImage = data.sections[0]?.image !== 0;
+  const showLeadImage = !data.hideLeadImage && !data.sections.some((block) => block.image === 0);
   function figure(index, videoIndex) {
     const video = data.videos?.[videoIndex];
     if (video) return (
-      <figure className="study-photo">
+      <figure className="study-photo study-video">
         <VideoPlayer video={video} />
         <figcaption className="m">{video.caption}</figcaption>
       </figure>
@@ -76,7 +76,7 @@ function CaseStudy({ project, data }) {
     const image = data.images?.[index];
     if (!image) return null;
     return (
-      <figure className="study-photo">
+      <figure className="study-photo" style={{ maxWidth: image.maxWidth || image.width }}>
         <button onClick={(event) => {
           event.currentTarget.focus({ preventScroll: true });
           setPhoto(index);
@@ -100,7 +100,6 @@ function CaseStudy({ project, data }) {
             <p className="study-deck">{data.description}</p>
             <p>{data.intro}</p>
             {data.overview && <p>{data.overview}</p>}
-            {data.team && <p className="m">{data.team}</p>}
             {data.collaborator && <p className="m">With {data.collaborator}</p>}
           </div>
           {showLeadImage && figure(0)}
@@ -123,17 +122,22 @@ function CaseStudy({ project, data }) {
             </div>
             {figure(block.image, block.video)}
           </div>
-          {block.steps && <ol className="study-steps m">
+          {block.steps && <ol className="study-steps m" style={{ '--steps': block.steps.length }}>
             {block.steps.map((step) => <li key={step}>{step}</li>)}
           </ol>}
           {block.comparison && <RangeComparison data={block.comparison} />}
           {block.sequence && <StageComparison data={block.sequence} />}
           {block.experiment && <Experiment {...block.experiment} />}
           {block.after && <p>{block.after}</p>}
-          {block.report != null && <div className="mt-6">{figure(block.report)}</div>}
+          {(block.followingImage ?? block.report) != null && (
+            <div className="mt-6">{figure(block.followingImage ?? block.report)}</div>
+          )}
+          {block.examples && <StudyExampleExplorer examples={block.examples} />}
+          {block.quality && <StudyQualityComparison metrics={block.quality} />}
+          {block.retrievalWalkthrough && <RagEvidenceWalkthrough />}
           {block.supplement && <details className="study-extra">
             <summary className="m">{block.supplement.label}</summary>
-            <p>{block.supplement.text}</p>
+            {block.supplement.text && <p>{block.supplement.text}</p>}
             {block.supplement.excerpt && <blockquote className="m">{block.supplement.excerpt}</blockquote>}
             {figure(block.supplement.image)}
           </details>}

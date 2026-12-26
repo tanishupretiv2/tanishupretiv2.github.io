@@ -1,0 +1,8 @@
+Portfolio asset provenance (do not show publicly)
+Source: https://github.com/tanishupretiv2/Sudoku-Solver/blob/main/SudokuSolver.ipynb
+Final commit ec2d910058aac50677a1f934dc1dc29aa448a801, original upload 28f86d3f8930e293dfcb16d217f1733de452bdfb.
+cleaned-original.png: unchanged PNG embedded in original notebook display_data.
+thumbnail.png: new rendering of the exact visible source puzzle and saved solved matrix. The original source includes a clue at zero-based (2,7) that the OCR did not recognize and the interactive log did not correct; the solver subsequently filled it correctly.
+corrected-grid.png: new visual rendering of the original final corrected grid, with six changes from the recognized grid highlighted, as verified in stdout.
+solved-grid.png: new visual rendering of the saved solved matrix, preserving all 35 corrected clues and highlighting the 46 filled cells.
+The saved solution was independently checked against all row, column, 3x3 box, and corrected-clue constraints. Replayed the repository search on corrected input after restoring missing pos={} and rem={} initializations from the first commit; reproduced the exact saved result. No OCR accuracy, throughput or multi-puzzle benchmark is asserted. The public repository has not been modified.

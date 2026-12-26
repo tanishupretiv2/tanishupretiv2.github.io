@@ -73,6 +73,14 @@ button:focus-visible {
     animation-timeline: view();
     animation-range: entry 10% cover 42%;
   }
+  @media (prefers-reduced-motion: no-preference) {
+    #about > div {
+      animation: fly linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+      transform-origin: center top;
+    }
+  }
   @keyframes fly {
     from {
       opacity: 0;

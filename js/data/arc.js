@@ -1,14 +1,15 @@
 const ARC_STUDY = {
   description: 'Turn an Android phone into a motion-controlled gamepad for Windows.',
   context: 'Personal Software Engineering Project · Android and Windows',
-  intro: 'A phone already has motion sensors, a touchscreen and a wireless connection. I wanted to see whether those could replace a conventional controller for racing games without requiring game-specific integration. Arc turns phone tilt into steering and touch gestures into independent analog pedals, while a Windows receiver exposes the controls as a virtual Xbox gamepad.',
+  intro: 'I built Arc to drive Windows games with the motion sensors and touchscreen already in my phone. My Android app sends steering and pedal inputs to a Windows receiver that presents them as a virtual Xbox controller.',
+  fullWidthLead: true,
   technologies: ['Kotlin', 'Android SDK', 'Python', 'WebSockets', 'UDP discovery', 'ViGEmBus', 'XInput', 'PyInstaller'],
   skills: ['Android development', 'Sensor input processing', 'Real-time networking', 'Windows systems integration', 'Concurrency', 'Input safety', 'Performance profiling', 'Interaction design'],
   images: [
     {
       src: 'assets/projects/arc/drive.webp', width: 1600, height: 723,
       alt: 'Arc Drive interface with live steering indicator, brake, throttle and driving controls',
-      caption: 'Actual Arc Drive interface. Independent pedal inputs, motion steering and driving actions are available on one screen.',
+      caption: 'Drive mode keeps the steering indicator between two independent pedal controls.',
     },
     {
       src: 'assets/projects/arc/pad.webp', width: 1600, height: 738,
@@ -28,7 +29,7 @@ const ARC_STUDY = {
       poster: 'assets/projects/arc/driving-poster.jpg',
       width: 1080, height: 1080,
       title: 'Motion steering demonstration',
-      caption: 'Recorded gameplay above the live Arc Drive interface. Steering and pedal values change as the car is driven.',
+      caption: 'I recorded the game and Arc together so you can follow the steering and pedal inputs below the gameplay.',
     },
     {
       src: 'assets/projects/arc/racing-demo.mp4',
@@ -36,50 +37,45 @@ const ARC_STUDY = {
       poster: 'assets/projects/arc/racing-poster.jpg',
       width: 1080, height: 1080,
       title: 'Circuit racing demonstration',
-      caption: 'A second game controlled using Arc. The recording demonstrates functioning input, not a measured end-to-end latency benchmark.',
+      caption: 'A second driving game controlled with Arc. The recording shows how the controls work in play.',
     },
   ],
   sections: [
     {
-      heading: 'Making a phone feel like a controller',
+      heading: 'Building the controller',
+      video: 0, fullWidth: true,
       paragraphs: [
-        'I built Arc as a personal cross-platform project, developing the native Android controller and the Windows receiver. In Drive mode, the phone is held upright in landscape like a steering wheel. After centering, its rotation controls the left analog stick, while separate touch surfaces control throttle and brake through the Xbox triggers.',
-        'The driving interface keeps frequently used actions within reach of two thumbs, including gear changes and the handbrake. I recorded the controller alongside gameplay to show how live steering and pedal inputs translate into driving.',
+        'I wrote the Android controller in Kotlin and the Windows receiver in Python. After centering the phone in landscape orientation, I mapped tilt to the left analog stick and separate brake and throttle surfaces to the Xbox triggers. That let me steer and modulate both pedals at once.',
       ],
-      video: 0,
     },
     {
       heading: 'Designing the controls',
+      image: 1, fullWidth: true,
       paragraphs: [
-        'I implemented a full gamepad mode for menus and conventional buttons, configurable bindings and named driving profiles. Steering range, sensitivity, dead zone, inversion and smoothing can be adjusted without changing the Windows game configuration.',
-        'The layout separates the motion-driven steering interface from the more familiar dual-stick gamepad. This lets the user switch between driving and conventional navigation without reaching for a separate controller.',
+        'I kept gear changes and the handbrake within thumb reach in Drive mode. For menus and actions that need a conventional controller, I built Pad mode with two sticks, a direction pad, triggers and buttons.',
       ],
-      image: 1,
-      supplement: {
-        label: 'Driving profiles and steering settings',
-        image: 2,
-        text: 'The settings page provides adjustable steering parameters and response presets so the controller can be tuned for different driving preferences.',
-      },
+      after: 'I added configurable bindings and named profiles so I could change the steering range, sensitivity, dead zone, inversion and smoothing without reconfiguring the game.',
+      followingImage: 2,
     },
     {
-      heading: 'From motion to a Windows gamepad',
+      heading: 'From phone motion to Windows input',
       paragraphs: [
-        'The Android app processes motion and touch input in a shared Kotlin controller core. I designed the receiver to accept complete input snapshots through a local WebSocket connection, translate them into Xbox controller axes and buttons and expose them through ViGEmBus. Games consume standard XInput rather than needing a custom integration.',
-        'Local network discovery and short-lived pairing codes allow the phone to connect to the PC. Later development added QR-based pairing. I kept the input transport separate from presentation and settings so that changing the phone interface would not require rewriting the receiver.',
+        'I combined touch and motion in a shared Kotlin controller model. Each WebSocket message carries a complete input snapshot. My receiver translates it into axes and buttons through ViGEmBus so games can read it using XInput.',
+        'I used UDP for local discovery and short-lived codes for pairing, then added QR pairing. Keeping the transport separate let me change the controls without rewriting the receiver.',
       ],
       steps: ['Phone motion and touch', 'Kotlin controller model', 'Local WebSocket', 'Python receiver', 'Virtual Xbox gamepad', 'Windows game'],
     },
     {
-      heading: 'Designing for interrupted connections',
+      heading: 'Handling interrupted connections',
       paragraphs: [
-        'A wireless controller is different from an ordinary data stream: if the driver releases the throttle and the release packet never arrives, the game could continue applying it. I designed the input protocol around freshness rather than assuming the last received input was still valid.',
-        'The receiver independently expires input using a 100 ms lease. It neutralizes axes and buttons when the lease expires, rejects stale or replayed messages and requires fresh inputs after recovery. This is a freshness policy, not a guarantee that the physical phone-to-game response takes exactly 100 ms.',
+        'If the phone loses its connection just as I lift my thumb, the game could keep accelerating. I gave each input snapshot a 100 ms lease. When it expires, the receiver neutralizes the controls. It rejects stale or replayed messages and waits for fresh input after recovery.',
+        'That limit controls how long the receiver trusts an input. It says nothing about how quickly the game responds.',
       ],
     },
     {
       heading: 'Reducing receiver latency',
       paragraphs: [
-        'An early implementation waited for the periodic driver loop before applying new input. Measurements showed that this added roughly one scheduling tick. I changed the existing single driver owner to wake immediately on a valid snapshot while retaining its timeout checks, and coalesced obsolete input snapshots instead of replaying them.',
+        'The receiver originally waited for the next driver tick to apply new input. I kept a single thread in charge of the driver but woke it as soon as a valid snapshot arrived. It still checked timeouts and applied the latest state instead of replaying obsolete inputs.',
       ],
       comparison: {
         max: 20, unit: 'ms', series: ['Before', 'After'],
@@ -90,26 +86,25 @@ const ARC_STUDY = {
         ],
         note: '512 distinct test transitions through real Windows XInput. Measured from local socket send to observed XInput state; excludes physical Android input, Wi-Fi radio, waiting for a grant and game rendering.',
       },
-      after: 'The local receiver p95 fell from 17.241 ms to 2.056 ms. A subsequent 15-minute Windows-side test recorded 53,985 input/XInput checks with no unexpected neutral frames or outputs outside recent sent history. These were controlled receiver tests, not end-to-end phone or game latency measurements.',
+      after: 'The receiver’s 95th percentile fell from 17.241 ms to 2.056 ms. In a subsequent 15-minute Windows test, I recorded 53,985 input and XInput checks with no unexpected neutral frames or outputs outside the recent input history.',
     },
     {
-      heading: 'Testing the actual driving experience',
+      heading: 'Testing in games',
+      video: 1, fullWidth: true,
       paragraphs: [
-        'I extensively tested Arc with Forza Horizon 6 during development, using it to refine steering behaviour, throttle recovery, calibration and controller mappings. The gameplay recordings in this case study demonstrate Arc operating in two additional driving games.',
-        'Testing on an Android phone exposed issues that the automated receiver tests missed, including intermittent link resets, steering continuity during recovery and the ergonomics of fitting driving actions into two thumbs. Arc remains a development prototype. Formal end-to-end latency and full-session reliability testing are still ongoing.',
+        'I tested extensively in Forza Horizon 6 to refine steering, throttle recovery, calibration and button mappings. The two recordings here show other driving games.',
+        'Using the phone exposed intermittent link resets and steering discontinuities during recovery. It also showed me which actions were hard to reach with two thumbs. Arc is a development prototype. End-to-end phone-to-game latency and full-session reliability testing are still ongoing.',
       ],
-      video: 1,
     },
     {
       heading: 'What I learned',
       paragraphs: [
-        'A low receiver latency is only one part of a responsive controller. Motion processing, touch handling, transport freshness, the Windows driver and the game all contribute to the experience. The engineering challenge is balancing responsiveness with predictable recovery when one of those layers stops producing fresh input.',
-        'Testing the receiver independently helped isolate its scheduling delay. Testing on an actual phone and game then showed where the synthetic measurements stopped being sufficient.',
+        'The Windows measurements helped me isolate a scheduling delay. Driving helped me see a separate problem. After a disconnect, a fast response can still be wrong if it applies an old throttle position. I needed to check both how quickly the receiver applied fresh input and how reliably it let go of stale input.',
       ],
     },
   ],
   links: [{
-    name: 'Arc', href: 'https://github.com/tanishupretiv2/Arc',
+    name: 'View source on GitHub', href: 'https://github.com/tanishupretiv2/Arc',
     description: 'Native Android controller, Windows receiver, input protocol and experimental verification.',
     access: 'Private repository · Access required', github: true,
   }],

@@ -1,25 +1,26 @@
 const ROOTOUT_STUDY = {
   description: 'Investigating why Windows applications slow down.',
-  context: 'Graduate Engineering Team Project · University of Toronto',
+  context: 'Graduate engineering team project · University of Toronto',
   collaborator: 'Alex McRae',
-  intro: 'Two applications can feel equally slow. One might be waiting for CPU time while the other has twice as much work to do. Task Manager shows which processes are busy. Alex and I built RootOut to investigate which of them, if any, was slowing an application down.',
+  intro: 'When an application slows down, Task Manager can show a busy CPU. Is the application waiting for CPU time, or does it have more work to do? Alex and I built RootOut to investigate that difference on Windows.',
+  fullWidthLead: true,
   technologies: ['Python', 'PowerShell', 'PySide6', 'OpenAI API', 'Ollama', 'ETW', 'PresentMon', 'psutil'],
   skills: ['Windows systems programming', 'Performance profiling', 'System telemetry', 'Experimental design', 'LLM integration', 'Model evaluation', 'Desktop application development'],
   images: [
     {
       src: 'assets/projects/rootout/main.png', width: 2460, height: 1620,
       alt: 'RootOut desktop window with the foreground shortcut and investigation controls',
-      caption: 'Windows desktop app at startup. Offline UI fixture with monitoring and shortcut registration disabled.',
+      caption: 'RootOut at startup. This offline view has background monitoring and shortcut registration disabled.',
     },
     {
       src: 'assets/projects/rootout/options.png', width: 2460, height: 2130,
       alt: 'Measurement options with instrumented task completion selected',
-      caption: 'Selecting a signal for a test application in the desktop fixture. No investigation was run.',
+      caption: 'Choosing a task to time in the desktop test fixture. No live investigation was running.',
     },
     {
       src: 'assets/projects/rootout/report.png', width: 3126, height: 1128,
       alt: 'Completed VS Code report. All 20 window probes succeeded with a median response of 0.08 ms. Without a baseline, the report could not establish a cause.',
-      caption: 'A saved VS Code investigation displayed in the current RootOut report pane. Fast window replies left typing and rendering delays unresolved.',
+      caption: 'Saved VS Code investigation. All 20 window probes succeeded, but they could not explain a delay in typing or rendering.',
     },
     {
       src: 'assets/projects/rootout/research-results.png', width: 2210, height: 816,
@@ -29,21 +30,21 @@ const ROOTOUT_STUDY = {
   ],
   sections: [
     {
-      heading: 'Building the application', image: 1,
+      heading: 'My contributions',
       paragraphs: [
-        'I built the PySide6 desktop app, the background CPU monitor and parts of the diagnostic pipeline. RootOut runs in the Windows tray and keeps up to two minutes of CPU activity in memory. Pressing Ctrl+Alt+R captures the foreground application along with the history leading up to the shortcut.',
-        'I wanted to preserve the seconds before someone noticed a stall. By the time they opened a monitor and found the right process, the burst of activity could already be over.',
+        'I built the PySide6 desktop application, the background CPU monitor and parts of the diagnostic pipeline. I made Ctrl+Alt+R capture the foreground application along with up to two minutes of recent CPU activity. That preserved short bursts of activity that might end before someone opened a monitor.',
+        'I connected the optional AI investigator to a limited set of read-only checks. Once enabled for a session, it can request measurements and propose explanations through OpenAI or Ollama. It cannot pause applications.',
       ],
     },
     {
-      heading: 'Choosing what to measure',
-      report: 2,
+      heading: 'Measuring the slowdown',
+      image: 1, fullWidth: true,
       paragraphs: [
-        'A window can answer messages promptly while a compiler behind it takes twice as long to finish. We separated the signal that tells us an application slowed down from the system activity that might explain why.',
-        'For an unresponsive window we timed replies. For rendering we supported optional PresentMon frame intervals. For a task such as compilation we could instrument the operation itself. ETW scheduling traces require Windows permissions and were unavailable during the compilation study.',
+        'A window can still answer messages while a compile takes twice as long. We chose the measurement to match the symptom. We timed window replies, used PresentMon for frame intervals and instrumented individual tasks to measure completion time.',
+        'We compared those measurements with process activity. Optional ETW scheduling traces required Windows permissions we didn’t have during the compilation study.',
       ],
       steps: ['Capture app', 'Measure a task', 'Collect telemetry', 'Compare evidence', 'Optional AI review', 'Report findings'],
-      after: 'I connected the optional investigator to bounded, read-only checks. Once enabled for a session, it can request more measurements and propose explanations through OpenAI or Ollama. It cannot pause applications or establish a cause just by naming one.',
+      followingImage: 2,
     },
     {
       heading: 'Two slowdowns, two different causes',
@@ -52,6 +53,7 @@ const ROOTOUT_STUDY = {
         'We pinned a Python compiler to one logical CPU and timed it compiling 132 real source files. We then ran a competing process on the same CPU. In a separate condition we doubled the input to 264 files.',
       ],
       comparison: {
+        approximate: { 'CPU contention · 132 files': 'Compiler CPU time' },
         max: 1000, unit: 'ms', series: ['Elapsed time', 'Compiler CPU time'],
         rows: [
           ['Normal · 132 files', [416, 430], null],
@@ -77,22 +79,21 @@ const ROOTOUT_STUDY = {
       after: 'The slowdown returned with the worker. That reversal gave us stronger evidence than a snapshot of CPU usage. We verified safe resumption in all eight guarded interventions across the study and its control checks. These were separately authorized experiments outside the desktop investigator.',
     },
     {
-      heading: 'What the investigator missed',
+      heading: 'What the investigator could establish',
       paragraphs: [
-        'The investigator completed all 12 investigations and detected all six deliberately induced slowdowns. It produced no supported causal diagnosis for any of those six cases.',
-        'We could compare CPU time and input size for a single compile. The investigator saw task durations alongside CPU counters for a whole capture window. It lacked a matched comparison of work and CPU time per operation, and it never saw our pause and resume records.',
-        'On November 20 we tested the revised evidence path in a separate set of ten investigations. Task evidence reached the local model in all ten. Only five reports passed validation, and none of the four positive cases produced a supported diagnosis. Fixing the missing measurements still left a reasoning problem.',
+        'On November 19 the investigator completed all 12 runs and detected all six induced slowdowns. It could not establish the cause of any of the six. It saw CPU activity for a whole capture window, while our diagnosis relied on CPU time and input size per compile and the separate pause and resume test.',
+        'On November 20 we supplied task measurements in all ten follow-up investigations. Five reports passed validation. The local model still established no cause in the four cases with a known slowdown.',
       ],
       supplement: { label: 'Earlier development benchmark · November 17', image: 3,
         text: 'On 12 frozen development cases, the CPU-only heuristic identified five causes correctly. Deterministic rules identified all 12. Those cases helped us develop the approach before we tested it on real compilation work.' },
     },
     {
       heading: 'What I learned',
-      paragraphs: ['The most useful question I learned to ask was whether I could reproduce a claim from the measurements the investigator actually received. I could explain the compiler slowdown because I had a record of the work, CPU time and controlled reversal. The model had a different view. I now evaluate detection and explanation separately, and leave the cause open when the evidence cannot distinguish two plausible answers.'],
+      paragraphs: ['I could explain the compiler slowdown only after comparing the same work with the competing process active, paused and running again. CPU utilization alone couldn’t establish causation. I now evaluate whether a tool detected a slowdown separately from whether its evidence supports the explanation.'],
     },
   ],
   links: [{
-    name: 'RootOut-dev', href: 'https://github.com/tanishupretiv2/RootOut-dev',
+    name: 'View source on GitHub', href: 'https://github.com/tanishupretiv2/RootOut-dev',
     description: 'Windows application source, measurement tools, documentation and experimental records.',
     access: 'Private repository · Access required', github: true,
   }],

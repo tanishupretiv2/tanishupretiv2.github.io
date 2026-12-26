@@ -1,0 +1,10 @@
+boosterpack.jpg — Educational BoosterPack MKII product photograph, Fab.to.Lab.
+https://www.fabtolab.com/educational-booster-pack-mk2
+Reference hardware identified from the source code (Screen_HX8353E, OPT3001, and peripheral pin assignments). Not a photograph of Tanish's assembled project. Product image publication permission has not been independently verified.
+
+ultrasonic-module.png — SparkFun HC-SR04 Ultrasonic-Sensor 13959-01a.jpg, SparkFun, via Wikimedia Commons. Resized preview; CC BY 2.0.
+https://commons.wikimedia.org/wiki/File:SparkFun_HC-SR04_Ultrasonic-Sensor_13959-01a.jpg
+https://creativecommons.org/licenses/by/2.0/
+Representative trigger/echo module, exact original sensor model not documented.
+
+echo-timing.png and snooze-timeline.png — original explanatory diagrams based on recovered firmware. Not measured results.

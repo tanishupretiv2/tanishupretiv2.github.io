@@ -1,0 +1,6 @@
+Asset and fact provenance (do not show publicly)
+- Assgn2.pdf and starterCode_Assgn2.zip; original SARSA/Q-learning plot images and original evaluation summary screenshot: 1,000 training episodes, 100 evaluations, both 100% success.
+- Q5(2).zip (user-uploaded Nov 20, 2026), final Q5.md, original DQN reward plots and checkpoints, Agent.py, DQL.py and Hyperparameters.py: 3,000 training episodes, 10 evaluations per map, six and fourteen moves, 100% evaluation success, epsilon-decay experiment, architecture and optimization details. The final ZIP discussion supersedes the earlier Q5 draft.
+- Pong_DQN(1).ipynb: completed untrained convolutional DQN forward pass and environment interaction; no claim of trained Pong performance.
+- thumbnail.png and dqn-policy-4x4.png: newly rendered original artwork showing actual paths recovered by NumPy inference using the six float32 tensors in each original saved DQN checkpoint. The maps use the Gymnasium fixed 4×4 and 8×8 layouts. Recovered 4×4 route: 0,4,8,9,10,14,15. Recovered 8×8 route: 0,8,16,17,25,26,27,28,36,37,38,39,47,55,63. Not original screenshots.
+- All four plot PNGs are unchanged original user-supplied files.

@@ -1,0 +1,9 @@
+Primary original project sources:
+- Interpretable Medical Image Classification Using CNNs and XAI Methods, November 27, 2025, group presentation (Haochang Yang, Cunming Liu, Tanish Upreti), slides 3, 5 and 6.
+- ML Intro + System Design, December 2025, group report design sections.
+- User's November 27, 2025 conversation containing supplied training code/logs: FNN 0.5745, SimpleCNN 0.8578, ResNet18 0.8989 original test accuracies; later ResNet18 rerun 0.8981894150417827. This case study reports the original comparison.
+thumbnail.png: cropped and nearest-neighbour enlarged original mucus input and Grad-CAM panels from slide 6, with labels added. No generated medical imagery.
+gradcam-comparison.png: unchanged original figure from slide 6.
+tissue-samples.png: reassembled original nine patches from slide 3, with readable labels. No inferred details.
+resnet-training.png and model-comparison.png: unchanged original plots from slide 5.
+No claim of clinical deployment, diagnosis, validated clinical performance, or unverified cross-validation / saliency methods.

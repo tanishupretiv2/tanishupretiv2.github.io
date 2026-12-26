@@ -1,0 +1,6 @@
+Sources: original APSC 258 team presentation, "258 Presentation", April 2023; Canvas course announcements and correspondence; user's career database.
+thumbnail.png: original PiCar hardware photograph embedded in the team's deck. Original photographer and exact kit model are not documented; do not imply this is a photograph taken by Tanish or verify publication rights by assumption.
+test-track.jpg: original track image extracted directly from the team's deck.
+original-training-log.png: original Keras screenshot from the team's deck.
+training-history.png: actual values transcribed from that screenshot; no fabricated measurements. Not known to be the final selected model.
+The deck lists seven contributors, including Tanish. Individual contributions described in its speaker and contribution slides include connectivity, wheel and driver troubleshooting, and work on parameters with Aidan. No unsupported claims of leadership or competition ranking are used. The final model and video were not recovered.

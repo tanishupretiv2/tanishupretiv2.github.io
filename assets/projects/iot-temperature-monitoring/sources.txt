@@ -1,0 +1,7 @@
+Source: Tanish Upreti, ENGR 453 Lab 5: Simulated Real-Time CPU Temperature Classification, UBC Okanagan, March 2025 (private lab report).
+edge-output.png: cropped original Figure 5.
+cloud-output.png: cropped original Figure 6.
+Both crops omit connection identifiers.
+thumbnail.png: chart of the six consecutive displayed samples in Figure 5, with thresholds from final Python code; x-axis is sample order, not a measured timestamp.
+mqtt-flow.png: redrawn from the documented two-client architecture and final Python code.
+The input was simulated; MQTT communication through AWS IoT Core and EC2 classification were demonstrated. No physical sensor or measured latency is claimed.

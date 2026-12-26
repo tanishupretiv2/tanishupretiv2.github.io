@@ -1,0 +1,4 @@
+Original project: https://github.com/tanishupretiv2/Stock-Closing-Price-Prediction
+Source: StockClosingPricePrediction.ipynb (saved META run), README.md, images/SampleStockImage.png and images/Predictions.png.
+Thumbnail, RSI and MACD images are literal crops of the original Matplotlib image, with no new plot data or graphics generated; a seven-pixel white margin completes the thumbnail aspect ratio. Forecast output image is unchanged.
+The notebook uses XGBRegressor with 200 trees, depth 7, learning rate .05 and engineered indicators/lag features. Training-set MAE/RMSE 1.04/1.30. Seven-step and 30-step recursive projections use calendar dates. The notebook does not verify out-of-sample 80% trend accuracy or a 10,000-record count, despite the README/earlier resume claim.

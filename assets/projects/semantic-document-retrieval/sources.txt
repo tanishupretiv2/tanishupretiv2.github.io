@@ -1,0 +1,6 @@
+Primary source: ECE 1508 - Progress Briefing (2025), original team document.
+Tanish Upreti: integration of retrieval and generation modules, and experimentation.
+thumbnail.png: generated editorial concept image of a research workspace, using the actual benchmark values from Table 1. Not an original photo, application screenshot, or recorded model output.
+baseline-results.png: point-range chart of actual Table 1 results. TriviaQA 54.1% vs 64.0% (+9.9 percentage points); Natural Questions 21.8% vs 44.9% (+23.1 percentage points).
+The walkthrough uses these reported values to illustrate the logic of adaptive retrieval, not actual router decisions or stored inference outputs.
+Adaptive routing architecture and GRPO methodology are documented in the December 2025 methodology script; final adaptive benchmark measurements were unavailable.

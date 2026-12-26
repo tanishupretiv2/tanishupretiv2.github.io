@@ -1,0 +1,8 @@
+Source: ENGR 418 Group 22, user-pasted code and recorded output from the 2024-11-07 and 2024-12-14 conversations. First run: 144 training images, 72 testing images (18 per class), confusion matrix diagonal [18,18,18,18]. Later run: 108 training images and 108 testing images, confusion matrix diagonal [27,27,27,27]; no off-diagonal entries. Later configuration uses 4096 raw pixels plus four engineered descriptors (vertical/horizontal edge density, intensity variance and block area). The model is a multiclass logistic regression classifier. No claim is made that the later configuration met the separate 40-feature assignment restriction.
+The thumbnail is a newly generated representative depiction of the four documented shapes, not original dataset evidence.
+The two confusion matrices were plotted using the exact recorded counts; they are not original screenshots.
+No public repository or original image dataset recovered. The project is a team course project; individual contributions are limited to the user's supported pipeline work.
+
+brick-orientations.png: additional generated representative photo of the same documented classes; not an original dataset image.
+
+directional-edge-features.png: newly computed finite-difference edge overlay on a cropped representative brick image resized to 64x64; cyan for column differences, amber for row differences. Illustrates the documented method, not an exact reproduction of the missing original feature function or an original classifier output.

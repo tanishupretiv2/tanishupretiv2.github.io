@@ -32,6 +32,8 @@
 .study-lead { grid-template-columns: 4fr 6fr; }
 .study-split { grid-template-columns: 1fr 1fr; }
 .study-full > .study-photo { margin-top: 24px; }
+.study-photo { width: 100%; min-width: 0; margin-inline: auto; }
+.study-video { max-width: min(680px, 80svh); }
 .study-split h3:not(:first-child) { margin-top: 26px; }
 .study-section { margin-top: var(--gap); padding-top: var(--gap); border-top: 1px solid var(--rule); }
 .study-section:nth-of-type(odd) .study-photo { order: -1; }
@@ -109,7 +111,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .film-tools { transition: opacity .22s ease; }
 }
-.study-steps { display: grid; grid-template-columns: repeat(6,1fr); margin: 32px 0; }
+.study-steps { display: grid; grid-template-columns: repeat(var(--steps, 6),1fr); margin: 32px 0; }
 .study-steps li { padding: 16px 24px 0 0; position: relative; border-top: 1px solid #516178; }
 .study-steps li:before {
   content: ''; position: absolute; top: -4px; left: 0; width: 7px; height: 7px;
@@ -139,6 +141,8 @@
 .range-line:hover .range-track i { outline: 2px solid currentColor; }
 .stages ol { display: grid; grid-template-columns: repeat(3,1fr); gap: 5%; margin-top: 12px; }
 .stages li { display: grid; align-content: end; font-size: 15px; }
+.stages[data-columns="4"] ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.stages[data-columns="4"] li { grid-row: span 2; grid-template-rows: subgrid; row-gap: 4px; align-items: start; }
 .stages strong { font-size: clamp(18px, 2vw, 25px); font-weight: 500; font-variant-numeric: tabular-nums; }
 .stages li div { background: var(--rule); margin-top: 10px; }
 .stages i { display: block; height: 6px; background: var(--ice); }
@@ -179,6 +183,7 @@
   @keyframes study-in { from { opacity: .35; } }
 }
 @media (max-width: 900px) {
+  .stages[data-columns="4"] ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .study-lead, .study-split { grid-template-columns: 1fr; }
   .study-section:nth-of-type(odd) .study-photo { order: 0; }
   .study-steps { grid-template-columns: repeat(3,1fr); row-gap: 24px; }

@@ -1,10 +1,35 @@
 // Project carousel with pointer, swipe, wheel and keyboard navigation.
 
-const carouselPages = Array.from({ length: 6 }, (_, page) =>
-  PROJECT_DISPLAY_ORDER.slice(page * 4, page * 4 + 4),
-);
+function ProjectFilters({ filter, setFilter }) {
+  return (
+    <div role="group" aria-label="Project categories" className="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-5">
+      {PROJECT_FILTERS.map(name => (
+        <button key={name} type="button" aria-pressed={filter === name} onClick={() => setFilter(name)}
+          className={'rounded-full border px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm transition-colors focus-visible:outline-sky-200 ' +
+            (filter === name ? 'border-sky-200 bg-sky-200/10 text-sky-200' : 'border-white/20 text-slate-300 hover:border-sky-200')}>
+          {name}
+        </button>
+      ))}
+    </div>
+  );
+}
 
-const ProjectCarousel = React.memo(function ProjectCarousel({ open, archive }) {
+const ProjectCarousel = React.memo(function ProjectCarousel({ open, archive, filter, setFilter, matches }) {
+  return (
+    <div className="w-full max-w-5xl mx-auto">
+      <h2 className="text-4xl font-bold text-center mb-5">Projects</h2>
+      <ProjectFilters filter={filter} setFilter={setFilter} />
+      <ProjectPages key={filter} open={open} matches={matches} />
+      <p className="text-center mt-1" aria-live="polite">
+        <button className="u m" onClick={archive}>
+          See all {matches.length} in the archive
+        </button>
+      </p>
+    </div>
+  );
+});
+
+function ProjectPages({ open, matches }) {
   const [pg, setPg] = useState(0),
     [dx, setDx] = useState(0),
     drag = useRef(null),
@@ -12,7 +37,7 @@ const ProjectCarousel = React.memo(function ProjectCarousel({ open, archive }) {
     wheel = useRef(0),
     dragFrame = useRef(null),
     dragOffset = useRef(0),
-    n = 6;
+    n = Math.ceil(matches.length / 4);
   useEffect(() => () => cancelAnimationFrame(dragFrame.current), []);
   const go = (k) => setPg((k + n) % n);
   const down = (e) => {
@@ -58,7 +83,7 @@ const ProjectCarousel = React.memo(function ProjectCarousel({ open, archive }) {
     wheel.current = Date.now();
     go(pg + Math.sign(e.deltaX));
   };
-  const Arrow = ({ d, label }) => (
+  const arrow = (d, label) => (
     <button
       aria-label={label}
       onClick={() => go(pg + d)}
@@ -82,13 +107,16 @@ const ProjectCarousel = React.memo(function ProjectCarousel({ open, archive }) {
   );
   return (
     <div
-      className="w-full max-w-5xl mx-auto"
       onKeyDown={(e) => {
-        if (e.key === 'ArrowRight') go(pg + 1);
-        if (e.key === 'ArrowLeft') go(pg - 1);
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        go(pg + (e.key === 'ArrowRight' ? 1 : -1));
+        if (e.target.closest('.hud')) {
+          const root = e.currentTarget;
+          requestAnimationFrame(() => root.querySelector('[aria-hidden="false"] .hud')?.focus({ preventScroll: true }));
+        }
       }}
     >
-      <h2 className="text-4xl font-bold text-center mb-4">Projects</h2>
       <div
         className="grid cursor-grab active:cursor-grabbing select-none"
         style={{ perspective: 1400, touchAction: 'pan-y', overflowX: 'clip' }}
@@ -115,6 +143,7 @@ const ProjectCarousel = React.memo(function ProjectCarousel({ open, archive }) {
               className="grid grid-cols-2 gap-3 sm:gap-5 p-1"
               style={{
                 gridArea: '1/1',
+                gridTemplateRows: matches.length - k * 4 <= 2 ? '1fr 1fr' : undefined,
                 opacity: Math.max(0, 1 - a),
                 visibility: a < 1.2 ? 'visible' : 'hidden',
                 pointerEvents: k === pg ? 'auto' : 'none',
@@ -127,7 +156,7 @@ const ProjectCarousel = React.memo(function ProjectCarousel({ open, archive }) {
                     : 'transform .8s cubic-bezier(.2,.85,.2,1),opacity .6s,visibility .8s',
               }}
             >
-              {carouselPages[k].map((i, j) => {
+              {matches.slice(k * 4, k * 4 + 4).map((i, j) => {
                 const p = PROJECTS[i],
                   f = FEATURED_PROJECT_INDICES.indexOf(i);
                 return (
@@ -156,6 +185,7 @@ const ProjectCarousel = React.memo(function ProjectCarousel({ open, archive }) {
                       </div>
                       <div className="px-3 sm:px-4 py-2">
                         <h3 className="text-sm sm:text-lg font-bold leading-snug">{p.name}</h3>
+                        <div className="m text-xs text-slate-400 mt-1">{p.date}</div>
                         <p className="text-xs sm:text-sm text-slate-300 leading-snug mt-0.5">
                           {PROJECT_DESCRIPTIONS[i]}
                         </p>
@@ -168,8 +198,8 @@ const ProjectCarousel = React.memo(function ProjectCarousel({ open, archive }) {
           );
         })}
       </div>
-      <div className="flex items-center justify-center gap-5 mt-4">
-        <Arrow d={-1} label="Previous projects" />
+      {n > 1 && <div className="flex items-center justify-center gap-3 sm:gap-5 mt-4">
+        {arrow(-1, 'Previous projects')}
         <div className="flex gap-1">
           {Array.from({ length: n }, (_, k) => (
             <button
@@ -188,13 +218,8 @@ const ProjectCarousel = React.memo(function ProjectCarousel({ open, archive }) {
             </button>
           ))}
         </div>
-        <Arrow d={1} label="Next projects" />
-      </div>
-      <p className="text-center mt-1">
-        <button className="u m" onClick={archive}>
-          See all 24 in the archive
-        </button>
-      </p>
+        {arrow(1, 'Next projects')}
+      </div>}
     </div>
   );
-});
+}

@@ -8,7 +8,11 @@ function App() {
   const [nav, setNav] = useState('home'),
     [lab, setLab] = useState(projectFromUrl),
     [arch, setArch] = useState(false),
+    [filter, setFilter] = useState(PROJECT_FILTERS[0]),
     [cv, setCv] = useState(false);
+  const matches = React.useMemo(() => filter === PROJECT_FILTERS[0]
+    ? PROJECT_DISPLAY_ORDER
+    : PROJECT_DISPLAY_ORDER.filter(i => PROJECTS[i].categories.includes(filter)), [filter]);
   const opener = useRef(null);
   const openArchive = React.useCallback((event) => {
     opener.current = event.currentTarget;
@@ -168,7 +172,7 @@ function App() {
           </a>
         </section>
         <section data-stop id="projects" className={stop}>
-          <ProjectCarousel open={openProject} archive={openArchive} />
+          <ProjectCarousel open={openProject} archive={openArchive} filter={filter} setFilter={setFilter} matches={matches} />
         </section>
         <section data-stop id="experience" className={stop}>
           <Experience />
@@ -180,9 +184,10 @@ function App() {
       {lab !== null && <ProjectDetails i={lab} navigate={openProject} onClose={closeProject} />}
       {arch && (
         <Modal label="Archive" onClose={() => setArch(false)}>
-          <h2 className="text-3xl font-bold mb-3">Archive (24)</h2>
+          <h2 className="text-3xl font-bold mb-3" aria-live="polite">Archive ({matches.length})</h2>
+          <ProjectFilters filter={filter} setFilter={setFilter} />
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {PROJECT_DISPLAY_ORDER.map((i) => (
+            {matches.map((i) => (
               <a key={i} className="hud p-4 hover:!border-sky-200"
                 href={'?project=' + PROJECTS[i].slug}
                 onClick={(event) => {

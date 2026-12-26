@@ -1,0 +1,5 @@
+All images are derived from actual ENGR 470 project materials, not generated photos.
+thumbnail.png: rendered from March 20, 2025 original AWR VZT_MicroStrip_Cu_01.ger and VZT_MicroStrip_drill_holes.drl. Illustrative copper and board colors only; silkscreen omitted. Original March 20 Gerber ZIP from team correspondence.
+ideal-schematic.png, microstrip-schematic.png, awr-layout.png, ideal-response.png, microstrip-response.png: original figures extracted from the team's ENGR 470 Lab 4 Final Values document.
+All numerical results quoted on page are simulated, not measured. Original final Lab 4/5 report and physical measurements were unavailable; no measured values are quoted.
+Individual work and participation in physical fabrication/comparison are grounded in the user's prior self-reported career database and individually authored Lab 2 and Lab 3 reports. Specific division of final team tasks is not established.

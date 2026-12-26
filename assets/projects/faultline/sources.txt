@@ -1,0 +1,7 @@
+Source: user-provided faultline.zip, working tree of local main commit 9243f9f (Add rolling telemetry history), including uncommitted analysis/baseline.py, analysis/detector.py and main.py changes.
+Repo supplied: https://github.com/tanishupretiv2/faultline — connector returned 404, remote state not independently verified. No repository edits or commits.
+thumbnail.png: rendered excerpt of the original CLI output during a December 2026 local Linux rerun. Actual output, not original Windows capture or generated UI.
+live-load-test.png: actual CPU readings and flags from a controlled local Linux rerun of main.py using five short-lived CPU workers. No changes to original source.
+anomaly-test.png: synthetic input series run through actual baseline, history and detector modules; sample 63 = 43.0%, baseline 24.931%, z-score 8.536. Not measured Windows performance.
+No claims of root-cause diagnosis, production readiness or measured accuracy.
+baseline-output.png and memory-output.png: exact selected lines from additional original CLI runs in the Linux test environment. Process-list blocks are omitted in the baseline excerpt, and the memory excerpt shows the top process row. In the memory test a 128 MiB allocation with page touching produced a 7.0% reading (z=18.99), then 7.6% (z=5.52; test worker RSS 136.3 MB). No claim of Windows test data or disk anomaly testing.
