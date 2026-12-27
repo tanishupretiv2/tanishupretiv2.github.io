@@ -80,7 +80,7 @@ const ULTRASONIC_ALARM_STUDY = {
     {
       heading: 'What I learned',
       paragraphs: [
-        'This project taught me how much coordination a small embedded application requires. A sensor measurement, an interrupt and an incoming serial character all affect shared application state. Separating the modes makes it possible to reason about what the device should do in each situation.',
+        'I found it easier to reason about shared state once I separated the clock’s modes. A sensor measurement, an interrupt and a serial character can all affect what the clock should do next.',
         'If I were revisiting the design, I would make ultrasonic ranging nonblocking, validate serial input more strictly and test clock rollover and consecutive snooze events independently. Those are useful improvements to reliability without changing the basic interaction.',
       ],
     },

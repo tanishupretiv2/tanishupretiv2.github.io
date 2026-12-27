@@ -59,7 +59,7 @@ const AUTONOMOUS_PICAR_STUDY = {
       heading: 'Results',
       paragraphs: [
         'In one of our recorded ten-epoch experiments, validation loss fell from 255.46 in the first epoch to 77.17 in the tenth. The lowest validation loss was 75.07 at epoch eight. The training loss continued to fall even as validation loss fluctuated, which made validation behavior important when evaluating the configuration.',
-        'Our project brought together visual navigation, model evaluation and physical PiCar testing. The training results helped inform model selection, while track testing gave us a way to assess how the model behaved outside the training environment.',
+        'I used these curves to compare training configurations. To judge how well the car followed the line, we needed to run it on the track. The loss values alone don’t measure navigation performance.',
       ],
       image: 2,
       fullWidth: true,
@@ -68,8 +68,8 @@ const AUTONOMOUS_PICAR_STUDY = {
     {
       heading: 'What I learned',
       paragraphs: [
-        'The project showed me why deploying machine learning on physical hardware is different from training a model in isolation. The network, the camera input, the available compute and the vehicle all contribute to how the system behaves. Improving one component does not automatically make the complete system reliable.',
-        'It was also an early opportunity for me to work with model complexity and validation loss as practical engineering trade-offs. Those ideas have remained relevant in my later machine learning and embedded systems projects.',
+        'On the PiCar, I had to consider how quickly the camera could supply an image and the Raspberry Pi could turn it into a steering decision.',
+        'That changed how I compared models. A lower validation loss was useful only if the network could still make decisions quickly enough on the vehicle.',
       ],
     },
   ],

@@ -86,7 +86,7 @@ const LEGO_PIECE_CLASSIFICATION_STUDY = {
     {
       heading: 'What I learned',
       paragraphs: [
-        'This project helped me understand why feature representation matters for computer vision. Pixel values preserve detail, but simple geometric and intensity measurements make particular properties of an object explicit. Testing with a confusion matrix also showed me how to evaluate a classifier at a class level instead of treating accuracy as the entire story.',
+        'I could describe a brick’s shape more directly with geometric and intensity measurements than with raw pixels alone. The confusion matrices let me check each class separately for errors.',
       ],
     },
   ],

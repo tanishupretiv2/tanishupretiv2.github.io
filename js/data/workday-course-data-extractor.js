@@ -1,7 +1,7 @@
 const WORKDAY_COURSE_DATA_EXTRACTOR_STUDY = {
   description: 'Simplifying course scheduling for UBC students following the transition to Workday.',
   context: 'Independent project · Published Chrome extension',
-  intro: 'When UBC transitioned from the Student Service Centre (SSC) to Workday in 2024, many students struggled to navigate the new system and manage their class schedules. Experiencing these difficulties myself, I developed a Chrome extension that allowed students to export their course schedules directly into their personal calendars. What started as a solution to my own problem has since recorded over 4,000 installs.',
+  intro: 'When UBC moved from the Student Service Centre (SSC) to Workday in 2024, I struggled to manage my class schedule in the new system. Other students were running into the same problem. I built a Chrome extension to export a timetable directly into a personal calendar. By December 2026, the Chrome Web Store had recorded 4,188 installs.',
   technologies: ['JavaScript', 'Chrome Extensions', 'Manifest V3', 'DOM manipulation', 'iCalendar', 'Tampermonkey'],
   skills: ['Browser automation', 'Web scraping', 'DOM parsing', 'Data transformation', 'Date and time handling', 'Browser extension development', 'Product publishing'],
   hideLeadImage: true,
@@ -25,7 +25,7 @@ const WORKDAY_COURSE_DATA_EXTRACTOR_STUDY = {
     {
       src: 'assets/projects/workday-course-data-extractor/weekly-users.png', width: 1280, height: 590,
       alt: 'Chrome Web Store weekly users from September 2024 through December 2026, peaking at 1081',
-      caption: 'Weekly users reported by the Chrome Web Store. The extension reached 1,081 in October 2026 and had 992 on December 24, 2026.',
+      caption: 'Weekly users peaked at 1,081 in October 2026. The Chrome Web Store reported 992 weekly users on December 24, 2026.',
     },
     {
       src: 'assets/projects/workday-course-data-extractor/store-impressions.webp', width: 745, height: 388,
@@ -55,7 +55,7 @@ const WORKDAY_COURSE_DATA_EXTRACTOR_STUDY = {
     {
       heading: 'Results',
       paragraphs: [
-        'I published the extension for both UBC campuses in September 2024. By December 2026, the Chrome Web Store listing had received 6,022 page views. Installs continued beyond my first semester using the extension, with noticeable peaks in September.',
+        'I published the extension for both UBC campuses in September 2024. By December 2026, the listing had received 6,022 page views. Students continued using the extension more than two years after launch, with a peak in weekly use in October 2026.',
       ],
       image: 3,
       fullWidth: true,
@@ -77,11 +77,9 @@ const WORKDAY_COURSE_DATA_EXTRACTOR_STUDY = {
       ],
     },
   ],
-  links: [
-    {
-      name: 'Install on Chrome',
-      href: 'https://chromewebstore.google.com/detail/ubc-workday-calendar-gene/olpfepgalihmdoaejojhonladmafecgl',
-      description: 'UBC Workday Calendar Generator on the Chrome Web Store.',
-    },
-  ],
+  primaryLink: {
+    name: 'Install on Chrome',
+    href: 'https://chromewebstore.google.com/detail/ubc-workday-calendar-gene/olpfepgalihmdoaejojhonladmafecgl',
+    description: 'UBC Workday Calendar Generator on the Chrome Web Store.',
+  },
 };

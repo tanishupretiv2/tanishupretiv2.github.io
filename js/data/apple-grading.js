@@ -1,7 +1,7 @@
 const APPLE_GRADING_STUDY = {
   description: 'Detecting visible apple defects with computer vision and on-device inference.',
   context: 'Electrical Engineering Capstone · UBC Okanagan · JA Orchards',
-  intro: 'For our capstone with JA Orchards, our six-person team built a low-cost prototype to flag visible defects on apples. We wanted the device to grade an apple locally, even without a cloud connection. The project card illustrates the concept.',
+  intro: 'For our capstone with JA Orchards, our six-person team connected a camera and an infrared sensor to a Raspberry Pi that graded apples locally. We reached 96% accuracy on stationary apples under controlled conditions, with average inference under five seconds and a build cost under CAD $500. The project card is a concept illustration.',
   technologies: ['Python', 'TensorFlow', 'Keras', 'OpenCV', 'TensorFlow Lite', 'Raspberry Pi Compute Module 4'],
   skills: ['Computer vision', 'Image preprocessing', 'CNN classification', 'Data augmentation', 'Model evaluation', 'Embedded ML', 'Experimental testing'],
   images: [
@@ -53,7 +53,7 @@ const APPLE_GRADING_STUDY = {
       heading: 'Testing the system',
       image: 2, fullWidth: true,
       paragraphs: [
-        'We targeted 80% accuracy and less than five seconds per apple. The prototype reached 96% accuracy with stationary apples under controlled conditions. Average inference time was under five seconds, and the build cost was under CAD $500.',
+        'The prototype exceeded our 80% accuracy target and met our timing goal under controlled lighting. We tested stationary apples, so these results describe that setup.',
         'I looked at the image-level errors separately. The classifier passed one defective apple and rejected three good ones. Those mistakes have different costs for an orchard.',
       ],
       after: 'We did not test on a commercial line. Moving fruit and changing light remain open questions. A single RGB view also misses defects inside the fruit or on the side facing away from the camera.',

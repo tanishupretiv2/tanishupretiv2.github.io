@@ -1,7 +1,7 @@
 const IOT_TEMPERATURE_MONITORING_STUDY = {
-  description: 'Remote temperature monitoring and classification using MQTT and AWS.',
+  description: 'Sending simulated temperature readings to EC2 over MQTT and receiving classifications through AWS IoT Core.',
   context: 'ENGR 453 · Internet of Things · UBC Okanagan',
-  intro: 'Sending sensor readings to the cloud is only half of a monitoring system. I wanted the originating device to receive something useful in return. For this lab, I connected a local Ubuntu virtual machine and an AWS EC2 instance through AWS IoT Core, then built a two-way messaging pipeline that classified temperature readings and returned a status to the local machine.',
+  intro: 'I wanted the machine publishing each temperature reading to receive a status in return. I built a two-way MQTT pipeline between an Ubuntu virtual machine and Amazon EC2 through AWS IoT Core. The temperatures were simulated. Both clients authenticated with certificates and exchanged messages over the live AWS service.',
   technologies: ['Python', 'MQTT', 'AWS IoT Core', 'Amazon EC2', 'AWS IoT Device SDK', 'Ubuntu', 'VirtualBox'],
   skills: ['IoT architecture', 'Publish-subscribe messaging', 'Cloud computing', 'Telemetry processing', 'Certificate-based authentication', 'Distributed systems'],
   hideLeadImage: true,
@@ -67,7 +67,7 @@ const IOT_TEMPERATURE_MONITORING_STUDY = {
       heading: 'What I learned',
       paragraphs: [
         'The most useful lesson was separating data acquisition from the rest of the system. Even when a virtual machine cannot read a physical sensor, it is still possible to develop and test the messaging and cloud processing layers using simulated input.',
-        'I also learned why an IoT application needs to account for connection state and subscriptions rather than assume the network will always be available. Implementing the publish-subscribe flow and session callbacks gave me practical experience with the communication layer that a physical monitoring device could use later.',
+        'A reconnected client can still miss responses if it has lost its subscription. I used session callbacks to handle interruptions and resubscribe during recovery.',
       ],
     },
   ],

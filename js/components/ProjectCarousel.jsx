@@ -14,10 +14,14 @@ function ProjectFilters({ filter, setFilter }) {
   );
 }
 
+function SectionHeading({ children }) {
+  return <h2 className="section-heading text-4xl font-bold text-center"><span className="block">{children}</span></h2>;
+}
+
 const ProjectCarousel = React.memo(function ProjectCarousel({ open, archive, filter, setFilter, matches }) {
   return (
     <div className="w-full max-w-5xl mx-auto">
-      <h2 className="text-4xl font-bold text-center mb-5">Projects</h2>
+      <SectionHeading>Projects</SectionHeading>
       <ProjectFilters filter={filter} setFilter={setFilter} />
       <ProjectPages key={filter} open={open} matches={matches} />
       <p className="text-center mt-1" aria-live="polite">
@@ -37,9 +41,29 @@ function ProjectPages({ open, matches }) {
     wheel = useRef(0),
     dragFrame = useRef(null),
     dragOffset = useRef(0),
+    pending = useRef(0),
+    previousPage = useRef(0),
     n = Math.ceil(matches.length / 4);
-  useEffect(() => () => cancelAnimationFrame(dragFrame.current), []);
-  const go = (k) => setPg((k + n) % n);
+  useEffect(() => () => {
+    pending.current++;
+    cancelAnimationFrame(dragFrame.current);
+  }, []);
+  const go = async (k, focusCard = false) => {
+    const next = (k + n) % n;
+    const request = ++pending.current;
+    // A pagination jump can skip both prefetched neighbors.
+    if (Math.abs(next - pg) > 1 && Math.abs(next - pg) < n - 1) {
+      await Promise.allSettled(matches.slice(next * 4, next * 4 + 4).map(i => {
+        const image = new Image();
+        image.src = PROJECTS[i].thumbnail;
+        return image.decode();
+      }));
+    }
+    if (request !== pending.current) return;
+    previousPage.current = pg;
+    setPg(next);
+    if (focusCard) requestAnimationFrame(() => focusCard.querySelector('[aria-hidden="false"] .hud')?.focus({ preventScroll: true }));
+  };
   const down = (e) => {
     drag.current = { x: e.clientX, w: e.currentTarget.offsetWidth };
     moved.current = false;
@@ -110,11 +134,7 @@ function ProjectPages({ open, matches }) {
       onKeyDown={(e) => {
         if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
         e.preventDefault();
-        go(pg + (e.key === 'ArrowRight' ? 1 : -1));
-        if (e.target.closest('.hud')) {
-          const root = e.currentTarget;
-          requestAnimationFrame(() => root.querySelector('[aria-hidden="false"] .hud')?.focus({ preventScroll: true }));
-        }
+        go(pg + (e.key === 'ArrowRight' ? 1 : -1), e.target.closest('.hud') && e.currentTarget);
       }}
     >
       <div
@@ -175,12 +195,16 @@ function ProjectPages({ open, matches }) {
                       tabIndex={k === pg ? 0 : -1}
                       onClick={(event) => open(i, event.currentTarget)}
                       onMouseEnter={() => (sceneState.lock = f < 0 ? null : f)}
-                      onMouseLeave={() => (sceneState.lock = null)}
+                      onMouseLeave={event => {
+                        if (!event.currentTarget.closest('[inert]')) sceneState.lock = null;
+                      }}
                       className="hud group w-full text-left hover:-translate-y-1 hover:!border-sky-200 transition flex flex-col"
                     >
                       <div className="overflow-hidden">
                         <div className="transition-transform duration-500 group-hover:scale-105 [&>svg]:!rounded-none">
-                          <ProjectIllustration i={i} />
+                          {k === previousPage.current || Math.abs(k - pg) <= 1 || Math.abs(k - pg) === n - 1
+                            ? <ProjectIllustration i={i} priority={k === pg ? 'high' : 'low'} />
+                            : <div className="aspect-[2/1]" />}
                         </div>
                       </div>
                       <div className="px-3 sm:px-4 py-2">

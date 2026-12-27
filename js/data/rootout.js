@@ -2,7 +2,7 @@ const ROOTOUT_STUDY = {
   description: 'Investigating why Windows applications slow down.',
   context: 'Graduate engineering team project · University of Toronto',
   collaborator: 'Alex McRae',
-  intro: 'When an application slows down, Task Manager can show a busy CPU. Is the application waiting for CPU time, or does it have more work to do? Alex and I built RootOut to investigate that difference on Windows.',
+  intro: 'When a Windows application stalled, I often had to switch to Task Manager just as the symptom disappeared. Alex and I built RootOut so I could start an investigation from the system tray or press Ctrl+Alt+R while the affected application was still in front of me. I wanted to know whether it had more work to do or was waiting for CPU time.',
   fullWidthLead: true,
   technologies: ['Python', 'PowerShell', 'PySide6', 'OpenAI API', 'Ollama', 'ETW', 'PresentMon', 'psutil'],
   skills: ['Windows systems programming', 'Performance profiling', 'System telemetry', 'Experimental design', 'LLM integration', 'Model evaluation', 'Desktop application development'],
@@ -32,12 +32,12 @@ const ROOTOUT_STUDY = {
     {
       heading: 'My contributions',
       paragraphs: [
-        'I built the PySide6 desktop application, the background CPU monitor and parts of the diagnostic pipeline. I made Ctrl+Alt+R capture the foreground application along with up to two minutes of recent CPU activity. That preserved short bursts of activity that might end before someone opened a monitor.',
+        'I built the PySide6 desktop application, the background CPU monitor and parts of the diagnostic pipeline. I connected the global shortcut to the foreground application and kept up to two minutes of recent CPU activity so the report could include events leading up to the slowdown.',
         'I connected the optional AI investigator to a limited set of read-only checks. Once enabled for a session, it can request measurements and propose explanations through OpenAI or Ollama. It cannot pause applications.',
       ],
     },
     {
-      heading: 'Measuring the slowdown',
+      heading: 'How we measured a slowdown',
       image: 1, fullWidth: true,
       paragraphs: [
         'A window can still answer messages while a compile takes twice as long. We chose the measurement to match the symptom. We timed window replies, used PresentMon for frame intervals and instrumented individual tasks to measure completion time.',
@@ -45,6 +45,13 @@ const ROOTOUT_STUDY = {
       ],
       steps: ['Capture app', 'Measure a task', 'Collect telemetry', 'Compare evidence', 'Optional AI review', 'Report findings'],
       followingImage: 2,
+    },
+    {
+      heading: 'Validating the Windows application',
+      paragraphs: [
+        'Our automated suite passed 295 tests and skipped two opt-in provider tests. The Windows desktop suite passed all 15 tests. In a native tray test, we verified that the app could start an investigation, save evidence, cancel a capture and release the shortcut on exit.',
+        'Since the monitor runs while I work, I wanted to know how much CPU time it took for itself. During a 125-second idle monitoring experiment, RootOut averaged about 0.0948% of total CPU capacity on a machine with 12 logical processors.',
+      ],
     },
     {
       heading: 'Two slowdowns, two different causes',
@@ -81,8 +88,8 @@ const ROOTOUT_STUDY = {
     {
       heading: 'What the investigator could establish',
       paragraphs: [
-        'On November 19 the investigator completed all 12 runs and detected all six induced slowdowns. It could not establish the cause of any of the six. It saw CPU activity for a whole capture window, while our diagnosis relied on CPU time and input size per compile and the separate pause and resume test.',
-        'On November 20 we supplied task measurements in all ten follow-up investigations. Five reports passed validation. The local model still established no cause in the four cases with a known slowdown.',
+        'The investigator detected all six induced slowdowns across 12 runs on November 19. It saw CPU activity over a whole capture window. We needed the compiler’s CPU time per task, input size and the separate pause and resume test to distinguish the causes. The investigator alone established none of the six.',
+        'We added task measurements to ten follow-up investigations on November 20. Five reports passed validation, but the local model still couldn’t establish the cause in any of the four known slowdowns.',
       ],
       supplement: { label: 'Earlier development benchmark · November 17', image: 3,
         text: 'On 12 frozen development cases, the CPU-only heuristic identified five causes correctly. Deterministic rules identified all 12. Those cases helped us develop the approach before we tested it on real compilation work.' },

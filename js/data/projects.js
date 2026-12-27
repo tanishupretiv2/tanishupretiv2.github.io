@@ -15,7 +15,7 @@ const PROJECTS = [
     slug: 'inference-autoscaling',
     name: 'Reinforcement Learning for Inference Autoscaling',
     caseStudy: AUTOSCALING_STUDY,
-    thumbnail: 'assets/projects/rl-autoscaling/thumbnail.png',
+    thumbnail: 'assets/projects/rl-autoscaling/thumbnail.webp',
     date: 'Nov–Dec 2026',
     categories: ['AI & ML', 'Cloud & Systems'],
     tools: 'PyTorch,DQN,Dueling DQN,Ray Serve',
@@ -165,7 +165,7 @@ const PROJECTS = [
     name: 'Adaptive Document Retrieval (RAG)',
     category: 'Machine Learning',
     caseStudy: SEMANTIC_DOCUMENT_RETRIEVAL_STUDY,
-    thumbnail: 'assets/projects/semantic-document-retrieval/thumbnail.png',
+    thumbnail: 'assets/projects/semantic-document-retrieval/thumbnail.webp',
     thumbnailFocus: 'center',
     date: 'Nov–Dec 2025',
     categories: ['AI & ML', 'Software Engineering'],
@@ -179,7 +179,7 @@ const PROJECTS = [
     thumbnail: 'assets/projects/iot-temperature-monitoring/thumbnail.png',
     thumbnailFocus: 'center',
     date: 'Mar 2025',
-    categories: ['Cloud & Systems', 'Embedded & Robotics', 'Electrical & Hardware'],
+    categories: ['Software Engineering', 'Cloud & Systems'],
     tools: IOT_TEMPERATURE_MONITORING_STUDY.technologies.join(','),
     metrics: [],
   },
@@ -233,7 +233,7 @@ const PROJECTS = [
     slug: 'lego-classification',
     name: 'LEGO Piece Classification',
     caseStudy: LEGO_PIECE_CLASSIFICATION_STUDY,
-    thumbnail: 'assets/projects/lego-piece-classification/thumbnail.png',
+    thumbnail: 'assets/projects/lego-piece-classification/thumbnail.webp',
     thumbnailFocus: 'center',
     date: '2024',
     categories: ['AI & ML'],
@@ -268,7 +268,7 @@ const PROJECTS = [
     name: 'Autonomous PiCar',
     category: 'Robotics / Machine Learning',
     caseStudy: AUTONOMOUS_PICAR_STUDY,
-    thumbnail: 'assets/projects/autonomous-picar/thumbnail.png',
+    thumbnail: 'assets/projects/autonomous-picar/thumbnail.webp',
     thumbnailFocus: 'center',
     date: 'Jan–Apr 2023',
     categories: ['AI & ML', 'Embedded & Robotics'],
@@ -277,42 +277,23 @@ const PROJECTS = [
   },
 ];
 
-const FEATURED_PROJECTS = [
-  {
-    p: PROJECTS[0],
-    title: 'RootOut',
-    line: ROOTOUT_STUDY.description,
-  },
-  {
-    p: PROJECTS[1],
-    title: 'RL Inference Autoscaling',
-    line: AUTOSCALING_STUDY.description,
-  },
-  {
-    p: PROJECTS[3],
-    title: 'GameGuideLM',
-    line: GAMEGUIDELM_STUDY.description,
-  },
-  {
-    p: PROJECTS[10],
-    title: 'FPGA Design & Architecture Labs',
-    line: FPGA_LABS_STUDY.description,
-  },
-];
-
-const FEATURED_PROJECT_INDICES = FEATURED_PROJECTS.map(({ p }) => PROJECTS.indexOf(p));
-
 // Shared by the carousel and archive. Each row is one carousel page.
 const PROJECT_FILTERS = ['All Projects', 'AI & ML', 'Software Engineering', 'Cloud & Systems', 'Embedded & Robotics', 'Electrical & Hardware'];
 
 const PROJECT_DISPLAY_ORDER = [
-  0, 18, 11, 19,
-  1, 2, 10, 6,
+  0, 18, 11, 10,
+  1, 2, 19, 6,
   3, 4, 16, 23,
   21, 14, 12, 15,
   7, 22, 17, 13,
   8, 9, 20, 5,
 ];
+
+const FEATURED_PROJECT_INDICES = PROJECT_DISPLAY_ORDER.slice(0, 4);
+const FEATURED_PROJECTS = FEATURED_PROJECT_INDICES.map(i => {
+  const p = PROJECTS[i];
+  return { p, title: p.name, line: p.caseStudy.description };
+});
 
 const PROJECT_DESCRIPTIONS = [
   ROOTOUT_STUDY.description,

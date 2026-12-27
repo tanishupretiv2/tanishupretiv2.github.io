@@ -2,7 +2,7 @@ const INTERPRETABLE_MEDICAL_IMAGE_CLASSIFICATION_STUDY = {
   description: 'Classifying colorectal histology into nine tissue types and visualizing the image regions that influence predictions.',
   context: 'Machine Learning · University of Toronto',
   collaborator: 'Haochang Yang and Cunming Liu',
-  intro: 'The hard part of medical image classification is not just getting the label right. I also wanted to see what the network was using to make that decision. In this project, we compared three neural network architectures on small colorectal tissue images and used gradient-based explanations to look inside the convolutional models.',
+  intro: 'Our pretrained ResNet-18 classified colorectal tissue patches with 89.89% accuracy on the held-out test set. I wanted to see which parts of each patch influenced the prediction, so I used Grad-CAM and Grad-CAM++ to inspect the convolutional models in our three-way comparison.',
   technologies: ['Python', 'PyTorch', 'MedMNIST', 'CNNs', 'ResNet-18', 'Grad-CAM', 'Grad-CAM++'],
   skills: ['Medical image classification', 'Transfer learning', 'Model training and evaluation', 'Hyperparameter tuning', 'Explainable AI', 'Computer vision'],
   hideLeadImage: true,
@@ -72,7 +72,7 @@ const INTERPRETABLE_MEDICAL_IMAGE_CLASSIFICATION_STUDY = {
     {
       heading: 'Results',
       paragraphs: [
-        'The fully connected network achieved 57.45% test accuracy. Our custom CNN increased that to 85.78%, while pretrained ResNet-18 reached 89.89% in the original comparison. That is a 32.44 percentage-point improvement over the fully connected baseline.',
+        'The fully connected network achieved 57.45% test accuracy and our custom CNN reached 85.78%. Pretrained ResNet-18 improved on the fully connected baseline by 32.44 percentage points.',
         'The largest improvement came from retaining spatial structure with convolution. Transfer learning provided an additional 4.11 percentage points over our custom CNN. These are held-out PathMNIST benchmark results, not clinical validation.',
       ],
       image: 4,

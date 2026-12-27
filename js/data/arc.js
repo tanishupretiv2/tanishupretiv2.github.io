@@ -1,7 +1,7 @@
 const ARC_STUDY = {
   description: 'Turn an Android phone into a motion-controlled gamepad for Windows.',
   context: 'Personal Software Engineering Project · Android and Windows',
-  intro: 'I built Arc to drive Windows games with the motion sensors and touchscreen already in my phone. My Android app sends steering and pedal inputs to a Windows receiver that presents them as a virtual Xbox controller.',
+  intro: 'I built a Kotlin controller for Android and a Python receiver that turns phone motion and touch into virtual Xbox inputs on Windows. I added a timeout to release stale controls after a disconnect. After I changed how the receiver scheduled updates, median latency from local socket send to observed XInput state fell to 1.339 ms. That measurement excludes the phone, Wi-Fi and game rendering.',
   fullWidthLead: true,
   technologies: ['Kotlin', 'Android SDK', 'Python', 'WebSockets', 'UDP discovery', 'ViGEmBus', 'XInput', 'PyInstaller'],
   skills: ['Android development', 'Sensor input processing', 'Real-time networking', 'Windows systems integration', 'Concurrency', 'Input safety', 'Performance profiling', 'Interaction design'],
@@ -12,14 +12,14 @@ const ARC_STUDY = {
       caption: 'Drive mode keeps the steering indicator between two independent pedal controls.',
     },
     {
-      src: 'assets/projects/arc/pad.webp', width: 1600, height: 738,
-      alt: 'Arc Pad interface with dual analog sticks, direction pad, triggers and Xbox buttons',
-      caption: 'Pad mode provides conventional gamepad inputs for navigation and game actions.',
+      src: 'assets/projects/arc/settings.webp', width: 1600, height: 738,
+      alt: 'Arc Pad screen with two analog sticks, a directional pad, triggers and Xbox face buttons',
+      caption: 'I use Pad mode for menus and game actions that need two sticks and a full set of buttons.',
     },
     {
-      src: 'assets/projects/arc/settings.webp', width: 1600, height: 738,
-      alt: 'Arc steering configuration screen with driving presets and adjustable full-lock steering angle',
-      caption: 'Steering configuration with selectable response presets and adjustable full-lock angle.',
+      src: 'assets/projects/arc/pad.webp', width: 1600, height: 738,
+      alt: 'Arc Settings screen with Balanced, Precision and Responsive presets and a 45-degree full-lock angle',
+      caption: 'The steering settings let me choose a response profile and adjust the tilt needed for full lock.',
     },
   ],
   videos: [

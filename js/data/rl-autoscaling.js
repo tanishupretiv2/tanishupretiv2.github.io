@@ -3,7 +3,7 @@ const AUTOSCALING_STUDY = {
   context: 'Graduate team research project · University of Toronto',
   collaborator: 'Alex Lehner and Jasmun Banwait',
   intro: 'Each video frame had a one-second deadline. On my AMD Ryzen 9 8940HX, a new inference worker took 15.17 seconds on average to start. We wanted to know when it was worth keeping extra workers ready.',
-  overview: 'We trained nine reinforcement learning policies in a simulator calibrated with CPU measurements and compared them with conventional autoscalers on Ray Serve. The traffic scene on the project card illustrates the workload.',
+  overview: 'We trained nine policies in a simulator calibrated with CPU measurements. Across ten held-out workloads on the M1 Pro, our Dueling 3-step DQN completed 97.54% of frames on time versus 92.82% for Ray Serve’s autoscaler, using 9.04% fewer worker-seconds. The card illustrates the workload.',
   technologies: ['Python', 'PyTorch', 'Ray Serve', 'YOLO', 'Deep Q-Networks', 'PPO', 'DDPG'],
   skills: ['Reinforcement learning', 'Distributed inference', 'Autoscaling', 'Performance profiling', 'Simulation', 'Experimental evaluation'],
   images: [
@@ -57,7 +57,7 @@ const AUTOSCALING_STUDY = {
     {
       heading: 'Performance versus compute cost', kicker: 'Live Ray Serve evaluation · 10 held-out workloads',
       paragraphs: [
-        'On the M1 Pro, Dueling 3-step DQN completed 97.54% of frames on time versus 92.82% for Ray Serve’s autoscaler. It gained 4.72 percentage points while using 9.04% fewer worker-seconds per workload, down from 1,648.4 to 1,499.4.',
+        'Dueling 3-step DQN gained 4.72 percentage points over Ray Serve on the M1 Pro while reducing average worker-seconds per workload from 1,648.4 to 1,499.4.',
         'Our highest completion rate came from 3-step DQN and Two-DQN. Both reached 99.12% and used nearly all 1,800 worker-seconds available in a five-minute run.',
       ],
       experiment: { kind: 'policies', file: 'assets/projects/rl-autoscaling/live-results.json' },

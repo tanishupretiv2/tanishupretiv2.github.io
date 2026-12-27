@@ -1,5 +1,5 @@
 const SEMANTIC_DOCUMENT_RETRIEVAL_STUDY = {
-  description: 'Improving factual question answering with document retrieval and exploring when a model needs to search again.',
+  description: 'Testing single-step document retrieval for question answering and exploring when to search again.',
   context: 'ECE 1508 · Deep Learning · University of Toronto',
   collaborator: 'Axel Tang, Wenlong Zheng and Zihan Gong',
   intro: 'Some questions can be answered without a search. Others require facts that a language model may not know, or evidence scattered across several documents. We looked at how to retrieve that evidence without making every question go through the same expensive process.',
@@ -23,7 +23,7 @@ const SEMANTIC_DOCUMENT_RETRIEVAL_STUDY = {
     {
       heading: 'My contributions',
       paragraphs: [
-        'I worked on connecting the retrieval and generation modules and running experiments. My part of the integration involved making the retrieved context available to the language model and helping compare answers produced with and without that context.',
+        'I connected retrieval to generation by passing the retrieved passages to the language model as context. I helped run the comparison with and without single-step DPR retrieval.',
         'I wanted to understand whether better retrieval actually translated into better answers, rather than assuming that more context always helped.',
       ],
     },
@@ -31,7 +31,7 @@ const SEMANTIC_DOCUMENT_RETRIEVAL_STUDY = {
       heading: 'Finding the missing evidence',
       paragraphs: [
         'Our pipeline represented Wikipedia passages as dense vectors and used a FAISS index to find relevant text for a question. The answer model received both the original question and the retrieved passages.',
-        'For a harder question, one search might not provide enough information. Our adaptive design used a small Qwen2.5-0.5B router to decide whether to request more context or stop. The methodology combined BGE-M3 retrieval with a Qwen2.5-7B answer model and explored GRPO for training the router.',
+        'For questions that need more evidence, we explored an adaptive design with a Qwen2.5-0.5B router that could request another search or stop. This experimental methodology paired BGE-M3 retrieval with a Qwen2.5-7B answer model and explored GRPO for training the router.',
         'The example below uses our own benchmark table to illustrate why a question can require more than one piece of evidence.',
       ],
       retrievalWalkthrough: true,

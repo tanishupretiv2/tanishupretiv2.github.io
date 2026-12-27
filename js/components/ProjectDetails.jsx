@@ -111,6 +111,7 @@ function CaseStudy({ project, data }) {
           <summary>More engineering skills</summary>
           <p>{data.skills.slice(4).join(' · ')}</p>
         </details>}
+        {data.primaryLink && <SourceLink link={data.primaryLink} />}
       </header>
       {data.sections.map((block) => (
         <section className="study-section" key={block.heading}>
@@ -149,8 +150,8 @@ function CaseStudy({ project, data }) {
   );
 }
 
-function ProjectDetails({ i, onClose, navigate }) {
-  const project = PROJECTS[i], order = PROJECT_DISPLAY_ORDER;
+function ProjectDetails({ i, onClose, navigate, order }) {
+  const project = PROJECTS[i];
   const current = order.indexOf(i);
   useEffect(() => {
     const f = FEATURED_PROJECT_INDICES.indexOf(i);

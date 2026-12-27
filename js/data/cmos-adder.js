@@ -23,7 +23,7 @@ const CMOS_ADDER_STUDY = {
       caption: 'Transistor-level implementation of the XOR gate used in the sum path.',
     },
     {
-      src: 'assets/projects/cmos-adder/single-bit-schematic.png', width: 985, height: 1034, maxWidth: 800,
+      src: 'assets/projects/cmos-adder/single-bit-schematic.png', width: 985, height: 1034,
       alt: 'Cadence schematic of the single-bit full-adder block',
       caption: 'The single-bit full-adder schematic developed before assembling the three-stage circuit.',
     },
@@ -32,7 +32,7 @@ const CMOS_ADDER_STUDY = {
     {
       heading: 'My contributions',
       paragraphs: [
-        'I designed and sized transistor-level gates, built the single-bit full adder and connected three stages in a ripple-carry configuration. I estimated power and propagation delay, set up simulations and debugged connections. I also worked on the physical layout, attempted layout-versus-schematic (LVS) checks and documented the design.',
+        'I designed and sized the transistor-level gates and used them to build a single-bit full adder. In Cadence Virtuoso, I connected three instances of that cell to form the ripple-carry path. I worked on the physical layout, attempted layout-versus-schematic (LVS) checks and debugged connections. I also estimated power and propagation delay, set up simulations and documented the design.',
       ],
     },
     {

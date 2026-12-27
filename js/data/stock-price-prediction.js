@@ -64,16 +64,16 @@ const STOCK_PRICE_PREDICTION_STUDY = {
         ],
       },
       paragraphs: [
-        'The saved META experiment used historical data requested from January 2021 to January 2025. Its output includes 30 projected closing prices, along with the first seven predictions as a shorter forecast. The model reported a training MAE of 1.04 and RMSE of 1.30 in the saved run.',
-        'Those errors were computed on the fitting data itself; they do not measure performance on unseen future prices. A chronological holdout and comparison with a simple last-close baseline would be needed to evaluate forecast quality properly.',
+        'The saved META run requested historical data from January 2021 to January 2025. It produced 30 projected closing prices and used the first seven as a shorter forecast. On the training data, MAE was 1.04 and RMSE was 1.30.',
+        'To measure accuracy on unseen prices, I would need to hold out a later time period and compare the forecasts with a simple last-close baseline.',
       ],
       image: 3,
     },
     {
       heading: 'What I learned',
       paragraphs: [
-        'The most important difference between building a forecast and evaluating one is the time axis. Predicting the next observation from known history is different from projecting several steps forward, when earlier predictions become inputs and their errors can accumulate.',
-        'This project gave me practical experience with gradient-boosted regression, time-dependent feature engineering and the mechanics of recursive forecasting. It also made clear why price models should be evaluated against unseen periods rather than their ability to fit historical data.',
+        'Each predicted close becomes part of the history used for later predictions. An error on the first day can carry through the rest of the forecast.',
+        'I would evaluate the seven-day and 30-day projections separately. A good fit to the historical series tells me little about how errors accumulate over either horizon.',
       ],
     },
   ],

@@ -273,12 +273,12 @@ const projectArtwork = (() => {
   ];
 })();
 
-const ProjectIllustration = React.memo(function ProjectIllustration({ i }) {
+const ProjectIllustration = React.memo(function ProjectIllustration({ i, priority }) {
   const project = PROJECTS[i];
   if (project.thumbnailZoom) {
     return (
       <div className="aspect-[2/1] overflow-hidden rounded-lg">
-        <img src={project.thumbnail} alt={project.name} draggable={false} decoding="async"
+        <img src={project.thumbnail} alt={project.name} draggable={false} decoding="async" fetchpriority={priority} loading={priority ? 'eager' : 'lazy'}
           className="w-full h-full object-cover" style={{ transform: 'scale(' + project.thumbnailZoom + ')' }} />
       </div>
     );
@@ -287,6 +287,8 @@ const ProjectIllustration = React.memo(function ProjectIllustration({ i }) {
     const thumbnail = (
       <img
         src={project.thumbnail}
+        fetchpriority={priority}
+        loading={priority ? 'eager' : 'lazy'}
         style={project.containThumbnail || project.thumbnailFocus ? {
           aspectRatio: '2 / 1',
           objectFit: project.containThumbnail ? 'contain' : 'cover',

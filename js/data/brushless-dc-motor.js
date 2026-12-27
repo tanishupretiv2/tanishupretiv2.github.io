@@ -80,7 +80,7 @@ const BRUSHLESS_MOTOR_STUDY = {
       heading: 'Testing and iterating',
       paragraphs: [
         'The team completed the physical prototype and used successive builds to address winding deformation and shaft alignment. During electrical testing, we compared the operation of our controller with another group’s controller to isolate a suspected fault in one phase. We also investigated magnet pole arrangement and the available winding space as factors affecting motor performance.',
-        'The final assembly brought the motor, mechanical supports and electronic drive together. The next step would be to characterize speed, torque and bidirectional operation under repeatable test conditions.',
+        'We built the motor for rotation in either direction. Our tests focused on assembly and troubleshooting. We did not verify bidirectional operation or establish speed and torque ratings.',
       ],
       image: 4,
       fullWidth: true,
@@ -88,7 +88,7 @@ const BRUSHLESS_MOTOR_STUDY = {
     {
       heading: 'What I learned',
       paragraphs: [
-        'This project gave me a much more practical understanding of how electromagnetic design, mechanical tolerances and power electronics interact. A motor can have a sensible CAD assembly and still behave differently once the coils are wound, the bearings are constrained and the driver is connected.',
+        'The space I allowed for windings in CAD mattered once we wound the coils by hand. Coil deformation and shaft alignment both affected how the printed parts fit together.',
         'I also learned the importance of testing subsystems separately. Comparing the controller against another unit was more informative than assuming every issue came from the motor geometry itself. Given another iteration, I would characterize the phase windings, check rotor clearance and validate direction, speed and torque independently.',
       ],
     },

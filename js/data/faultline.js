@@ -1,7 +1,7 @@
 const FAULTLINE_STUDY = {
   description: 'A lightweight monitor that spots unusual changes in system activity.',
   context: 'Independent project · Windows performance monitoring',
-  intro: 'Task Manager is useful when a computer is slowing down, but what if the spike is already over by the time you open it? I wanted something that would keep a recent history of system activity and tell me when a reading looked unusual. That was the idea behind Faultline.',
+  intro: 'By the time I opened Task Manager, a short CPU spike could already be over. I built Faultline as an independent monitoring prototype to keep recent readings and flag unusual changes. That work later shaped how I approached application slowdowns in RootOut.',
   technologies: ['Python', 'psutil', 'Windows'],
   skills: ['System monitoring', 'Process telemetry', 'Statistical anomaly detection', 'Time-series analysis', 'CPU utilization'],
   fullWidthLead: true,
@@ -65,7 +65,7 @@ const FAULTLINE_STUDY = {
     {
       heading: 'What I learned',
       paragraphs: [
-        'A sudden spike is relatively easy to catch, but if high utilization continues, it gradually becomes part of the rolling baseline. I also found that knowing which processes are busy does not necessarily tell you why a particular application has slowed down. Those were useful problems to think about when I later worked on RootOut.',
+        'I saw the baseline adapt as the load continued. A spike was easy to flag at first, but sustained activity became part of the new normal. Ranking busy processes gave me candidates to investigate. It couldn’t tell me which one delayed a particular application.',
       ],
     },
   ],

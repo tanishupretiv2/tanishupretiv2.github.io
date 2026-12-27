@@ -83,7 +83,7 @@ const CNN_TEXT_CLASSIFICATION_STUDY = {
     {
       heading: 'What I learned',
       paragraphs: [
-        'This project helped me understand the difference between using pretrained embeddings as fixed features and adapting them to a particular task. It also made the value of local word order more tangible than an average representation alone.',
+        'Fine-tuning let the embeddings adapt to the classification task. Inspecting the convolutional filters also showed me how local word order can carry information that disappears when I average the embeddings.',
         'I learned to look at the validation behavior while choosing a configuration and reserve held-out test performance for the final comparison. The word-level filter inspection and example predictions gave me a way to examine the models beyond a single accuracy value.',
       ],
     },

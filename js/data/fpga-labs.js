@@ -1,7 +1,7 @@
 const FPGA_LABS_STUDY = {
   description: 'Building arithmetic accelerators, streaming image filters and an FPGA memory mapper.',
   context: 'ECE1756 · Reconfigurable Computing and FPGA Architecture · University of Toronto',
-  intro: 'How much hardware does it take to perform a calculation every clock cycle? I explored that question across three FPGA labs: first by accelerating a mathematical function, then by processing images as a stream, and finally by deciding where thousands of logical memories should live on a chip.',
+  intro: 'How much hardware does it take to finish a calculation every clock cycle? My pipelined FPGA design ran at a reported 188.71 MHz in Quartus post-fit timing analysis. In a separate design, I shared operators to cut DSP usage by 78%, at the cost of more cycles between inputs. I also worked on streaming image processing and mapping logical memories to a chip.',
   technologies: ['SystemVerilog', 'Intel Quartus Prime', 'ModelSim', 'Python'],
   skills: ['RTL design', 'Pipelining', 'Fixed-point arithmetic', 'Timing analysis', 'Streaming datapaths', 'Hardware verification', 'FPGA resource allocation', 'Memory architecture'],
   hideLeadImage: true,
@@ -74,7 +74,7 @@ const FPGA_LABS_STUDY = {
     {
       heading: 'The timing and resource trade-off',
       paragraphs: [
-        'Quartus post-fit timing analysis reported 188.71 MHz for my pipelined design, about 4.2 times the 44.8 MHz baseline in the lab. The shared-operator design reached 224.77 MHz and used two DSP blocks rather than nine, a 78% reduction in DSP usage.',
+        'The pipeline’s post-fit clock frequency was about 4.2 times the 44.8 MHz lab baseline. The shared-operator design reached 224.77 MHz using two DSP blocks instead of nine.',
         'A higher clock frequency did not automatically mean more results per second. The pipeline can accept an input every cycle, whereas the shared state machine needs 11 cycles between consecutive inputs without stalls. At the reported clock frequencies, this corresponds to theoretical single-instance rates of 188.71 and 20.43 million results per second, respectively. I also compared the hardware approximation against the exact exponential to explore numerical error.',
       ],
       sequence: { label: 'Estimated single-instance throughput (without stalls)', unit: 'M results/s', max: 200, values: [['Baseline', 44.8], ['Pipelined', 188.71], ['Shared operators', 20.43]] },
@@ -100,7 +100,7 @@ const FPGA_LABS_STUDY = {
     {
       heading: 'What I learned',
       paragraphs: [
-        'The biggest lesson was that improving one hardware metric can make another worse. A design with fewer DSPs and a faster clock can still have lower throughput if it needs more cycles for each calculation. Evaluating both designs gave me a better understanding of when to pipeline and when to reuse hardware.',
+        'I now check how often a design can accept an input before comparing clock frequencies. The shared operators saved seven DSP blocks, but the wait between inputs made the faster clock less useful for a continuous stream.',
         'The convolution and RAM mapping labs made the cost of moving and storing data just as tangible as the cost of arithmetic. I learned to consider buffering, memory layout, address decoding and control logic alongside the computation itself, especially when designing accelerators.',
       ],
     },

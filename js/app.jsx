@@ -8,12 +8,21 @@ function App() {
   const [nav, setNav] = useState('home'),
     [lab, setLab] = useState(projectFromUrl),
     [arch, setArch] = useState(false),
-    [filter, setFilter] = useState(PROJECT_FILTERS[0]),
+    [filter, setFilter] = useState(() => history.state?.projectFilter || PROJECT_FILTERS[0]),
     [cv, setCv] = useState(false);
   const matches = React.useMemo(() => filter === PROJECT_FILTERS[0]
     ? PROJECT_DISPLAY_ORDER
     : PROJECT_DISPLAY_ORDER.filter(i => PROJECTS[i].categories.includes(filter)), [filter]);
   const opener = useRef(null);
+  const archiveReturn = useRef(history.state?.archiveReturn);
+  const archiveGrid = useRef(null);
+  React.useLayoutEffect(() => {
+    if (!arch || !archiveReturn.current) return;
+    const { id, top } = archiveReturn.current;
+    archiveGrid.current.closest('[role="dialog"]').scrollTop = top;
+    archiveGrid.current.querySelector('[data-project="' + id + '"]')?.focus({ preventScroll: true });
+    archiveReturn.current = null;
+  }, [arch]);
   const openArchive = React.useCallback((event) => {
     opener.current = event.currentTarget;
     setArch(true);
@@ -27,11 +36,13 @@ function App() {
     url.hash = '';
     history.pushState({
       projectDepth: depth == null ? null : depth + 1,
+      projectFilter: filter,
+      archiveReturn: archiveReturn.current,
       pageY: current === null ? scrollY : history.state?.pageY ?? scrollY,
     }, '', url);
     setArch(false);
     setLab(id);
-  }, []);
+  }, [filter]);
   useEffect(() => {
     if (lab !== null || arch || !opener.current) return;
     // History traversal can reset focus after the dialog has unmounted.
@@ -52,9 +63,14 @@ function App() {
   }
   useEffect(() => {
     function restore(event) {
-      setArch(false);
+      const id = projectFromUrl();
+      if (id !== null) {
+        archiveReturn.current = event.state?.archiveReturn;
+        setFilter(event.state?.projectFilter || PROJECT_FILTERS[0]);
+      }
+      setArch(id === null && !!archiveReturn.current);
       setCv(false);
-      setLab(projectFromUrl());
+      setLab(id);
       if (event.state?.pageY != null) {
         window.scrollTo({ top: event.state.pageY, behavior: 'instant' });
       }
@@ -100,10 +116,22 @@ function App() {
     }
 
     const observer = new IntersectionObserver(
-      ([entry]) => projects.classList.toggle('seen', entry.isIntersecting),
+      entries => entries.forEach(entry => entry.target.classList.toggle('seen', entry.isIntersecting)),
       { threshold: 0.2 },
     );
     observer.observe(projects);
+    document.querySelectorAll('#experience .section-heading, #experience .work-tools, #about .section-heading')
+      .forEach(heading => observer.observe(heading));
+    let revealObserver;
+    if (!CSS.supports('animation-timeline: view()') || !CSS.supports('animation-range: cover 0% cover 100%')) {
+      revealObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          entry.target.classList.toggle('reveal-pending', !entry.isIntersecting);
+        }
+      });
+      document.querySelectorAll('#experience [data-reveal], #about [data-reveal]')
+        .forEach(node => revealObserver.observe(node));
+    }
     addEventListener('scroll', scheduleUpdate, { passive: true });
     addEventListener('resize', scheduleUpdate);
     update();
@@ -114,6 +142,7 @@ function App() {
       removeEventListener('resize', scheduleUpdate);
       if (frame !== null) cancelAnimationFrame(frame);
       observer.disconnect();
+      revealObserver?.disconnect();
     };
   }, []);
   const stop = 'relative min-h-screen flex items-center justify-center px-4 sm:px-10 py-16';
@@ -181,18 +210,19 @@ function App() {
           <About cv={() => setCv(true)} />
         </section>
       </main>
-      {lab !== null && <ProjectDetails i={lab} navigate={openProject} onClose={closeProject} />}
+      {lab !== null && <ProjectDetails i={lab} order={matches} navigate={openProject} onClose={closeProject} />}
       {arch && (
         <Modal label="Archive" onClose={() => setArch(false)}>
           <h2 className="text-3xl font-bold mb-3" aria-live="polite">Archive ({matches.length})</h2>
           <ProjectFilters filter={filter} setFilter={setFilter} />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div ref={archiveGrid} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {matches.map((i) => (
-              <a key={i} className="hud p-4 hover:!border-sky-200"
+              <a key={i} data-project={i} className="hud p-4 hover:!border-sky-200"
                 href={'?project=' + PROJECTS[i].slug}
                 onClick={(event) => {
                   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                   event.preventDefault();
+                  archiveReturn.current = { id: i, top: event.currentTarget.closest('[role="dialog"]').scrollTop };
                   openProject(i);
                 }}>
                 <ProjectIllustration i={i} />
@@ -209,39 +239,15 @@ function App() {
       )}
       {cv && (
         <Modal label="Resume" onClose={() => setCv(false)}>
-          <div className="hud max-w-2xl mx-auto p-6">
-            <h2 className="text-3xl font-bold">Tanish Upreti</h2>
-            <p className="m">
-              Toronto, ON · {EMAIL}
-              <br />
-              github.com/tanishupretiv2 · linkedin.com/in/tanishupreti
-            </p>
-            <h3 className="mt-5 font-bold text-sky-200">Education</h3>
-            {EDUCATION.map((x) => (
-              <p key={x}>{x}</p>
-            ))}
-            <h3 className="mt-5 font-bold text-sky-200">Experience</h3>
-            {[...WORK_EXPERIENCE].reverse().map((j) => (
-              <div key={j.when} className="mb-3">
-                <p className="font-bold">
-                  BC Hydro, {j.team} ({j.when})
-                </p>
-                <p>{j.role}</p>
-                {j.did.slice(1).map(([h, x]) => (
-                  <p key={h}>{x}</p>
-                ))}
-              </div>
-            ))}
-            <h3 className="mt-5 font-bold text-sky-200">Projects</h3>
-            {FEATURED_PROJECTS.map((s) => (
-              <p key={s.title}>
-                {s.title} ({s.p.date}): {s.line}
-              </p>
-            ))}
-            <h3 className="mt-5 font-bold text-sky-200">Leadership and certificates</h3>
-            {LEADERSHIP_AND_CERTIFICATIONS.map((x) => (
-              <p key={x}>{x}</p>
-            ))}
+          <div className="resume-viewer">
+            <div className="resume-controls">
+              <h2>Tanish Upreti</h2>
+              <a href={RESUME_PDF} download>Download PDF</a>
+              <a href={RESUME_PDF} target="_blank" rel="noopener noreferrer">Open PDF ↗</a>
+            </div>
+            <object data={RESUME_PDF} type="application/pdf" aria-label="Tanish Upreti resume">
+              <a href={RESUME_PDF}>View the resume PDF directly</a>
+            </object>
           </div>
         </Modal>
       )}

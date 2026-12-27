@@ -79,7 +79,7 @@ const MICROWAVE_TRANSMISSION_LINE_STUDY = {
       },
       paragraphs: [
         'The final microstrip simulation showed 19.60 dB of forward gain at 2.3 GHz and 17.06 dB at 2.7 GHz. At those same frequencies, both input and output reflection coefficients were below −13 dB. The plots made it possible to evaluate the amplifier as a function of frequency rather than optimizing only at a single point.',
-        'The fabricated board also gave us the opportunity to compare physical measurements against the modeled behavior. In the simulation itself, the gain at 2.7 GHz was lower than at 2.3 GHz, demonstrating why impedance matching and gain need to be considered together across the operating band.',
+        'In AWR, the simulated gain at 2.7 GHz was lower than at 2.3 GHz. That variation led me to look at impedance matching and gain together across the band. The gain figures here come from simulation.',
       ],
       image: 4,
       fullWidth: true,
@@ -88,7 +88,7 @@ const MICROWAVE_TRANSMISSION_LINE_STUDY = {
     {
       heading: 'What I learned',
       paragraphs: [
-        'The biggest lesson was that physical layout is not simply the next step after schematic design. In a microwave circuit, line width, electrical length, substrate properties and discontinuities all affect the result. The process of translating a simulated network into manufacturable geometry made the connection between electromagnetic behavior and circuit design much more concrete.',
+        'When I translated the network into PCB geometry, each choice of trace width, length and bend affected the circuit I was modeling. I had to account for the substrate and discontinuities as I worked through the layout.',
         'It also reinforced the importance of distinguishing what a simulation predicts from what a fabricated circuit actually achieves. A promising response in AWR is a starting point for hardware validation, not a substitute for it.',
       ],
     },
