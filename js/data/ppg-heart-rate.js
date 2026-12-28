@@ -18,11 +18,11 @@ const PPG_STUDY = {
   ],
   "images": [
     {
-      "src": "assets/projects/ppg-heart-rate/optical-sensor.jpg",
-      "width": 1536,
-      "height": 2048,
-      "alt": "Infrared emitter and photodiode, spaced approximately 4.8 mm apart.",
-      "caption": "Infrared emitter and photodiode, spaced approximately 4.8 mm apart."
+      "src": "assets/projects/ppg-heart-rate/led-pulse-circuit.png",
+      "width": 1079,
+      "height": 606,
+      "alt": "Working breadboard implementation of the pulse generator and LED driver.",
+      "caption": "Working breadboard implementation of the pulse generator and LED driver."
     },
     {
       "src": "assets/projects/ppg-heart-rate/photodiode-amplifier.jpg",
@@ -30,6 +30,13 @@ const PPG_STUDY = {
       "height": 1536,
       "alt": "Breadboard implementation of the photodiode amplifier.",
       "caption": "Breadboard implementation of the photodiode amplifier."
+    },
+    {
+      "src": "assets/projects/ppg-heart-rate/optical-sensor.jpg",
+      "width": 1536,
+      "height": 2048,
+      "alt": "Infrared emitter and photodiode, spaced approximately 4.8 mm apart.",
+      "caption": "Infrared emitter and photodiode, spaced approximately 4.8 mm apart."
     },
     {
       "src": "assets/projects/ppg-heart-rate/raw-pulse-waveform.jpg",
@@ -67,18 +74,11 @@ const PPG_STUDY = {
       "caption": "Measured analog pulse (yellow) and comparator output (blue)."
     },
     {
-      "src": "assets/projects/ppg-heart-rate/led-pulse-circuit.png",
-      "width": 1079,
-      "height": 606,
-      "alt": "Working breadboard implementation of the pulse generator and LED driver.",
-      "caption": "Working breadboard implementation of the pulse generator and LED driver."
-    },
-    {
       "src": "assets/projects/ppg-heart-rate/monostable-waveform.jpg",
       "width": 2048,
       "height": 1536,
-      "alt": "Monostable output during function-generator testing, with a pulse duration of approximately 100 ms.",
-      "caption": "Monostable output during function-generator testing, with a pulse duration of approximately 100 ms."
+      "alt": "Oscilloscope trace of the monostable output during function-generator testing.",
+      "caption": "Monostable output during function-generator testing. The lab report gives an approximate pulse duration of 100 ms separately from this trace."
     }
   ],
   "sections": [
@@ -89,9 +89,7 @@ const PPG_STUDY = {
         "Designed and tested analog signal-conditioning stages to filter and amplify the pulse waveform.",
         "Implemented a comparator with hysteresis to convert the conditioned analog signal into digital pulses.",
         "Built and tested a differentiator, transistor-based monostable multivibrator and LED driver.",
-        "Used LTspice simulations and oscilloscope measurements to evaluate circuit behaviour and troubleshoot discrepancies.",
-        "",
-        " not imply exclusive ownership of work completed jointly."
+        "Used LTspice simulations and oscilloscope measurements to evaluate circuit behaviour and troubleshoot discrepancies."
       ],
       "image": 1
     },
@@ -101,34 +99,33 @@ const PPG_STUDY = {
         "An infrared emitter and photodiode placed approximately 4.8 mm apart captured variations in reflected light. A transimpedance amplifier with approximately 2.2 MΩ of feedback resistance converted the photodiode current into a measurable voltage."
       ],
       "image": 2,
-      "fullWidth": true
+      "followingImage": 3
     },
     {
       "heading": "Signal conditioning",
       "paragraphs": [
         "Filtering and amplification helped isolate the pulse waveform and increase its amplitude. The second amplification stage used a gain of approximately 20 V/V and a 2.5 V bias reference."
       ],
-      "image": 3,
+      "image": 4,
       "fullWidth": false,
-      "followingImage": 4
+      "followingImage": 5
     },
     {
       "heading": "Pulse detection",
       "paragraphs": [
         "A comparator with hysteresis converted the conditioned analog waveform into digital transitions while reducing sensitivity to small voltage fluctuations near the switching threshold."
       ],
-      "image": 5,
+      "image": 6,
       "fullWidth": true,
-      "followingImage": 6
+      "followingImage": 7
     },
     {
       "heading": "Pulse generation",
       "paragraphs": [
         "A differentiator and transistor-based monostable circuit produced controlled-duration pulses for an LED indicator."
       ],
-      "image": 7,
-      "fullWidth": false,
-      "followingImage": 8
+      "image": 8,
+      "fullWidth": true
     },
     {
       "heading": "Results",
@@ -145,7 +142,7 @@ const PPG_STUDY = {
             "480 mVpp"
           ],
           [
-            "Measured monostable pulse duration during separate function-generator testing.",
+            "Monostable pulse duration reported in the lab during separate function-generator testing.",
             "~100 ms"
           ],
           [

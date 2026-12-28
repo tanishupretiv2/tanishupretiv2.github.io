@@ -20,7 +20,7 @@ const PROJECTS = [
     categories: ['AI & ML', 'Cloud & Systems'],
     tools: 'PyTorch,DQN,Dueling DQN,Ray Serve',
     metrics: [
-      ['3-step DQN on time', '99.12%'],
+      ['97.54% on-time completion'], ['9.04% fewer worker-seconds'],
     ],
   },
   {
