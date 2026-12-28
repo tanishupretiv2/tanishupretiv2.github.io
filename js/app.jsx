@@ -1,5 +1,18 @@
+function projectUrl(slug, href = location.origin) {
+  const url = new URL(href);
+  url.pathname = '/';
+  url.hash = '';
+  url.searchParams.delete('project');
+  if (slug) {
+    if (process.env.NODE_ENV === 'production') url.pathname = '/projects/' + slug + '/';
+    else url.searchParams.set('project', slug);
+  }
+  return url.href;
+}
+
 function projectFromUrl() {
-  const slug = new URLSearchParams(location.search).get('project');
+  const slug = location.pathname.match(/^\/projects\/([^/]+)\/?$/)?.[1]
+    ?? new URLSearchParams(location.search).get('project');
   const id = PROJECTS.findIndex((project) => project.slug === slug);
   return id < 0 ? null : id;
 }
@@ -32,11 +45,9 @@ function App() {
   }, []);
   const openProject = React.useCallback((id, trigger) => {
     if (trigger) opener.current = trigger;
-    const url = new URL(location.href);
+    const url = projectUrl(PROJECTS[id].slug, location.href);
     const current = projectFromUrl();
     const depth = current === null ? 0 : history.state?.projectDepth;
-    url.searchParams.set('project', PROJECTS[id].slug);
-    url.hash = '';
     history.pushState({
       projectDepth: depth == null ? null : depth + 1,
       projectFilter: filter,
@@ -59,9 +70,7 @@ function App() {
       history.go(-history.state.projectDepth);
       return;
     }
-    const url = new URL(location.href);
-    url.searchParams.delete('project');
-    history.replaceState(null, '', url);
+    history.replaceState(null, '', projectUrl(null, location.href));
     setLab(null);
   }
   useEffect(() => {
@@ -229,7 +238,7 @@ function App() {
           <div ref={archiveGrid} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {matches.map((i) => (
               <a key={i} data-project={i} className="hud p-4 hover:!border-sky-200"
-                href={'?project=' + PROJECTS[i].slug}
+                href={projectUrl(PROJECTS[i].slug)}
                 onClick={(event) => {
                   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                   event.preventDefault();
