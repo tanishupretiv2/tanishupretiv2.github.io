@@ -1,10 +1,22 @@
-import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { cpSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import * as esbuild from 'esbuild';
 import postcss from 'postcss';
 import tailwind from 'tailwindcss';
 
 const dev = process.argv.includes('--dev');
 const read = path => readFileSync(path, 'utf8');
+function writeBundle(dir, name, ext, contents) {
+  const hash = createHash('sha256').update(contents).digest('hex').slice(0, 12);
+  const file = `${name}.${hash}.${ext}`;
+  const previous = new RegExp(`^${name}(?:\\.[a-f0-9]{12})?\\.${ext}$`);
+  for (const entry of readdirSync('dist/' + dir)) {
+    if (entry !== file && previous.test(entry)) unlinkSync('dist/' + dir + entry);
+  }
+  writeFileSync('dist/' + dir + file, contents);
+  return './' + dir + file;
+}
+let compiledCss;
 const components = ["ProjectIllustration", "Modal", "ImageViewer", "VideoPlayer", "Experiments", "GameGuideExamples", "RagEvidenceWalkthrough", "ProjectDetails", "ProjectCarousel", "Experience", "About", "ChipScene"];
 const sources = [
   'js/state.js',
@@ -30,8 +42,11 @@ const options = {
         const utilities = await postcss([tailwind({ content: [{ raw: html + jsx, extension: 'jsx' }] })])
           .process('@tailwind base; @tailwind components; @tailwind utilities;', { from: undefined });
         const styles = [utilities.css, ...css.map(read)].join('\n');
-        writeFileSync('dist/css/site.css', esbuild.transformSync(styles, { loader: 'css', minify: !dev }).code);
-        writeFileSync('dist/index.html', html);
+        compiledCss = esbuild.transformSync(styles, { loader: 'css', minify: !dev }).code;
+        if (dev) {
+          writeFileSync('dist/css/site.css', compiledCss);
+          writeFileSync('dist/index.html', html);
+        }
         return {
           contents: "import React from 'react'; import ReactDOM from 'react-dom/client';\n" + jsx,
           loader: 'jsx', resolveDir: process.cwd(), watchFiles: ['index.html', ...sources, ...css],
@@ -46,5 +61,10 @@ if (dev) {
   const { port } = await ctx.serve({ servedir: 'dist', host: '127.0.0.1' });
   console.log('http://127.0.0.1:' + port);
 } else {
-  await esbuild.build(options);
+  const { outputFiles } = await esbuild.build({ ...options, write: false, legalComments: 'inline' });
+  const script = writeBundle('', 'app', 'js', outputFiles[0].contents);
+  const stylesheet = writeBundle('css/', 'site', 'css', compiledCss);
+  writeFileSync('dist/index.html', read('index.html')
+    .replace(/\.\/app\.js(?:\?[^"]*)?/, script)
+    .replace('./css/site.css', stylesheet));
 }
