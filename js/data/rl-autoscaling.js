@@ -2,8 +2,8 @@ const AUTOSCALING_STUDY = {
   description: 'Learning when to scale real-time inference workloads.',
   context: 'Graduate team research project · University of Toronto',
   collaborator: 'Alex Lehner and Jasmun Banwait',
-  intro: 'Each video frame had a one-second deadline. On my AMD Ryzen 9 8940HX, a new inference worker took 15.17 seconds on average to start. We wanted to know when it was worth keeping extra workers ready.',
-  overview: 'We trained nine policies in a simulator calibrated with CPU measurements. Across ten held-out workloads on the M1 Pro, our Dueling 3-step DQN completed 97.54% of frames on time versus 92.82% for Ray Serve’s autoscaler, using 9.04% fewer worker-seconds. The card illustrates the workload.',
+  intro: 'Starting more workers helps a video service handle a surge in frames, but keeping idle workers running wastes compute. Each frame had a one-second deadline. On my AMD Ryzen 9 8940HX, a new worker took 15.17 seconds on average to start, so we had to anticipate demand.',
+  overview: 'We trained nine policies in a simulator calibrated with CPU measurements. Across ten held-out workloads on the M1 Pro, our Dueling 3-step DQN completed 97.54% of frames on time versus 92.82% for Ray Serve’s autoscaler, using 9.04% fewer worker-seconds.',
   technologies: ['Python', 'PyTorch', 'Ray Serve', 'YOLO', 'Deep Q-Networks', 'PPO', 'DDPG'],
   skills: ['Reinforcement learning', 'Distributed inference', 'Autoscaling', 'Performance profiling', 'Simulation', 'Experimental evaluation'],
   images: [

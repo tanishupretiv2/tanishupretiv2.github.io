@@ -1,7 +1,7 @@
 const REINFORCEMENT_LEARNING_AGENTS_STUDY = {
   description: 'Training SARSA, Q-learning and deep Q-networks to solve navigation tasks.',
   context: 'Reinforcement Learning · University of Toronto',
-  intro: 'I started with a simple problem: getting an agent across a frozen lake without giving it directions. A table of action values was enough for the smaller environment, but I wanted to see how neural networks could learn those values too. I worked through both approaches, trained agents on two grid sizes and built a separate convolutional DQN for visual input.',
+  intro: 'My agents learned to reach the goal on FrozenLake without falling through holes in the ice. I compared two ways of learning from experience, SARSA and Q-learning, using tables to store the value of each move. I then trained deep Q-networks on 4×4 and 8×8 maps and compared two exploration schedules. I also built a convolutional DQN for visual input.',
   technologies: ['Python', 'PyTorch', 'NumPy', 'Gymnasium', 'Matplotlib', 'SARSA', 'Q-learning', 'DQN'],
   skills: ['Reinforcement learning', 'Temporal-difference learning', 'Deep Q-learning', 'Experience replay', 'Neural network training', 'Exploration strategies', 'Policy evaluation'],
   hideLeadImage: true,

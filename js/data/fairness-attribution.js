@@ -2,7 +2,7 @@ const FAIRNESS_ATTRIBUTION_STUDY = {
   description: 'Identifying which features contribute to differences in model predictions between groups.',
   context: 'CSC2555 · Mathematical Foundations of Algorithmic Fairness · University of Toronto',
   collaborator: 'Zijun Meng and Yawen Xiao',
-  intro: 'A model can treat two groups differently even when it never receives a protected attribute such as race. Measuring the difference is only the first step. We wanted to trace that gap back to individual features, then test whether acting on those explanations actually reduced it.',
+  intro: 'If a model gives one group lower scores on average, the size of the gap tells us little about what to investigate. Even a model that never sees race can use features that differ across groups. We traced the gap to individual inputs and tested whether changing how the model used those inputs reduced it.',
   technologies: ['Python', 'InterpretML', 'Explainable Boosting Machines', 'scikit-learn', 'SHAP', 'LIME'],
   skills: ['Explainable machine learning', 'Algorithmic fairness', 'Statistical modeling', 'Regression', 'Synthetic data design', 'Model evaluation', 'Bias mitigation'],
   hideLeadImage: true,

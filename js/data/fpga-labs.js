@@ -1,7 +1,7 @@
 const FPGA_LABS_STUDY = {
   description: 'Building arithmetic accelerators, streaming image filters and an FPGA memory mapper.',
   context: 'ECE1756 · Reconfigurable Computing and FPGA Architecture · University of Toronto',
-  intro: 'How much hardware does it take to finish a calculation every clock cycle? My pipelined FPGA design ran at a reported 188.71 MHz in Quartus post-fit timing analysis. In a separate design, I shared operators to cut DSP usage by 78%, at the cost of more cycles between inputs. I also worked on streaming image processing and mapping logical memories to a chip.',
+  intro: 'I designed two FPGA datapaths for the same calculation. My pipeline reached 188.71 MHz in post-fit timing analysis, about 4.2 times the 44.8 MHz baseline. Sharing operators cut DSP usage from nine blocks to two (about 78%) but increased the wait between inputs. In a separate streaming image filter, all 262,144 simulated output pixels matched the reference image.',
   technologies: ['SystemVerilog', 'Intel Quartus Prime', 'ModelSim', 'Python'],
   skills: ['RTL design', 'Pipelining', 'Fixed-point arithmetic', 'Timing analysis', 'Streaming datapaths', 'Hardware verification', 'FPGA resource allocation', 'Memory architecture'],
   hideLeadImage: true,

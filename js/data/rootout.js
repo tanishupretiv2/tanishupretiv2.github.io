@@ -2,7 +2,7 @@ const ROOTOUT_STUDY = {
   description: 'Investigating why Windows applications slow down.',
   context: 'Graduate engineering team project · University of Toronto',
   collaborator: 'Alex McRae',
-  intro: 'When a Windows application stalled, I often had to switch to Task Manager just as the symptom disappeared. Alex and I built RootOut so I could start an investigation from the system tray or press Ctrl+Alt+R while the affected application was still in front of me. I wanted to know whether it had more work to do or was waiting for CPU time.',
+  intro: 'Was the compiler doing more work or waiting for CPU time? I built the desktop app and CPU monitor to investigate slowdowns as they happened. In a separate controlled test, we kept the compiler input fixed and paused our competing worker. Compile time fell from 858 ms to 421 ms, then rose to 837 ms when we resumed the worker.',
   fullWidthLead: true,
   technologies: ['Python', 'PowerShell', 'PySide6', 'OpenAI API', 'Ollama', 'ETW', 'PresentMon', 'psutil'],
   skills: ['Windows systems programming', 'Performance profiling', 'System telemetry', 'Experimental design', 'LLM integration', 'Model evaluation', 'Desktop application development'],

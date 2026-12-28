@@ -73,7 +73,7 @@ function StudyExampleExplorer({ examples }) {
                   <a
                     href={example.source.url}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="font-semibold text-[#a9c8f5] hover:underline"
                   >
                     {example.source.name} ↗

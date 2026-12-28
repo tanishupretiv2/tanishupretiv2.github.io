@@ -24,10 +24,10 @@ const WORK_EXPERIENCE = [
     when: 'May – Aug 2023',
     location: 'Vancouver, BC',
     bullets: [
-      'Evaluated costs for 75+ distribution infrastructure projects valued between CAD $100,000 and $5 million, including overhead and underground reconductoring studies. Assessed risks for 50+ projects using SPOT.',
       'Developed Python-based feeder-switch detection algorithms using DBSCAN, K-Means and moving averages, with an interactive feeder selection and plotting interface.',
       'Analyzed 300,000+ feeder reliability data points using Dash and integrated CYME load distribution simulation results into Tableau dashboards.',
       'Evaluated Level 1, Level 2 and DC fast charging characteristics using 109,000+ ICBC electric vehicle records.',
+      'Evaluated costs for 75+ distribution infrastructure projects valued between CAD $100,000 and $5 million, including overhead and underground reconductoring studies. Assessed risks for 50+ projects using SPOT.',
       'Conducted voltage rise and net metering studies using SAP and DAD GIS, and developed Excel-based CSA compliance tools for solar installations.',
       'Mapped voltage regulators, reclosers and electrical vaults using NAD83 coordinate transformations, Google Maps and Google Earth. Evaluated underground duct bank usage and dimensions.',
     ],
@@ -41,8 +41,8 @@ const EDUCATION = [
 ];
 
 const LEADERSHIP = [
-  ['Academic Director', 'Engineering Society at UBC', '2022–2023', 'M2 9l10-5 10 5-10 5L2 9zM6 11v6q6 5 12 0v-6M22 9v7'],
   ['Electrical Engineering Representative', 'Professional Activities Fund Committee, UBC', '2023–2024', 'M2 12h4l3-8 5 16 3-8h5'],
+  ['Academic Director', 'Engineering Society at UBC', '2022–2023', 'M2 9l10-5 10 5-10 5L2 9zM6 11v6q6 5 12 0v-6M22 9v7'],
   ['Warrant Officer', 'Royal Canadian Army Cadets', '2016–2021', 'M12 3l8 3v6q0 6-8 10-8-4-8-10V6l8-3zM8 12l4-3 4 3M8 16l4-3 4 3'],
 ];
 
@@ -60,8 +60,8 @@ const CONTACT_LINKS = [
 
 const CERTIFICATIONS = [
   [
-    'Emotional intelligence',
-    'U of T ISTEP workshop',
+    'Emotional Intelligence',
+    'U of T ISTEP',
     'Oct 2026',
     'M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z',
   ],

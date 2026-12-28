@@ -20,8 +20,11 @@ function App() {
     if (!arch || !archiveReturn.current) return;
     const { id, top } = archiveReturn.current;
     archiveGrid.current.closest('[role="dialog"]').scrollTop = top;
-    archiveGrid.current.querySelector('[data-project="' + id + '"]')?.focus({ preventScroll: true });
+    const item = archiveGrid.current.querySelector('[data-project="' + id + '"]');
+    // Wait for browser history traversal to finish resetting focus.
+    const frame = requestAnimationFrame(() => item?.focus({ preventScroll: true }));
     archiveReturn.current = null;
+    return () => cancelAnimationFrame(frame);
   }, [arch]);
   const openArchive = React.useCallback((event) => {
     opener.current = event.currentTarget;
@@ -193,6 +196,14 @@ function App() {
               </span>
             ))}
           </div>
+          <nav aria-label="Contact" className="flex flex-wrap justify-center gap-x-5 mt-3 text-sm text-zinc-300">
+            {CONTACT_LINKS.filter(([, , href]) => href).map(([label, title, href, d]) => (
+              <a key={label} href={href} title={title} target={label === 'Email' ? undefined : '_blank'}
+                rel="noopener noreferrer" className="inline-flex items-center gap-1.5 py-2 transition-colors hover:text-sky-200">
+                <Icon d={d} s={17} />{label}
+              </a>
+            ))}
+          </nav>
           <a
             href="#projects"
             className="inline-block mt-6 m !text-sky-200 animate-bounce motion-reduce:animate-none"

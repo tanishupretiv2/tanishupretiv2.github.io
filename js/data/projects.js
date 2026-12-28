@@ -275,6 +275,17 @@ const PROJECTS = [
     tools: AUTONOMOUS_PICAR_STUDY.technologies.join(','),
     metrics: [],
   },
+  {
+    slug: 'optical-heart-rate-sensor',
+    name: 'Optical Heart Rate Sensor (PPG)',
+    caseStudy: PPG_STUDY,
+    thumbnail: 'assets/projects/ppg-heart-rate/thumbnail.webp',
+    thumbnailFocus: 'center',
+    date: 'Mar–Apr 2025',
+    categories: ['Electrical & Hardware'],
+    tools: PPG_STUDY.technologies.join(','),
+    metrics: [],
+  },
 ];
 
 // Shared by the carousel and archive. Each row is one carousel page.
@@ -284,9 +295,10 @@ const PROJECT_DISPLAY_ORDER = [
   0, 18, 11, 10,
   1, 2, 19, 6,
   3, 4, 16, 23,
-  21, 14, 12, 15,
-  7, 22, 17, 13,
-  8, 9, 20, 5,
+  21, 24, 14, 12,
+  15, 7, 22, 17,
+  13, 8, 9, 20,
+  5,
 ];
 
 const FEATURED_PROJECT_INDICES = PROJECT_DISPLAY_ORDER.slice(0, 4);
@@ -320,6 +332,7 @@ const PROJECT_DESCRIPTIONS = [
   BRUSHLESS_MOTOR_STUDY.description,
   ULTRASONIC_ALARM_STUDY.description,
   AUTONOMOUS_PICAR_STUDY.description,
+  PPG_STUDY.description,
 ];
 
 const metricText = (p) =>

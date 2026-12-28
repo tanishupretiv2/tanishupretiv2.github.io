@@ -53,9 +53,9 @@ function About({ cv }) {
                 <p className="text-sm text-zinc-300">Full-time availability</p>
                 <p className="font-semibold text-emerald-200">May 2027</p>
               </div>
-              <div className="mt-5 grid flex-1 content-evenly gap-3">
+              <div className="mt-5 grid flex-1 auto-rows-fr gap-3">
                 {EDUCATION.map(([school, degree, field, dates]) => (
-                  <div key={school} className="flex items-center gap-3 rounded-xl bg-white/[.05] border border-white/10 p-3">
+                  <div key={school} className="flex items-center gap-3 rounded-xl bg-white/[.05] border border-white/10 px-3 py-1.5">
                     <span aria-hidden="true" className={degree === 'MEng' ? 'school-crest uoft' : 'school-crest ubc'} />
                     <div>
                       <p className="text-sm text-zinc-300">{school}</p>
@@ -70,7 +70,7 @@ function About({ cv }) {
         </div>
         <div data-reveal="right" className="flex flex-col justify-between gap-5 text-lg leading-relaxed">
           <p>I'm Tanish, an electrical engineering graduate from UBC, currently pursuing a master's in Electrical and Computer Engineering at U of T. I'm especially drawn to where hardware and software meet.</p>
-          <p>I've always enjoyed understanding how things work, whether it's an electrical system, a piece of hardware or a software application. My interests span power systems, computer engineering, artificial intelligence and software development. That curiosity drives most of what I build.</p>
+          <p>At UBC, my work ranged from power systems and analog electronics to embedded systems. At U of T, I've been building on that background through machine learning, computer architecture and cloud computing.</p>
           <p>Outside of academics, I've been involved in student leadership, academic advocacy and community service. I also enjoy gaming and exploring new technologies.</p>
         </div>
       </div>

@@ -2,7 +2,7 @@ const GAMEGUIDELM_STUDY = {
   description: 'Grounding game-guide answers in evidence instead of model memory.',
   context: 'ECE1508 · Deep Generative Models · University of Toronto',
   collaborator: 'Jialun Chen and Maggie Ye',
-  intro: 'A farming game can make a simple question surprisingly difficult to answer. What should I plant today? The answer depends on the season, the day and how long the crop takes to grow. I proposed using retrieval so the model could look up those conditions instead of relying on what it remembered. We built GameGuideLM to explore both answer reliability and inference efficiency.',
+  intro: 'Can I harvest a crop before the season ends? Getting a reliable answer can mean searching several game guides for planting dates and growth times. I proposed retrieving relevant game information and helped design how the model used it. On 38 held-out Stardew Valley questions, retrieval raised the pass rate from 18.4% to 68.4% with the same model.',
   technologies: ['Python', 'PyTorch', 'Qwen3-4B', 'SQLite', 'FTS5', 'BM25'],
   skills: ['Retrieval-augmented generation', 'Grounded system design', 'Data cleaning and validation', 'LLM evaluation', 'Transformer architecture', 'Speculative decoding'],
   hideLeadImage: true,
